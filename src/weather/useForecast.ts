@@ -68,5 +68,5 @@ export function useForecast(place: Place): ForecastState {
     }
   }, [refresh])
 
-  return { forecast, loading, problem, refresh: () => void refresh() }
+  return { forecast, loading, problem, refresh }
 }

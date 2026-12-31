@@ -4,9 +4,8 @@ import { placeKey, type Place } from '../places/place'
 import type { NightScore } from '../scoring/week'
 import type { Gear } from '../sky/catalogue'
 import type { SkyData } from '../sky/data'
-import type { SkyLevel } from '../sky/limits'
 import type { View } from '../sky/projection'
-import { loadSkyLevel, saveSkyLevel } from '../sky/saved'
+import { saveSkyLevel } from '../sky/saved'
 import { GEAR, nightMoments, targetsFor, type Target } from '../sky/targets'
 import { cloudWords } from './answer'
 import { clock } from './format'
@@ -15,13 +14,8 @@ import { FACING_HEIGHT, SkyMap } from './SkyMap'
 import { Term } from './Term'
 import type { NightTime } from './useNightTime'
 import { useSky } from './useSky'
+import { LEVELS, useSkyChoices } from './useSkyLevel'
 
-const LEVELS: Array<{ level: SkyLevel; name: string; hint: string }> = [
-  { level: 'city', name: 'City', hint: 'A handful of stars' },
-  { level: 'town', name: 'Town', hint: 'A few dozen stars' },
-  { level: 'village', name: 'Village', hint: 'Hundreds of stars' },
-  { level: 'country', name: 'Countryside', hint: 'Clear Milky Way' },
-]
 const GEAR_TITLES: Record<Gear, string> = { eyes: 'With just your eyes', binoculars: 'With binoculars', telescope: 'With a small telescope' }
 const SHOW_FIRST = 4
 
@@ -94,8 +88,7 @@ export function WhatToSee(props: Props) {
 function SkyGuide({ night, place, time, forecast, data }: Props & { data: SkyData }) {
   const key = placeKey(place)
   const { zone } = place
-  const [saved, setSaved] = useState(() => loadSkyLevel(key))
-  const level = saved ?? 'town'
+  const { level, chosen } = useSkyChoices([key])[0]!
   const best = forecast?.best ?? null
   const cloud = best?.cloud ?? (forecast?.everDark ? 100 : null)
   // On a poor night the "best" hours aren't worth planning around.
@@ -133,14 +126,16 @@ function SkyGuide({ night, place, time, forecast, data }: Props & { data: SkyDat
               <label key={value}>
                 <input
                   type="radio" name="sky-level" value={value} checked={level === value}
-                  onChange={() => { setSaved(value); saveSkyLevel(key, value) }}
+                  onChange={() => saveSkyLevel(key, value)}
                 />
                 <span><strong>{name}</strong>{hint}</span>
               </label>
             ))}
           </div>
           <p className="muted">
-            {saved ? 'This is your choice, not a measurement.' : 'We’ve assumed a town. Pick what matches your sky on a clear, moonless night.'}
+            {chosen
+              ? 'This is your choice, not a measurement.'
+              : `We’ve assumed ${level === 'country' ? 'countryside, as this is an official dark sky place' : 'a town'}. Pick what matches your sky on a clear, moonless night.`}
           </p>
         </fieldset>
         {best && (
@@ -183,7 +178,6 @@ function SkyGuide({ night, place, time, forecast, data }: Props & { data: SkyDat
         </Term>{' '}
         covers about 10° of sky, and three fingers about 5°. Whether you’ll see something is our estimate from its brightness,
         height, the Moon, twilight and the sky you chose.
-
       </p>
       <Showers night={night} place={place} moments={moments} level={level} />
     </>

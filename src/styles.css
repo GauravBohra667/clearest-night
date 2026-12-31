@@ -38,7 +38,7 @@ ul { list-style: none; }
 h2, h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
 a { color: inherit; text-underline-offset: 0.2em; }
 a:hover { color: var(--amber); }
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
 
 .visually-hidden {
@@ -178,6 +178,39 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 th, td { padding: 0.45rem 1rem 0.45rem 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; white-space: nowrap; }
 thead th { color: var(--muted); }
 tr.past { color: var(--muted); }
+
+/* Compare places */
+.compare { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.compare h2 { font-size: 1.6rem; }
+.compare-answer { max-width: 42rem; margin-top: 0.4rem; font-size: 1.25rem; line-height: 1.45; }
+.compare-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 0 1.25rem; margin: 1.5rem 0 0.75rem; }
+.compare-columns > li {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  gap: 0.9rem;
+  align-content: start;
+  margin-bottom: 1.5rem;
+  padding-top: 0.9rem;
+  border-top: 3px solid var(--line);
+}
+.compare-columns > li.is-best { border-color: var(--amber); }
+.compare-name p { line-height: 1.35; font-size: 0.9375rem; }
+.compare-name .tag { display: inline-block; margin: 0.5rem 0 0; border-color: var(--amber); }
+.compare-verdict { font-weight: 600; line-height: 1.35; }
+.compare-weather { font-variant-numeric: tabular-nums; }
+.compare-weather strong { font-size: 1.6rem; font-weight: 600; }
+.compare-score .meter { display: block; margin-bottom: 0.25rem; }
+.compare-sky { display: block; }
+.compare-sky span, .compare-sky small { display: block; font-size: 0.9375rem; line-height: 1.35; color: var(--muted); }
+.compare-sky select { width: 100%; min-height: 2.75rem; margin: 0.35rem 0; padding: 0.4rem 0.5rem; border: 1px solid var(--control); border-radius: 0.5rem; background: var(--night); text-overflow: ellipsis; }
+.compare-later { max-width: 42rem; }
+.compare-actions { display: flex; gap: 1rem; }
+.compare-actions .link:first-child { padding-left: 0; }
+.compare-add { max-width: 26rem; margin-top: 1.25rem; }
+.dark-places { max-width: 46rem; }
+.dark-places li { display: grid; grid-template-columns: 1fr 5.5rem; align-items: center; gap: 1.25rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.dark-places h3 { font-size: 1.0625rem; }
 
 /* One night */
 .night { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }

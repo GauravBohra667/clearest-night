@@ -5,7 +5,14 @@ import { roundCoordinate, type Place } from '../places/place'
 
 type Status = 'idle' | 'loading' | 'done' | 'offline' | 'error'
 
-export function PlaceSearch({ onChoose }: { onChoose: (place: Place) => void }) {
+interface Props {
+  onChoose: (place: Place) => void
+  label?: string
+  /** Offer "Use my location". */
+  canLocate?: boolean
+}
+
+export function PlaceSearch({ onChoose, label = 'Search for a place', canLocate = true }: Props) {
   const id = useId()
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<FoundPlace[]>([])
@@ -101,10 +108,10 @@ export function PlaceSearch({ onChoose }: { onChoose: (place: Place) => void }) 
   return (
     <div className="search">
       <div className="search-field">
-        <label className="visually-hidden" htmlFor={id}>Search for a place</label>
+        <label className="visually-hidden" htmlFor={id}>{label}</label>
         <input
           ref={input} id={id} type="text" role="combobox" autoComplete="off" spellCheck={false}
-          placeholder="Search for a place"
+          placeholder={label}
           aria-expanded={open} aria-controls={`${id}-list`} aria-autocomplete="list"
           aria-activedescendant={open && results[active] ? `${id}-${results[active].id}` : undefined}
           value={query}
@@ -140,9 +147,11 @@ export function PlaceSearch({ onChoose }: { onChoose: (place: Place) => void }) 
           </div>
         )}
       </div>
-      <button type="button" className="button" onClick={locate} disabled={locating}>
-        {locating ? 'Finding you…' : 'Use my location'}
-      </button>
+      {canLocate && (
+        <button type="button" className="button" onClick={locate} disabled={locating}>
+          {locating ? 'Finding you…' : 'Use my location'}
+        </button>
+      )}
       {locationError && <p className="search-error" role="alert">{locationError}</p>}
     </div>
   )

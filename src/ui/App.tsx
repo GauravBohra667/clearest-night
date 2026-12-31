@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { isValidZone } from '../engine'
+import { loadCompared, saveCompared, tidy } from '../places/compared'
 import { EXAMPLE_PLACE, loadPlace, placeKey, savePlace, type Place } from '../places/place'
 import { PlaceSearch } from './PlaceSearch'
 import { PlaceView } from './PlaceView'
@@ -25,11 +26,25 @@ export function App() {
   const [place, setPlace] = useState<Place>(saved ?? EXAMPLE_PLACE)
   const [isExample, setIsExample] = useState(saved === null)
   const [answer, setAnswer] = useState('')
+  const [compared, setCompared] = useState(() => loadCompared(isValidZone))
+  const others = useMemo(() => tidy(compared, place), [compared, place])
 
   function choosePlace(next: Place) {
     setPlace(next)
     setIsExample(false)
     savePlace(next)
+  }
+
+  function changeCompared(next: Place[]) {
+    setCompared(next)
+    saveCompared(next)
+  }
+
+  /** Swap the main place with one it's compared to, so neither is lost. */
+  function makeMain(next: Place) {
+    changeCompared([place, ...others.filter((p) => p !== next)])
+    choosePlace(next)
+    window.scrollTo(0, 0)
   }
 
   return (
@@ -49,6 +64,7 @@ export function App() {
         <p className="visually-hidden" role="status">{answer}</p>
         <PlaceView
           key={`${placeKey(place)}${place.name}`} place={place} isExample={isExample} now={now} onAnswer={setAnswer}
+          others={others} onOthers={changeCompared} onMakeMain={makeMain}
         />
         <p className="warning">
           <strong>Never look at the Sun</strong> through binoculars or a telescope, even when it’s low. It can blind you
@@ -63,9 +79,9 @@ export function App() {
         </p>
         <p>
           <strong>Your privacy:</strong> no accounts, adverts or tracking. Two things are sent, both to{' '}
-          <a href="https://open-meteo.com/en/terms">Open-Meteo</a>: what you type in the search box, and the place’s
-          coordinates rounded to about 1 km, to get its weather. Open-Meteo may keep these in its server logs for up to 90 days.
-          Your place, how dark you say its sky is and its last forecast are saved on this device.
+          <a href="https://open-meteo.com/en/terms">Open-Meteo</a>: what you type in a search box, and the coordinates of each
+          place you open or compare, rounded to about 1 km, to get its weather. Open-Meteo may keep these in its server logs for up to 90 days.
+          Your places, how dark you say they are and their last forecasts are saved on this device.
         </p>
         <p>
           Forecasts by <a href="https://open-meteo.com/">Open-Meteo.com</a>, including{' '}

@@ -2,7 +2,8 @@
 import type { Forecast } from './types'
 
 const KEY = 'clearest-night:forecasts'
-const KEEP = 5
+/** The five being compared, and a few recent ones. */
+const KEEP = 8
 
 type Saved = Record<string, Forecast>
 

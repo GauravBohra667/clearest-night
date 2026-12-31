@@ -23,7 +23,7 @@ export const roundCoordinate = (degrees: number): number => Math.round(degrees *
 
 const STORAGE_KEY = 'clearest-night:place'
 
-function isPlace(value: unknown): value is Place {
+export function isPlace(value: unknown): value is Place {
   if (typeof value !== 'object' || value === null) return false
   const p = value as Record<string, unknown>
   return (

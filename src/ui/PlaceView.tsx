@@ -5,6 +5,7 @@ import { comingNights, scoreWeek, type Week } from '../scoring/week'
 import { useForecast, type ForecastState, type Problem } from '../weather/useForecast'
 import { ago, answerFor, confidenceText } from './answer'
 import { addDays, longDate } from './format'
+import { ComparePlaces } from './ComparePlaces'
 import { HowScored } from './HowScored'
 import { NightDetail } from './NightDetail'
 import { NightList } from './NightList'
@@ -82,9 +83,13 @@ interface Props {
   now: number
   /** Tells screen readers about a new answer. */
   onAnswer: (text: string) => void
+  /** Places to compare with this one. */
+  others: Place[]
+  onOthers: (others: Place[]) => void
+  onMakeMain: (place: Place) => void
 }
 
-export function PlaceView({ place, isExample, now, onAnswer }: Props) {
+export function PlaceView({ place, isExample, now, onAnswer, others, onOthers, onMakeMain }: Props) {
   const { zone } = place
   const state = useForecast(place)
   const { forecast } = state
@@ -129,6 +134,11 @@ export function PlaceView({ place, isExample, now, onAnswer }: Props) {
 
       {week && <NightList week={week} zone={zone} now={now} selected={shown} onSelect={setDate} />}
       {week && <HowScored />}
+
+      <ComparePlaces
+        main={place} mainWeek={{ ...state, week }} others={others} date={shown} isComing={coming !== undefined}
+        tonight={tonight} now={now} onDate={setDate} onOthers={onOthers} onMakeMain={onMakeMain}
+      />
 
       <section className="night" aria-labelledby="night-title">
         <div className="night-picker">

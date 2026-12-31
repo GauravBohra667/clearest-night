@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test'
 const HOUR = 3_600_000
 const DAY = 24 * HOUR
 const CORS = { 'access-control-allow-origin': '*' }
-type AtHour = (ms: number) => number
+type AtHour = (ms: number, latitude: number) => number
 
 export const NOW = Date.parse('2026-12-31T18:00:00Z')
 /** Clear on Saturday 2 January from 20:00 to 01:00, thick cloud otherwise. */
@@ -19,16 +19,18 @@ export async function mockWeather(page: Page, cloud: AtHour = oneClearSpell, agr
   const flat = (v: number) => times.map(() => v)
   await page.route('https://api.open-meteo.com/**', (route) => {
     asked.push(route.request().url())
+    const latitude = Number(new URL(route.request().url()).searchParams.get('latitude'))
     return route.fulfill({
       headers: CORS,
-      json: { hourly: { time, cloud_cover: times.map(cloud), relative_humidity_2m: flat(70), temperature_2m: flat(2), wind_speed_10m: flat(10) } },
+      json: { hourly: { time, cloud_cover: times.map((ms) => cloud(ms, latitude)), relative_humidity_2m: flat(70), temperature_2m: flat(2), wind_speed_10m: flat(10) } },
     })
   })
   await page.route('https://ensemble-api.open-meteo.com/**', (route) => {
     asked.push(route.request().url())
+    const latitude = Number(new URL(route.request().url()).searchParams.get('latitude'))
     const members = Array.from({ length: 51 }, (_, i) => [
       i === 0 ? 'cloud_cover' : `cloud_cover_member${String(i).padStart(2, '0')}`,
-      i < agreeing ? times.map(cloud) : flat(100),
+      i < agreeing ? times.map((ms) => cloud(ms, latitude)) : flat(100),
     ])
     return route.fulfill({ headers: CORS, json: { hourly: { time, ...Object.fromEntries(members) } } })
   })
