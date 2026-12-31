@@ -78,7 +78,9 @@
 
 *, ::before, ::after { box-sizing: border-box; }
 
-html { overflow-x: clip; }
+/* Room for the menu, so nothing you move to hides behind it. */
+html { overflow-x: clip; scroll-padding-block: 5rem; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   overflow-x: clip;
@@ -236,6 +238,40 @@ h1.is-loading::after {
 .gauge span { display: block; color: var(--muted); }
 .gauge b { display: block; margin-top: 0.2rem; font: 600 2rem/1.1 var(--pixel); color: var(--star); }
 
+/* The menu of sections */
+.menu {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  gap: 0 0.5rem;
+  margin: 0.75rem 0 0;
+  background: var(--night);
+  border-bottom: 4px solid var(--line);
+}
+.menu button {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  margin-bottom: -4px;
+  padding: 0.4rem 0.25rem;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.menu svg { flex: none; width: 1.5rem; fill: currentColor; }
+.menu button:hover { color: var(--text); }
+.menu button:focus-visible { outline-offset: -3px; }
+/* The open section has a bar and heavier words too, so it doesn't rely on colour. */
+.menu [aria-current] { border-color: var(--star); background: var(--raised); color: var(--star); font-weight: 600; }
+.menu [aria-current]:hover { color: var(--star); }
+.section-title { max-width: none; margin: 2rem 0 1rem; font-size: clamp(2.8rem, 6vw, 4rem); }
+
 /* The seven nights */
 .ranking { padding-top: 1rem; }
 .ranking ol { margin: 0.75rem 0 0; padding: 0; list-style: none; }
@@ -281,7 +317,7 @@ thead th { color: var(--muted); }
 tr.past { color: var(--muted); }
 
 /* Compare places */
-.compare { margin-top: 3rem; padding-top: 2.5rem; background: var(--dots); }
+.compare { margin-top: 1.5rem; }
 .compare-answer { max-width: 42rem; margin-top: 0.4rem; font-size: 1.25rem; line-height: 1.45; }
 .compare-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 0 1.25rem; margin: 1.5rem 0 0.75rem; }
 .compare-columns > li {
@@ -313,7 +349,6 @@ tr.past { color: var(--muted); }
 .dark-places h3 { font-size: 1.45rem; }
 
 /* One night */
-.night { margin-top: 3rem; padding-top: 2.5rem; background: var(--dots); }
 .night-picker, .night-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
 .night-picker { justify-content: space-between; }
 .night-picker h2 span { display: block; margin-top: 0.3rem; font: 400 1.0625rem/1.4 'Chakra Petch', system-ui, sans-serif; letter-spacing: 0; color: var(--muted); }
@@ -386,7 +421,6 @@ tr.past { color: var(--muted); }
 .source { color: var(--muted); font-size: 0.9375rem; }
 
 /* What to look for */
-.see { margin-top: 3rem; padding-top: 2.5rem; background: var(--dots); }
 .map-waiting { min-height: 32rem; color: var(--muted); }
 .see-options { display: flex; flex-wrap: wrap; gap: 1.25rem 3rem; margin: 1.1rem 0 1.25rem; }
 fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -400,7 +434,7 @@ legend { padding: 0; margin-bottom: 0.5rem; color: var(--muted); }
 .choices input:focus-visible + span { outline: 2px solid var(--star); outline-offset: 3px; }
 .see-options .muted { margin-top: 0.5rem; font-size: 0.9375rem; }
 
-.map { margin-top: 1rem; }
+.map { margin-top: 1.5rem; }
 .map-view { position: relative; height: clamp(22rem, 62vh, 36rem); border: 4px solid var(--line); overflow: hidden; background: var(--ground); cursor: grab; touch-action: pan-y; user-select: none; }
 .map-view:active { cursor: grabbing; }
 .map-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -410,9 +444,10 @@ legend { padding: 0; margin-bottom: 0.5rem; color: var(--muted); }
 .map-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
 .map-controls > div { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 2px; }
 .map-controls .button { min-width: 2.75rem; padding-inline: 0.8rem; }
+.map-list-link .link { padding-left: 0; }
 .map-reading { min-height: 3.1rem; margin-top: 0.9rem; color: var(--muted); }
 
-.gears { display: grid; gap: 2.5rem; margin-top: 2rem; }
+.gear { margin-top: 2rem; }
 .gear h3 { display: flex; align-items: center; gap: 0.9rem; font-size: 1.9rem; }
 .gear h3 svg { flex: none; width: 3.5rem; fill: var(--star); }
 .gear h3 .glass { fill: var(--data); }
@@ -470,7 +505,7 @@ h4 { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
 .working-score { padding-top: 1rem; border-top: 1px solid var(--line); }
 .sum { margin-top: 0.4rem; padding: 0.6rem 0.8rem; border-left: 3px solid var(--line); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
-.warning { max-width: 42rem; padding: 1rem 1.15rem; margin-inline: 2px; }
+.warning { max-width: 42rem; padding: 1rem 1.15rem; margin: 2.5rem 2px 0; }
 .warning { --edge: var(--mars); }
 footer { margin-top: 3rem; padding-top: 2rem; background: var(--dots); color: var(--muted); font-size: 0.9375rem; }
 footer p { max-width: 46rem; margin-bottom: 0.75rem; }
@@ -510,11 +545,19 @@ footer strong { font-weight: 600; color: var(--text); }
   .map-controls .button { flex: 1 1 auto; min-width: 2.25rem; padding-inline: 0.3rem; font-size: 0.9375rem; }
   .gear li { grid-template-columns: 1fr; gap: 0.3rem; }
   .target-when span { display: inline; }
-  .gear li .link { justify-self: start; }
+  .gear li .link { justify-self: start; padding-left: 0; }
   .answer { grid-template-columns: 1fr; min-height: 40rem; padding: 1.75rem 0 8.5rem; }
   .answer .gauge { grid-area: auto; justify-self: center; margin: 0.25rem 0 1.1rem; }
-  .night-controls { width: 100%; justify-content: space-between; }
-  .night-controls label { flex-basis: 100%; justify-content: space-between; }
+  .night-controls { width: 100%; }
+  .night-controls label { flex: 1 1 9rem; }
+  .night-controls label span { position: absolute; clip-path: inset(50%); }
+  .night-controls input { width: 100%; padding-inline: 0.6rem; }
+  /* Along the bottom, within reach of a thumb. */
+  body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+  .menu { position: fixed; inset: auto 0 0; gap: 0; margin: 0; padding-bottom: env(safe-area-inset-bottom); border: 0; border-top: 4px solid var(--line); }
+  .menu button { flex-direction: column; justify-content: flex-start; gap: 0.3rem; min-height: 4rem; margin: -4px 0 0; padding: 0.55rem 0.1rem 0.4rem; border: 0; border-top: 4px solid transparent; font-size: 0.8125rem; line-height: 1.15; }
+  .update { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  .section-title { margin-top: 1.25rem; }
   .night-summary { grid-template-columns: 1fr; }
   .column em { display: none; }
   .column i { inset-inline: 0.5px; }

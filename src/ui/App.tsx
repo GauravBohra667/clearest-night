@@ -6,6 +6,8 @@ import { readShared, type Shared } from '../share/link'
 import { PlaceSearch } from './PlaceSearch'
 import { PlaceView, type Origin } from './PlaceView'
 import { setRedMode, useRedMode } from './redMode'
+import { SectionMenu } from './SectionMenu'
+import { useSection } from './sections'
 import { UpdateNotice } from './UpdateNotice'
 
 function useNow(): number {
@@ -38,13 +40,11 @@ function openingPlace(): Shown {
   return { place: saved ?? EXAMPLE_PLACE, origin: saved ? 'own' : 'example', night: null }
 }
 
-/** Once the reader picks a place of their own, the link no longer applies. */
-const forgetLink = () => window.history.replaceState(null, '', window.location.pathname)
-
 export function App() {
   const now = useNow()
   const [{ place, origin, night }, setShown] = useState(openingPlace)
   const red = useRedMode()
+  const { section, open, restart } = useSection()
   const [answer, setAnswer] = useState('')
   const [compared, setCompared] = useState(() => loadCompared(isValidZone))
   const others = useMemo(() => tidy(compared, place), [compared, place])
@@ -61,14 +61,15 @@ export function App() {
   function choosePlace(next: Place) {
     setShown({ place: next, origin: 'own', night: null })
     savePlace(next)
-    forgetLink()
+    // A new place starts with its answer, and any shared link no longer applies.
+    restart()
   }
 
   /** Keeps the night on screen, unlike choosing a place afresh. */
   function keepShared() {
     setShown((shown) => ({ ...shown, origin: 'own' }))
     savePlace(place)
-    forgetLink()
+    restart()
   }
 
   function changeCompared(next: Place[]) {
@@ -80,7 +81,6 @@ export function App() {
   function makeMain(next: Place) {
     changeCompared([place, ...others.filter((p) => p !== next)])
     choosePlace(next)
-    window.scrollTo(0, 0)
   }
 
   return (
@@ -99,12 +99,13 @@ export function App() {
           </p>
         )}
       </header>
+      <SectionMenu section={section} onOpen={open} />
 
       <main>
         <p className="visually-hidden" role="status">{answer}</p>
         <PlaceView
           key={`${placeKey(place)}${place.name}${night}`} place={place} origin={origin} sharedNight={night} onKeep={keepShared} now={now} onAnswer={setAnswer}
-          others={others} onOthers={changeCompared} onMakeMain={makeMain}
+          section={section} onOpen={open} others={others} onOthers={changeCompared} onMakeMain={makeMain}
         />
         <p className="warning">
           <strong>Never look at the Sun</strong> through binoculars or a telescope, even when it’s low. It can blind you
@@ -117,25 +118,31 @@ export function App() {
           Times are local to {place.name === 'My location' ? 'your location' : place.name} and assume a flat horizon.
           Hills, trees and street lights aren’t counted.
         </p>
-        <p>
-          <strong>Your privacy:</strong> no accounts, adverts or tracking. Two things are sent, both to{' '}
-          <a href="https://open-meteo.com/en/terms">Open-Meteo</a>: what you type in a search box, and the coordinates of each
-          place you open or compare, rounded to about 1 km, to get its weather. Open-Meteo may keep these in its server logs for up to 90 days.
-          Your places, how dark you say they are and their last forecasts are saved on this device. If you share a night, its place
-          goes in the link after a # sign, which browsers don’t send to our server.
-        </p>
-        <p>
-          Forecasts by <a href="https://open-meteo.com/">Open-Meteo.com</a>, including{' '}
-          <a href="https://www.ecmwf.int/">ECMWF</a> ensemble data (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),
-          turned into scores by us. Place names from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Stars from the{' '}
-          <a href="https://github.com/astronexus/HYG-Database">HYG Database</a> and objects from{' '}
-          <a href="https://github.com/mattiaverga/OpenNGC">OpenNGC</a> (both adapted,{' '}
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Constellation lines from{' '}
-          <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> (<a href="/data/DATA-LICENCES.md">BSD-3-Clause</a>). Meteor shower
-          figures from the <a href="https://www.imo.net/">International Meteor Organization</a>’s 2027 calendar. Planet orbits from{' '}
-          <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">NASA JPL</a>.
-          Made by <a href="https://github.com/GauravBohra667">Gaurav Bohra</a>.
-        </p>
+        <p>No accounts, adverts or tracking. Made by <a href="https://github.com/GauravBohra667">Gaurav Bohra</a>.</p>
+        <details className="more">
+          <summary>Your privacy</summary>
+          <p>
+            Two things are sent, both to{' '}
+            <a href="https://open-meteo.com/en/terms">Open-Meteo</a>: what you type in a search box, and the coordinates of each
+            place you open or compare, rounded to about 1 km, to get its weather. Open-Meteo may keep these in its server logs for up to 90 days.
+            Your places, how dark you say they are and their last forecasts are saved on this device. If you share a night, its place
+            goes in the link after a # sign, which browsers don’t send to our server.
+          </p>
+        </details>
+        <details className="more">
+          <summary>Credits and licences</summary>
+          <p>
+            Forecasts by <a href="https://open-meteo.com/">Open-Meteo.com</a>, including{' '}
+            <a href="https://www.ecmwf.int/">ECMWF</a> ensemble data (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),
+            turned into scores by us. Place names from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Stars from the{' '}
+            <a href="https://github.com/astronexus/HYG-Database">HYG Database</a> and objects from{' '}
+            <a href="https://github.com/mattiaverga/OpenNGC">OpenNGC</a> (both adapted,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Constellation lines from{' '}
+            <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> (<a href="/data/DATA-LICENCES.md">BSD-3-Clause</a>). Meteor shower
+            figures from the <a href="https://www.imo.net/">International Meteor Organization</a>’s 2027 calendar. Planet orbits from{' '}
+            <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">NASA JPL</a>.
+          </p>
+        </details>
       </footer>
       <UpdateNotice />
     </>

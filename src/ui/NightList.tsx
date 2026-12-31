@@ -16,6 +16,7 @@ export function NightList({ week, zone, now, selected, onSelect }: Props) {
   return (
     <section className="ranking" aria-labelledby="ranking-title">
       <h2 id="ranking-title">The next seven nights, best first</h2>
+      <p className="muted">Pick a night to see it hour by hour.</p>
       <ol>
         {week.ranked.map((entry, i) => {
           const { night, best, score, rating, confidence, hasForecast } = entry

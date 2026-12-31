@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState, type RefObject } from 'react'
 import { MOST_PLACES } from '../places/compared'
 import { darkPlacesFrom } from '../places/darkSky'
 import { placeKey, type Place } from '../places/place'
@@ -181,12 +181,13 @@ interface Props {
   onDate: (date: string) => void
   onOthers: (others: Place[]) => void
   onMakeMain: (place: Place) => void
+  /** The section's title, to return to when a place is removed. */
+  title: RefObject<HTMLHeadingElement | null>
 }
 
-export function ComparePlaces({ main, mainWeek, others, date, isComing, tonight, now, onDate, onOthers, onMakeMain }: Props) {
+export function ComparePlaces({ title, main, mainWeek, others, date, isComing, tonight, now, onDate, onOthers, onMakeMain }: Props) {
   const [weeks, setWeeks] = useState<Record<string, PlaceWeek>>({})
   const [notice, setNotice] = useState('')
-  const title = useRef<HTMLHeadingElement>(null)
   // Stable, so a finished forecast is reported once.
   const [report] = useState(() => (key: string, state: PlaceWeek) => setWeeks((all) => ({ ...all, [key]: state })))
 
@@ -232,9 +233,8 @@ export function ComparePlaces({ main, mainWeek, others, date, isComing, tonight,
         : comparisonAnswer(compared, ranking, when)
 
   return (
-    <section className="compare" aria-labelledby="compare-title">
+    <section className="compare" aria-label="Compare places">
       {others.map((place) => <PlaceForecast key={placeKey(place)} place={place} now={now} onChange={report} />)}
-      <h2 id="compare-title" ref={title} tabIndex={-1}>Compare places</h2>
       <p className="compare-answer" aria-live="polite">{answer}</p>
       {isComing && later && (
         <p className="compare-later">

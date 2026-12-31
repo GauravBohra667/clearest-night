@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import type { Night } from '../engine'
 import { placeKey, type Place } from '../places/place'
 import type { NightScore } from '../scoring/week'
@@ -10,6 +11,7 @@ import { GEAR, nightMoments, targetsFor, type Target } from '../sky/targets'
 import { cloudWords } from './answer'
 import { clock } from './format'
 import { GearIcon } from './GearIcon'
+import type { Section } from './sections'
 import { Showers } from './Showers'
 import { FACING_HEIGHT, SkyMap } from './SkyMap'
 import { Term } from './Term'
@@ -18,6 +20,7 @@ import { useSky } from './useSky'
 import { LEVELS, useSkyChoices } from './useSkyLevel'
 
 const GEAR_TITLES: Record<Gear, string> = { eyes: 'With just your eyes', binoculars: 'With binoculars', telescope: 'With a small telescope' }
+const GEAR_CHOICES: Record<Gear, string> = { eyes: 'Just your eyes', binoculars: 'Binoculars', telescope: 'Small telescope' }
 const SHOW_FIRST = 4
 
 function TargetList({ gear, targets, zone, selected, onShow }: {
@@ -30,7 +33,7 @@ function TargetList({ gear, targets, zone, selected, onShow }: {
       <h3 id={`gear-${gear}`}><GearIcon gear={gear} />{GEAR_TITLES[gear]}</h3>
       {targets.length === 0 && (
         <p className="muted">
-          Nothing extra stands out in these hours{gear === 'eyes' ? '.' : ' beyond what’s above. Try the whole night, or a darker sky.'}
+          {gear === 'eyes' ? 'Nothing stands out' : 'Nothing more to find with these'} in these hours. Try the whole night, or a darker sky.
         </p>
       )}
       <ul>
@@ -68,13 +71,14 @@ interface Props {
   time: NightTime
   /** Null for nights without a forecast. */
   forecast: NightScore | null
+  section: Section
+  onOpen: (section: Section) => void
 }
 
 export function WhatToSee(props: Props) {
   const { data, failed, retry } = useSky()
   return (
-    <section className="see" aria-labelledby="see-title">
-      <h2 id="see-title">What to look for</h2>
+    <div className="see" hidden={props.section !== 'look' && props.section !== 'map'}>
       {data ? (
         <SkyGuide {...props} data={data} />
       ) : failed ? (
@@ -82,11 +86,12 @@ export function WhatToSee(props: Props) {
       ) : (
         <p className="map-waiting">Loading the star map…</p>
       )}
-    </section>
+    </div>
   )
 }
 
-function SkyGuide({ night, place, time, forecast, data }: Props & { data: SkyData }) {
+/** The map, then the choices both sections share, then the list. */
+function SkyGuide({ night, place, time, forecast, data, section, onOpen }: Props & { data: SkyData }) {
   const key = placeKey(place)
   const { zone } = place
   const { level, chosen } = useSkyChoices([key])[0]!
@@ -96,6 +101,7 @@ function SkyGuide({ night, place, time, forecast, data }: Props & { data: SkyDat
   const [span, setSpan] = useState<'best' | 'night' | null>(null)
   const useBest = best !== null && (span ?? (forecast!.rating === 'poor' ? 'night' : 'best')) === 'best'
 
+  const [gear, setGear] = useState<Gear>('eyes')
   const [selected, setSelected] = useState<Target | null>(null)
   const [view, setView] = useState<View>({ altitude: FACING_HEIGHT, azimuth: place.latitude >= 0 ? 180 : 0, field: 100 })
   const mapRef = useRef<HTMLDivElement>(null)
@@ -109,9 +115,13 @@ function SkyGuide({ night, place, time, forecast, data }: Props & { data: SkyDat
 
   function show(target: Target) {
     const { altitude, azimuth, ms } = target.best
-    setSelected(target)
-    time.setMs(ms)
-    setView({ altitude: Math.min(80, altitude), azimuth, field: 60 })
+    // Open the map first, so it's there to move to.
+    flushSync(() => {
+      setSelected(target)
+      time.setMs(ms)
+      setView({ altitude: Math.min(80, altitude), azimuth, field: 60 })
+      onOpen('map')
+    })
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     mapRef.current?.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' })
     mapRef.current?.focus({ preventScroll: true })
@@ -119,6 +129,16 @@ function SkyGuide({ night, place, time, forecast, data }: Props & { data: SkyDat
 
   return (
     <>
+      <div hidden={section !== 'map'}>
+        <SkyMap
+          data={data} night={night} place={place} level={level} time={time} view={view} onView={setView}
+          targets={targets} selected={selected} mapRef={mapRef}
+        />
+        <p className="map-list-link">
+          <button type="button" className="link" onClick={() => onOpen('look')}>See the list of what’s worth finding</button>
+        </p>
+      </div>
+
       <div className="see-options">
         <fieldset>
           <legend>How dark is your sky?</legend>
@@ -152,35 +172,43 @@ function SkyGuide({ night, place, time, forecast, data }: Props & { data: SkyDat
                 <span><strong>Any time</strong>The whole night</span>
               </label>
             </div>
+            <p className="muted">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a></p>
           </fieldset>
         )}
       </div>
       {cloud !== null && cloud >= 50 && (
-        <p className="note">These are all up, but {cloudWords(cloud)} is forecast, so you may not see them.</p>
+        <p className="note">Everything here is up, but {cloudWords(cloud)} is forecast, so you may not see it.</p>
       )}
 
-      <SkyMap
-        data={data} night={night} place={place} level={level} time={time} view={view} onView={setView}
-        targets={targets} selected={selected} mapRef={mapRef}
-      />
-
-      <div className="gears">
-        {GEAR.map((gear) => (
-          <TargetList
-            key={gear} gear={gear} zone={zone} selected={selected?.id ?? null} onShow={show}
-            targets={targets.filter((t) => t.gear === gear)}
-          />
-        ))}
+      <div hidden={section !== 'look'}>
+        <fieldset className="gear-choice">
+          <legend>What will you use?</legend>
+          <div className="choices">
+            {GEAR.map((value) => {
+              const count = targets.filter((t) => t.gear === value).length
+              return (
+                <label key={value}>
+                  <input type="radio" name="gear" checked={gear === value} onChange={() => setGear(value)} />
+                  <span><strong>{GEAR_CHOICES[value]}</strong>{count === 0 ? 'Nothing to add' : `${count} ${value === 'eyes' ? 'to find' : 'more to find'}`}</span>
+                </label>
+              )
+            })}
+          </div>
+        </fieldset>
+        <TargetList
+          key={gear} gear={gear} zone={zone} selected={selected?.id ?? null} onShow={show}
+          targets={targets.filter((t) => t.gear === gear)}
+        />
+        <p className="muted see-notes">
+          A{' '}
+          <Term meaning="Hold your arm out straight and make a fist. It covers about 10° of sky, whatever your size, because people with bigger hands have longer arms.">
+            fist at arm’s length
+          </Term>{' '}
+          covers about 10° of sky, and three fingers about 5°. Whether you’ll see something is our estimate from its brightness,
+          height, the Moon, twilight and the sky you chose.
+        </p>
+        <Showers night={night} place={place} moments={moments} level={level} />
       </div>
-      <p className="muted see-notes">
-        A{' '}
-        <Term meaning="Hold your arm out straight and make a fist. It covers about 10° of sky, whatever your size, because people with bigger hands have longer arms.">
-          fist at arm’s length
-        </Term>{' '}
-        covers about 10° of sky, and three fingers about 5°. Whether you’ll see something is our estimate from its brightness,
-        height, the Moon, twilight and the sky you chose.
-      </p>
-      <Showers night={night} place={place} moments={moments} level={level} />
     </>
   )
 }

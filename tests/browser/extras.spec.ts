@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test as base, type Page } from '@playwright/test'
 import ICAL from 'ical.js'
+import { openSection, SECTION_NAMES } from './menu'
 import { NOW, mockWeather } from './weather'
 
 const test = base.extend<{ problems: string[] }>({
@@ -49,18 +50,23 @@ async function strongest(page: Page, png: Buffer): Promise<{ red: number; other:
 
 test('red night mode shows no green or blue anywhere, and is remembered', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.map-view canvas')).toBeVisible()
+  await expect(page.locator('.gauge')).toBeVisible()
   expect((await strongest(page, await page.screenshot())).other).toBeGreaterThan(200)
   await redButton(page).click()
   await expect(redButton(page)).toHaveAttribute('aria-pressed', 'true')
-  await page.getByText('Show the maths').click()
-  // A window as tall as the page. A stitched full-page picture would miss the red filter.
   const normal = page.viewportSize()!
-  await page.setViewportSize({ ...normal, height: await page.evaluate(() => document.documentElement.scrollHeight) })
-  const whole = await strongest(page, await page.screenshot({ animations: 'disabled' }))
-  await page.setViewportSize(normal)
-  expect(whole.other).toBeLessThanOrEqual(2)
-  expect(whole.red).toBe(255)
+  for (const section of SECTION_NAMES) {
+    await openSection(page, section)
+    if (section === 'Hourly') await page.getByText('Show the maths').click()
+    if (section === 'Sky map') await expect(page.locator('.map-view canvas')).toBeVisible()
+    // A window as tall as the page. A stitched full-page picture would miss the red filter.
+    await page.setViewportSize({ ...normal, height: await page.evaluate(() => document.documentElement.scrollHeight) })
+    const whole = await strongest(page, await page.screenshot({ animations: 'disabled' }))
+    await page.setViewportSize(normal)
+    expect(whole.other, section).toBeLessThanOrEqual(2)
+    expect(whole.red, section).toBe(255)
+  }
+  await openSection(page, 'Best night')
   // Dialogs and tooltips are drawn above the page, so check them on their own.
   await hero(page).getByRole('button', { name: 'Share' }).click()
   await expect(dialog(page)).toBeVisible()
@@ -76,11 +82,14 @@ test('red night mode shows no green or blue anywhere, and is remembered', async 
 
 test('red night mode is still readable, by the accessibility rules', async ({ page }) => {
   await page.goto('/')
+  await openSection(page, 'Hourly')
   await redButton(page).click()
-  await expect(page.locator('.map-view canvas')).toBeVisible()
   await page.getByText('Show the maths').click()
-  const { violations } = await new AxeBuilder({ page }).analyze()
-  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([])
+  for (const section of SECTION_NAMES) {
+    await openSection(page, section)
+    const { violations } = await new AxeBuilder({ page }).analyze()
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`), section).toEqual([])
+  }
 })
 
 test('adds the best night to a calendar', async ({ page }) => {
@@ -117,6 +126,7 @@ test('shares a picture and a link, and the link opens the same night', async ({ 
   await page.goto(link)
   await expect(page.locator('.where')).toContainText('Keswick')
   await expect(page.getByText('From a shared link')).toBeVisible()
+  await openSection(page, 'Hourly')
   await expect(page.getByRole('heading', { name: /^Saturday 2 January 2027/ })).toBeVisible()
 })
 
@@ -133,8 +143,9 @@ test('a shared link doesn’t replace your own place until you say so', async ({
   await page.evaluate((hash) => { location.hash = hash }, link('2027-01-04').slice(1))
   await expect(page.locator('.where')).toContainText('Sydney')
   await expect(page.getByText('You were sent Monday 4 January.')).toBeVisible()
-  await page.getByRole('link', { name: 'See that night' }).click()
-  await expect(page.getByRole('heading', { name: /^Monday 4 January 2027/ })).toBeFocused()
+  await page.getByRole('button', { name: 'See that night' }).click()
+  await expect(page.getByRole('heading', { name: /^Monday 4 January 2027/ })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
   await page.goto('about:blank')
   await page.goto('/')
   await expect(page.locator('.where')).toContainText('Edinburgh')
@@ -156,6 +167,7 @@ test('a broken link just opens the app', async ({ page }) => {
 
 test('shows the maths for the time on the slider', async ({ page }) => {
   await page.goto('/')
+  await openSection(page, 'Hourly')
   await page.getByText('Show the maths').click()
   const maths = page.locator('.maths')
   await expect(maths).toContainText('for Keswick at 20:00')
@@ -169,7 +181,7 @@ test('shows the maths for the time on the slider', async ({ page }) => {
   expect(Math.round(Number(/= ([\d.]+)$/.exec(sum)![1]))).toBe(Number(score))
   await maths.getByRole('combobox').selectOption('Moon')
   await expect(maths).toContainText('The Moon is so close')
-  await page.getByRole('slider', { name: 'Map time' }).press('ArrowRight')
+  await page.getByRole('slider', { name: 'Time', exact: true }).press('ArrowRight')
   await expect(maths).toContainText('for Keswick at 20:10')
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
 })
@@ -189,15 +201,16 @@ test('asks again soon if the 51 runs didn’t load', async ({ page, problems }) 
 
 test('nothing runs off the side at any width', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.map-view canvas')).toBeVisible()
-  for (const width of [320, 390, 600, 740, 768, 900, 1024, 1280]) {
+  await expect(page.locator('.gauge')).toBeVisible()
+  for (const section of SECTION_NAMES) for (const width of [320, 390, 600, 740, 768, 900, 1024, 1280]) {
     await page.setViewportSize({ width, height: 900 })
+    await openSection(page, section)
     // The page hides sideways overflow because of the full-width scene, so measure what's in it.
     const outside = await page.evaluate(() =>
       [...document.querySelectorAll('#root *')]
         .filter((e) => !e.closest('.scene, .table-scroll, .map-view, .timeline') && e.getBoundingClientRect().right > innerWidth + 1)
         .map((e) => e.className || e.tagName))
-    expect(outside, `at ${width} pixels`).toEqual([])
+    expect(outside, `${section} at ${width} pixels`).toEqual([])
   }
 })
 
@@ -229,9 +242,21 @@ test('the scene rests when it is scrolled out of sight', async ({ page }) => {
 test('nothing but the scene keeps moving for more than a few seconds', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.gauge')).toBeVisible()
-  await expect(page.locator('.map-view canvas')).toBeVisible()
+  await openSection(page, 'What to see')
+  await page.getByRole('radio', { name: /^Binoculars/ }).check()
   await page.locator('#gear-binoculars svg').scrollIntoViewIfNeeded()
   await expect(page.locator('#gear-binoculars .icon-binoculars')).toBeVisible()
   const endless = await page.evaluate(() => document.getAnimations().filter((a) => a.effect!.getComputedTiming().endTime === Infinity).length)
   expect(endless).toBe(0)
+})
+
+test('the scene also rests while another section is open, and starts again after', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.gauge')).toBeVisible()
+  await openSection(page, 'Hourly')
+  await page.waitForTimeout(300)
+  expect(await sceneChanges(page)).toBe(false)
+  await openSection(page, 'Best night')
+  await page.waitForTimeout(300)
+  expect(await sceneChanges(page)).toBe(true)
 })

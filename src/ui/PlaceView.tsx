@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { describeDarkness, fromLocal } from '../engine'
 import type { Place } from '../places/place'
 import { comingNights, scoreWeek, type Week } from '../scoring/week'
@@ -11,6 +12,7 @@ import { NightDetail } from './NightDetail'
 import { NightList } from './NightList'
 import { PixelSky } from './PixelSky'
 import { ScoreGauge } from './ScoreGauge'
+import type { Section } from './sections'
 import { ShareNight } from './ShareNight'
 import { Term } from './Term'
 
@@ -48,15 +50,15 @@ function Hero({ week, state, place, now }: { week: Week | null; state: ForecastS
       <>
         <h1>No cloud forecast</h1>
         <p className="detail">
-          We can’t pick a best night without one. Darkness, the Moon and planets are worked out on your device, so they’re
-          still right below.
+          We can’t pick a best night without one. Darkness, the Moon and planets are worked out on your device, so the
+          other sections still work.
         </p>
         <Freshness state={state} now={now} />
       </>
     ) : (
       <>
         <h1 className="is-loading">Checking the next seven nights…</h1>
-        <p className="detail">Getting the cloud forecast. The sky details below are ready now.</p>
+        <p className="detail">Getting the cloud forecast. The other sections are ready now.</p>
       </>
     )
   }
@@ -100,9 +102,16 @@ interface Props {
   others: Place[]
   onOthers: (others: Place[]) => void
   onMakeMain: (place: Place) => void
+  /** The part of the app on screen. */
+  section: Section
+  onOpen: (section: Section) => void
 }
 
-export function PlaceView({ place, origin, sharedNight, onKeep, now, onAnswer, others, onOthers, onMakeMain }: Props) {
+const TITLES: Record<Exclude<Section, 'best'>, string> = {
+  hours: 'Hour by hour', look: 'What to see', map: 'Sky map', compare: 'Compare places',
+}
+
+export function PlaceView({ place, origin, sharedNight, onKeep, now, onAnswer, others, onOthers, onMakeMain, section, onOpen }: Props) {
   const { zone } = place
   const state = useForecast(place)
   const { forecast } = state
@@ -125,7 +134,7 @@ export function PlaceView({ place, origin, sharedNight, onKeep, now, onAnswer, o
   }, [coming, shown, place, zone])
   const scored = week?.nights.find((n) => n.night.date === shown) ?? null
 
-  const nightTitle = useRef<HTMLHeadingElement>(null)
+  const title = useRef<HTMLHeadingElement>(null)
   const headline = week && answerFor(week, zone, now).headline
   const failed = !week && state.problem !== null
   useEffect(() => {
@@ -133,12 +142,13 @@ export function PlaceView({ place, origin, sharedNight, onKeep, now, onAnswer, o
     else if (failed) onAnswer(`${place.name}: no cloud forecast available`)
   }, [headline, failed, place.name, onAnswer])
 
-  /** The address bar holds the shared link, so scroll without changing it. */
-  function goToNight(event: MouseEvent) {
-    event.preventDefault()
-    setDate(sharedNight)
-    nightTitle.current?.scrollIntoView()
-    nightTitle.current?.focus({ preventScroll: true })
+  function openNight(next: string) {
+    // Show the section first, so its title is there to move to.
+    flushSync(() => {
+      setDate(next)
+      onOpen('hours')
+    })
+    title.current?.focus({ preventScroll: true })
   }
 
   const move = (days: number) => setDate(addDays(shown, days))
@@ -147,62 +157,72 @@ export function PlaceView({ place, origin, sharedNight, onKeep, now, onAnswer, o
 
   return (
     <>
-      <section className="answer" aria-label="Best night">
-        <PixelSky cloud={week?.best?.best?.cloud ?? 0} />
-        <p className="where">
-          <strong>{place.name}</strong> {place.region}
-          {origin === 'example' && <span className="tag">Example place</span>}
-          {origin === 'shared' && <span className="tag">From a shared link</span>}
-        </p>
-        {origin === 'shared' && (
-          <p className="shared-note">
-            {sharedIsOver && 'The night in this link has passed, so here’s the coming week. '}
-            {sharedNight !== null && !sharedIsOver && (
-              <>You were sent {weekday(sharedNight)} {shortDate(sharedNight)}. <a href="#night-title" onClick={goToNight}>See that night</a>{' '}</>
-            )}
-            <button type="button" className="link" onClick={onKeep}>Save as my place</button>
+      <div hidden={section !== 'best'}>
+        <section className="answer" aria-label="Best night">
+          <PixelSky cloud={week?.best?.best?.cloud ?? 0} />
+          <p className="where">
+            <strong>{place.name}</strong> {place.region}
+            {origin === 'example' && <span className="tag">Example place</span>}
+            {origin === 'shared' && <span className="tag">From a shared link</span>}
           </p>
-        )}
-        <Hero week={week} state={state} place={place} now={now} />
-      </section>
+          {origin === 'shared' && (
+            <p className="shared-note">
+              {sharedIsOver && 'The night in this link has passed, so here’s the coming week. '}
+              {sharedNight !== null && !sharedIsOver && (
+                <>You were sent {weekday(sharedNight)} {shortDate(sharedNight)}. <button type="button" className="link" onClick={() => openNight(sharedNight)}>See that night</button>{' '}</>
+              )}
+              <button type="button" className="link" onClick={onKeep}>Save as my place</button>
+            </p>
+          )}
+          <Hero week={week} state={state} place={place} now={now} />
+        </section>
 
-      {week && <NightList week={week} zone={zone} now={now} selected={shown} onSelect={setDate} />}
-      {week && <HowScored />}
+        {week && <NightList week={week} zone={zone} now={now} selected={shown} onSelect={openNight} />}
+        {week && <HowScored />}
+      </div>
 
-      <ComparePlaces
-        main={place} mainWeek={{ ...state, week }} others={others} date={shown} isComing={coming !== undefined}
-        tonight={tonight} now={now} onDate={setDate} onOthers={onOthers} onMakeMain={onMakeMain}
-      />
-
-      <section className="night" aria-labelledby="night-title">
-        <div className="night-picker">
-          <h2 id="night-title" ref={nightTitle} tabIndex={-1}>
-            {longDate(night.date)}
-            <span>
-              {isBest ? 'The best night' : shown === tonight ? 'Tonight' : 'Evening to next morning'}
-            </span>
-          </h2>
-          <div className="night-controls">
-            <button type="button" className="button" onClick={() => move(-1)} disabled={shown <= FIRST_DATE}>
-              <span aria-hidden="true">←</span> Earlier
-            </button>
-            <button type="button" className="button" onClick={() => move(1)} disabled={shown >= LAST_DATE}>
-              Later <span aria-hidden="true">→</span>
-            </button>
-            <label>
-              <span>Pick a date</span>
-              <input
-                type="date" value={shown} min={FIRST_DATE} max={LAST_DATE}
-                onChange={({ target }) => {
-                  if (target.value >= FIRST_DATE && target.value <= LAST_DATE) setDate(target.value)
-                }}
-              />
-            </label>
+      {section !== 'best' && (
+        <>
+          <h1 className="section-title" ref={title} tabIndex={-1}>{TITLES[section]}</h1>
+          <div className="night-picker">
+            <h2>
+              {longDate(night.date)}
+              <span>
+                {place.name} · {isBest ? 'The best night' : shown === tonight ? 'Tonight' : 'Evening to next morning'}
+              </span>
+            </h2>
+            <div className="night-controls">
+              <button type="button" className="button" onClick={() => move(-1)} disabled={shown <= FIRST_DATE}>
+                <span aria-hidden="true">←</span> Earlier
+              </button>
+              <button type="button" className="button" onClick={() => move(1)} disabled={shown >= LAST_DATE}>
+                Later <span aria-hidden="true">→</span>
+              </button>
+              <label>
+                <span>Pick a date</span>
+                <input
+                  type="date" value={shown} min={FIRST_DATE} max={LAST_DATE}
+                  onChange={({ target }) => {
+                    if (target.value >= FIRST_DATE && target.value <= LAST_DATE) setDate(target.value)
+                  }}
+                />
+              </label>
+            </div>
           </div>
-        </div>
-        {other && <ShareNight entry={other} place={place} fetchedAt={forecast!.fetchedAt} />}
-        <NightDetail key={night.date} dark={night} place={place} now={now} scored={scored} />
-      </section>
+        </>
+      )}
+
+      {/* The sections stay loaded while hidden, so choices made in one are still there later. */}
+      <div hidden={section !== 'compare'}>
+        <ComparePlaces
+          main={place} mainWeek={{ ...state, week }} others={others} date={shown} isComing={coming !== undefined} title={title}
+          tonight={tonight} now={now} onDate={setDate} onOthers={onOthers} onMakeMain={onMakeMain}
+        />
+      </div>
+      <NightDetail
+        key={night.date} dark={night} place={place} now={now} scored={scored} section={section} onOpen={onOpen}
+        share={other && <ShareNight entry={other} place={place} fetchedAt={forecast!.fetchedAt} />}
+      />
     </>
   )
 }

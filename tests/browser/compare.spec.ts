@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test as base, type Page } from '@playwright/test'
+import { openSection } from './menu'
 import { NOW, mockWeather, oneClearSpell } from './weather'
 
 const test = base.extend<{ problems: string[] }>({
@@ -19,6 +20,7 @@ const compare = (page: Page) => page.getByRole('region', { name: 'Compare places
 const answer = (page: Page) => page.locator('.compare-answer')
 const column = (page: Page, name: string) => compare(page).locator('.compare-columns > li').filter({ has: page.getByRole('heading', { name, exact: true }) })
 async function add(page: Page, ...names: string[]) {
+  await openSection(page, 'Compare')
   const list = page.getByText('Pick a UK dark sky place')
   if (!(await page.locator('.dark-places').isVisible())) await list.click()
   for (const name of names) await page.getByRole('button', { name: `Add ${name}` }).click()
@@ -26,6 +28,7 @@ async function add(page: Page, ...names: string[]) {
 
 test('a dark sky place with the same weather wins, with its assumption shown', async ({ page }) => {
   await page.goto('/')
+  await openSection(page, 'Compare')
   await expect(answer(page)).toHaveText('Add up to four places to see if somewhere else is clearer or darker on Saturday night.')
   await add(page, 'Northumberland')
   await expect(answer(page)).toHaveText('Northumberland is the best choice on Saturday night. Compared with Keswick, it’s darker, with similar weather.')
@@ -70,8 +73,10 @@ test('changing how dark a place is updates the verdict and the target list', asy
   await page.getByLabel('How dark is Keswick?').selectOption('country')
   await expect(column(page, 'Northumberland')).toContainText('Much the same')
   await expect(answer(page)).toContainText('Keswick is the best choice')
+  await openSection(page, 'What to see')
   await expect(page.getByRole('radio', { name: /Countryside/ })).toBeChecked()
   await page.getByRole('radio', { name: /City/ }).check()
+  await openSection(page, 'Compare')
   await expect(page.getByLabel('How dark is Keswick?')).toHaveValue('city')
   await expect(column(page, 'Northumberland')).toContainText('Darker, with similar weather')
 })
@@ -82,6 +87,7 @@ test('adds a searched place by keyboard, refuses repeats and stops at five', asy
     json: { results: [{ id: 1, name: 'Edinburgh', latitude: 55.95206, longitude: -3.19648, timezone: 'Europe/London', country: 'United Kingdom', admin1: 'Scotland' }] },
   }))
   await page.goto('/')
+  await openSection(page, 'Compare')
   const search = page.getByRole('combobox', { name: 'Add a place to compare' })
   for (const expected of ['Edinburgh added.', 'Edinburgh is already here.']) {
     await search.fill('Edinburgh')
@@ -100,9 +106,12 @@ test('see more swaps the main place without losing the old one', async ({ page }
   await page.goto('/')
   await add(page, 'Northumberland')
   await page.getByRole('button', { name: 'See more about Northumberland' }).click()
+  await expect(page.locator('.where')).toBeVisible()
   await expect(page.locator('.where')).toContainText('Northumberland')
+  await openSection(page, 'Compare')
   await expect(column(page, 'Northumberland')).toContainText('Your place')
   await expect(column(page, 'Keswick')).toContainText('Less dark, with similar weather')
+  await openSection(page, 'What to see')
   await expect(page.getByText('We’ve assumed countryside, as this is an official dark sky place.')).toBeVisible()
 })
 

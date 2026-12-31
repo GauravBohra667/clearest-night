@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test as base, type Page } from '@playwright/test'
+import { menuButton, openSection, SECTION_NAMES } from './menu'
 import { NOW, breakWeather, mockWeather } from './weather'
 
 const GEOCODER = 'https://geocoding-api.open-meteo.com/**'
@@ -40,10 +41,13 @@ test('opens on an example with one clear answer in view', async ({ page }) => {
   for (const part of [heading(page), page.locator('.gauge'), page.locator('.answer .detail')]) await expect(part).toBeInViewport()
 })
 
-test('weather data is credited next to where it is shown, twice', async ({ page }) => {
+test('weather data is credited next to where it is shown', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.answer').getByRole('link', { name: 'Open-Meteo.com' })).toHaveAttribute('href', 'https://open-meteo.com/')
-  await expect(page.locator('.night .source').getByRole('link', { name: 'Open-Meteo.com' })).toBeVisible()
+  for (const name of ['Hourly', 'What to see', 'Sky map'] as const) {
+    await openSection(page, name)
+    await expect(page.locator('main').getByRole('link', { name: 'Open-Meteo.com' })).toBeVisible()
+  }
 })
 
 test('ranks seven nights and opens any of them', async ({ page }) => {
@@ -55,6 +59,9 @@ test('ranks seven nights and opens any of them', async ({ page }) => {
   expect(scores.map(Number)).toEqual(scores.map(Number).sort((a, b) => b - a))
   await nights(page).filter({ hasText: 'Tonight' }).click()
   await expect(page.getByRole('heading', { name: /Thursday 31 December 2026/ })).toContainText('Tonight')
+  await expect(heading(page)).toHaveText('Hour by hour')
+  await expect(heading(page)).toBeFocused()
+  await openSection(page, 'Best night')
   // The answer at the top doesn't change with the night being viewed.
   await expect(heading(page)).toHaveText(BEST)
 })
@@ -100,6 +107,7 @@ test('search by keyboard alone, and the place is remembered', async ({ page }) =
 
 test('dates beyond the forecast show the sky only, including a June night', async ({ page }) => {
   await page.goto('/')
+  await openSection(page, 'Hourly')
   await page.getByLabel('Pick a date').fill('2027-06-21')
   await expect(page.getByText('It never gets fully dark.')).toBeVisible()
   await expect(page.getByText('There’s no cloud forecast for this date')).toBeVisible()
@@ -110,11 +118,13 @@ test('dates beyond the forecast show the sky only, including a June night', asyn
 
 test('the time slider works by keyboard and says what it shows', async ({ page }) => {
   await page.goto('/')
+  await openSection(page, 'Hourly')
   const slider = page.getByRole('slider', { name: 'Time', exact: true })
   await expect(slider).toHaveAttribute('aria-valuetext', /^20:00: fully dark\. Moon below the horizon\. \d+% cloud\. Score \d+ out of 100\.$/)
   await slider.focus()
   await page.keyboard.press('ArrowRight')
   await expect(slider).toHaveAttribute('aria-valuetext', /^20:10/)
+  await openSection(page, 'Best night')
   await nights(page).filter({ hasText: 'Tonight' }).click()
   await expect(page.getByText('That’s now.')).toBeVisible()
   await slider.focus()
@@ -125,11 +135,13 @@ test('the time slider works by keyboard and says what it shows', async ({ page }
 
 test('the chart is also available as a table, opened by keyboard', async ({ page }) => {
   await page.goto('/')
+  await openSection(page, 'Hourly')
   await page.getByText('Hour by hour in numbers').first().focus()
   await page.keyboard.press('Enter')
   const row = page.getByRole('row', { name: /^20:00/ })
   await expect(row).toContainText('fully dark')
   await expect(row).toContainText('6 mph')
+  await openSection(page, 'Best night')
   await page.getByText('How the score works').click()
   await expect(page.getByText('These weights are our judgement, not science')).toBeVisible()
 })
@@ -195,7 +207,9 @@ test('weather service down: the sky still works, and it can recover', async ({ p
   await breakWeather(page)
   await page.goto('/')
   await expect(heading(page)).toHaveText('No cloud forecast')
+  await openSection(page, 'Hourly')
   await expect(page.getByText('Fully dark from 18:11 to 06:20')).toBeVisible()
+  await openSection(page, 'Best night')
   await mockWeather(page)
   await page.getByRole('button', { name: 'Try again' }).click()
   await expect(heading(page)).toHaveText(BEST)
@@ -228,6 +242,7 @@ test('offline after one visit: last forecast shown with its age', async ({ page,
   await expect(heading(page)).toHaveText(BEST)
   await expect(page.getByText('You’re offline.')).toBeVisible()
   await expect(page.getByText('Showing the last forecast. Last updated 5 hours ago.')).toBeVisible()
+  await openSection(page, 'What to see')
   await expect(page.getByRole('button', { name: 'Show on map: The Pleiades (M45)' })).toBeVisible()
   await page.getByRole('combobox', { name: 'Search for a place' }).fill('Edinburgh')
   await expect(page.getByText('so search isn’t available')).toBeVisible()
@@ -254,13 +269,100 @@ for (const [name, cloud] of [['a good week', undefined], ['a poor week', () => 9
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
     await expect(page.locator('.gauge')).toBeVisible()
-    await page.getByText('Hour by hour in numbers').first().click()
-    await page.getByText('How the score works').click()
-    await page.getByText(/^What’s up at .* as a list$/).click()
-    await page.getByRole('button', { name: /^Show \d+ more$/ }).first().click()
-    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
-    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([])
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+    await page.getByText('Your privacy').click()
+    await page.getByText('Credits and licences').click()
+    const inside = {
+      'Best night': () => page.getByText('How the score works').click(),
+      Hourly: () => page.getByText('Hour by hour in numbers').first().click(),
+      'What to see': () => page.getByRole('button', { name: /^Show \d+ more$/ }).click(),
+      'Sky map': () => page.getByText(/^What’s up at .* as a list$/).click(),
+      Compare: () => page.getByText('Pick a UK dark sky place').click(),
+    }
+    for (const section of SECTION_NAMES) {
+      await openSection(page, section)
+      await inside[section]()
+      // From the top, or a row half under the menu mid-scroll is measured as too small to tap.
+      await page.evaluate(() => scrollTo(0, 0))
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`), section).toEqual([])
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), section).toBeLessThanOrEqual(0)
+    }
     expect(await page.locator('.cursor').evaluate((e) => getComputedStyle(e).transitionDuration)).toBe('0s')
   })
 }
+
+test('the menu opens one section at a time, and Back and reload keep your place', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.gauge')).toBeVisible()
+  await expect(menuButton(page, 'Best night')).toHaveAttribute('aria-current', 'page')
+  for (const [name, title] of [['Hourly', 'Hour by hour'], ['What to see', 'What to see'], ['Sky map', 'Sky map'], ['Compare', 'Compare places']] as const) {
+    await openSection(page, name)
+    await expect(heading(page)).toHaveText(title)
+    await expect(page.locator('.menu [aria-current]')).toHaveText(name)
+    await expect(page.locator('.gauge')).toBeHidden()
+    expect(await page.evaluate(() => scrollY)).toBe(0)
+    // The menu stays in reach at the end of the section too.
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
+    await expect(menuButton(page, 'Best night')).toBeInViewport({ ratio: 0.95 })
+  }
+  await page.goBack()
+  await expect(heading(page)).toHaveText('Sky map')
+  await page.reload()
+  await expect(heading(page)).toHaveText('Sky map')
+  expect(new URL(page.url()).hash).toBe('')
+  await openSection(page, 'Best night')
+  await expect(heading(page)).toHaveText(BEST)
+})
+
+test('no section is a long scroll', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.gauge')).toBeVisible()
+  for (const name of SECTION_NAMES) {
+    await openSection(page, name)
+    const screens = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight)
+    expect(screens, name).toBeLessThan(4.5)
+  }
+})
+
+test('choices survive moving between sections, and the menu works by keyboard', async ({ page }) => {
+  await page.goto('/')
+  await menuButton(page, 'Hourly').focus()
+  await page.keyboard.press('Enter')
+  await page.getByRole('slider', { name: 'Time', exact: true }).press('ArrowRight')
+  await menuButton(page, 'Hourly').focus()
+  await page.keyboard.press('Tab')
+  await expect(menuButton(page, 'What to see')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await page.getByRole('radio', { name: /^Binoculars/ }).check()
+  await openSection(page, 'Sky map')
+  await expect(page.locator('.map-about')).toContainText('20:10')
+  await page.getByRole('button', { name: 'See the list' }).click()
+  await expect(page.getByRole('heading', { name: 'With binoculars' })).toBeVisible()
+  await page.getByRole('button', { name: 'Later' }).click()
+  await openSection(page, 'Hourly')
+  await expect(page.getByRole('heading', { level: 2 })).toContainText('Sunday 3 January 2027')
+})
+
+test('tabbing never leaves the focus hidden behind the menu', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await expect(page.locator('.gauge')).toBeVisible()
+  for (const name of SECTION_NAMES) {
+    await openSection(page, name)
+    const hidden: string[] = []
+    for (const key of ['Tab', 'Shift+Tab']) {
+      for (let i = 0; i < 30; i++) {
+        await page.keyboard.press(key)
+        const covered = await page.evaluate(() => {
+          const focused = document.activeElement!
+          const menu = document.querySelector('.menu')!
+          if (focused === document.body || menu.contains(focused) || focused.closest('header')) return null
+          const [a, b] = [focused.getBoundingClientRect(), menu.getBoundingClientRect()]
+          return a.top >= b.top && a.bottom <= b.bottom ? focused.outerHTML.slice(0, 80) : null
+        })
+        if (covered) hidden.push(covered)
+      }
+    }
+    expect(hidden, name).toEqual([])
+  }
+})

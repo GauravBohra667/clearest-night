@@ -6,7 +6,7 @@ People go stargazing on the wrong night. Clearest Night takes a place and answer
 
 It scores every hour of the next seven nights from cloud, moonlight, darkness, humidity and wind, then says how far to trust the forecast. If every night looks poor, it says so. Then it shows what to look for: an interactive sky map, targets for your eyes, binoculars or a small telescope with directions to find them, and realistic meteor shower rates. You can also compare up to five places on the same night, including 14 UK dark sky areas, and get a verdict such as "darker, but cloudier".
 
-There's a red mode for using it outside, a calendar file, a picture or link to send to friends, and a panel that shows the working behind the numbers.
+There's a red mode for using it outside, a calendar file, a picture or link to send to friends, and a panel that shows the working behind the numbers. Each part has its own section, one tap away in the menu.
 
 ![The app on a computer, showing the best night for Keswick with its hours, score and confidence](docs/desktop.png)
 
