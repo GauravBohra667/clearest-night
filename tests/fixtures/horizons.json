@@ -1,0 +1,2185 @@
+{
+ "source": "NASA JPL Horizons, apparent airless positions",
+ "geocentric": [
+  {
+   "body": "Sun",
+   "time": "2026-01-15T22:00:00Z",
+   "ra": 297.74952,
+   "dec": -20.99046,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -26.778,
+   "illuminated": 100
+  },
+  {
+   "body": "Sun",
+   "time": "2026-03-29T01:00:00Z",
+   "ra": 7.67313,
+   "dec": 3.31298,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -26.746,
+   "illuminated": 100
+  },
+  {
+   "body": "Sun",
+   "time": "2026-06-21T00:00:00Z",
+   "ra": 89.63552,
+   "dec": 23.43752,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -26.707,
+   "illuminated": 100
+  },
+  {
+   "body": "Sun",
+   "time": "2026-08-12T23:00:00Z",
+   "ra": 142.6524,
+   "dec": 14.73512,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -26.714,
+   "illuminated": 100
+  },
+  {
+   "body": "Sun",
+   "time": "2026-10-25T01:00:00Z",
+   "ra": 209.47394,
+   "dec": -12.04098,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -26.754,
+   "illuminated": 100
+  },
+  {
+   "body": "Sun",
+   "time": "2026-12-31T21:00:00Z",
+   "ra": 281.08773,
+   "dec": -23.0463,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -26.779,
+   "illuminated": 100
+  },
+  {
+   "body": "Sun",
+   "time": "2027-03-28T01:00:00Z",
+   "ra": 6.54619,
+   "dec": 2.82927,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -26.747,
+   "illuminated": 100
+  },
+  {
+   "body": "Sun",
+   "time": "2027-06-21T12:00:00Z",
+   "ra": 89.90552,
+   "dec": 23.43719,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -26.707,
+   "illuminated": 100
+  },
+  {
+   "body": "Sun",
+   "time": "2027-10-31T01:00:00Z",
+   "ra": 215.02685,
+   "dec": -13.9726,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -26.757,
+   "illuminated": 100
+  },
+  {
+   "body": "Sun",
+   "time": "2028-02-29T06:00:00Z",
+   "ra": 341.69823,
+   "dec": -7.75189,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -26.762,
+   "illuminated": 100
+  },
+  {
+   "body": "Sun",
+   "time": "2029-07-04T18:00:00Z",
+   "ra": 104.16527,
+   "dec": 22.7969,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -26.706,
+   "illuminated": 100
+  },
+  {
+   "body": "Sun",
+   "time": "2030-11-11T03:00:00Z",
+   "ra": 226.30288,
+   "dec": -17.40021,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -26.764,
+   "illuminated": 100
+  },
+  {
+   "body": "Moon",
+   "time": "2026-01-15T22:00:00Z",
+   "ra": 262.15838,
+   "dec": -28.24219,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -6.976,
+   "illuminated": 8.12108
+  },
+  {
+   "body": "Moon",
+   "time": "2026-03-29T01:00:00Z",
+   "ra": 142.66476,
+   "dec": 16.53577,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -11.46,
+   "illuminated": 83.07836
+  },
+  {
+   "body": "Moon",
+   "time": "2026-06-21T00:00:00Z",
+   "ra": 169.03153,
+   "dec": 3.11624,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -9.659,
+   "illuminated": 40.61191
+  },
+  {
+   "body": "Moon",
+   "time": "2026-08-12T23:00:00Z",
+   "ra": 145.80272,
+   "dec": 14.33025,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -4.276,
+   "illuminated": 0.07265
+  },
+  {
+   "body": "Moon",
+   "time": "2026-10-25T01:00:00Z",
+   "ra": 13.88368,
+   "dec": 10.06954,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -12.39,
+   "illuminated": 98.20667
+  },
+  {
+   "body": "Moon",
+   "time": "2026-12-31T21:00:00Z",
+   "ra": 199.57688,
+   "dec": -13.1728,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -9.609,
+   "illuminated": 39.05145
+  },
+  {
+   "body": "Moon",
+   "time": "2027-03-28T01:00:00Z",
+   "ra": 253.27749,
+   "dec": -27.2145,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -10.794,
+   "illuminated": 68.78916
+  },
+  {
+   "body": "Moon",
+   "time": "2027-06-21T12:00:00Z",
+   "ra": 299.36952,
+   "dec": -22.06163,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -11.858,
+   "illuminated": 94.51638
+  },
+  {
+   "body": "Moon",
+   "time": "2027-10-31T01:00:00Z",
+   "ra": 232.3626,
+   "dec": -23.82465,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -5.888,
+   "illuminated": 2.76891
+  },
+  {
+   "body": "Moon",
+   "time": "2028-02-29T06:00:00Z",
+   "ra": 18.36385,
+   "dec": 13.28115,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -7.632,
+   "illuminated": 12.93509
+  },
+  {
+   "body": "Moon",
+   "time": "2029-07-04T18:00:00Z",
+   "ra": 20.3245,
+   "dec": 13.9335,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -9.544,
+   "illuminated": 40.66234
+  },
+  {
+   "body": "Moon",
+   "time": "2030-11-11T03:00:00Z",
+   "ra": 57.1205,
+   "dec": 20.73632,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -12.348,
+   "illuminated": 99.12794
+  },
+  {
+   "body": "Mercury",
+   "time": "2026-01-15T22:00:00Z",
+   "ra": 294.2157,
+   "dec": -23.4328,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -1.095,
+   "illuminated": 99.40157
+  },
+  {
+   "body": "Mercury",
+   "time": "2026-03-29T01:00:00Z",
+   "ra": 343.19368,
+   "dec": -8.01145,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.503,
+   "illuminated": 40.10674
+  },
+  {
+   "body": "Mercury",
+   "time": "2026-06-21T00:00:00Z",
+   "ra": 115.24025,
+   "dec": 21.41753,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.883,
+   "illuminated": 28.73348
+  },
+  {
+   "body": "Mercury",
+   "time": "2026-08-12T23:00:00Z",
+   "ra": 128.03969,
+   "dec": 19.51816,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -1.047,
+   "illuminated": 77.32542
+  },
+  {
+   "body": "Mercury",
+   "time": "2026-10-25T01:00:00Z",
+   "ra": 227.6823,
+   "dec": -20.81989,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.614,
+   "illuminated": 27.7919
+  },
+  {
+   "body": "Mercury",
+   "time": "2026-12-31T21:00:00Z",
+   "ra": 280.69241,
+   "dec": -24.78865,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -1.292,
+   "illuminated": 99.88907
+  },
+  {
+   "body": "Mercury",
+   "time": "2027-03-28T01:00:00Z",
+   "ra": 344.00085,
+   "dec": -9.12161,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.026,
+   "illuminated": 68.63133
+  },
+  {
+   "body": "Mercury",
+   "time": "2027-06-21T12:00:00Z",
+   "ra": 92.88385,
+   "dec": 19.79036,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 5.731,
+   "illuminated": 0.76643
+  },
+  {
+   "body": "Mercury",
+   "time": "2027-10-31T01:00:00Z",
+   "ra": 199.02149,
+   "dec": -6.07902,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -0.062,
+   "illuminated": 37.69396
+  },
+  {
+   "body": "Mercury",
+   "time": "2028-02-29T06:00:00Z",
+   "ra": 315.92157,
+   "dec": -17.20006,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.114,
+   "illuminated": 60.68933
+  },
+  {
+   "body": "Mercury",
+   "time": "2029-07-04T18:00:00Z",
+   "ra": 97.51757,
+   "dec": 24.02119,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -1.747,
+   "illuminated": 96.67705
+  },
+  {
+   "body": "Mercury",
+   "time": "2030-11-11T03:00:00Z",
+   "ra": 243.69413,
+   "dec": -23.35189,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -0.414,
+   "illuminated": 87.88826
+  },
+  {
+   "body": "Venus",
+   "time": "2026-01-15T22:00:00Z",
+   "ra": 300.27849,
+   "dec": -21.55178,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -3.908,
+   "illuminated": 99.91872
+  },
+  {
+   "body": "Venus",
+   "time": "2026-03-29T01:00:00Z",
+   "ra": 26.20572,
+   "dec": 10.23599,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -3.899,
+   "illuminated": 94.27208
+  },
+  {
+   "body": "Venus",
+   "time": "2026-06-21T00:00:00Z",
+   "ra": 131.73665,
+   "dec": 19.98928,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -4.023,
+   "illuminated": 72.83773
+  },
+  {
+   "body": "Venus",
+   "time": "2026-08-12T23:00:00Z",
+   "ra": 185.15047,
+   "dec": -3.49122,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -4.407,
+   "illuminated": 49.93769
+  },
+  {
+   "body": "Venus",
+   "time": "2026-10-25T01:00:00Z",
+   "ra": 205.77461,
+   "dec": -17.48826,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -4.193,
+   "illuminated": 0.6108
+  },
+  {
+   "body": "Venus",
+   "time": "2026-12-31T21:00:00Z",
+   "ra": 231.85377,
+   "dec": -15.33716,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -4.566,
+   "illuminated": 48.65834
+  },
+  {
+   "body": "Venus",
+   "time": "2027-03-28T01:00:00Z",
+   "ra": 334.31657,
+   "dec": -11.4618,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -3.953,
+   "illuminated": 80.73814
+  },
+  {
+   "body": "Venus",
+   "time": "2027-06-21T12:00:00Z",
+   "ra": 74.67792,
+   "dec": 22.1557,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -3.879,
+   "illuminated": 96.97246
+  },
+  {
+   "body": "Venus",
+   "time": "2027-10-31T01:00:00Z",
+   "ra": 236.10507,
+   "dec": -20.09698,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -3.888,
+   "illuminated": 93.57327
+  },
+  {
+   "body": "Venus",
+   "time": "2028-02-29T06:00:00Z",
+   "ra": 22.70087,
+   "dec": 10.72298,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -4.272,
+   "illuminated": 62.04316
+  },
+  {
+   "body": "Venus",
+   "time": "2029-07-04T18:00:00Z",
+   "ra": 132.71937,
+   "dec": 19.39818,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -3.891,
+   "illuminated": 88.52637
+  },
+  {
+   "body": "Venus",
+   "time": "2030-11-11T03:00:00Z",
+   "ra": 231.9807,
+   "dec": -18.46282,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -3.913,
+   "illuminated": 99.56972
+  },
+  {
+   "body": "Mars",
+   "time": "2026-01-15T22:00:00Z",
+   "ra": 296.27204,
+   "dec": -22.23412,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 1.101,
+   "illuminated": 99.98727
+  },
+  {
+   "body": "Mars",
+   "time": "2026-03-29T01:00:00Z",
+   "ra": 351.96547,
+   "dec": -4.61398,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 1.212,
+   "illuminated": 98.79302
+  },
+  {
+   "body": "Mars",
+   "time": "2026-06-21T00:00:00Z",
+   "ra": 52.13631,
+   "dec": 18.46543,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 1.346,
+   "illuminated": 95.60181
+  },
+  {
+   "body": "Mars",
+   "time": "2026-08-12T23:00:00Z",
+   "ra": 91.15917,
+   "dec": 23.69133,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 1.25,
+   "illuminated": 92.91869
+  },
+  {
+   "body": "Mars",
+   "time": "2026-10-25T01:00:00Z",
+   "ra": 137.95515,
+   "dec": 17.71675,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.887,
+   "illuminated": 89.62814
+  },
+  {
+   "body": "Mars",
+   "time": "2026-12-31T21:00:00Z",
+   "ra": 162.65413,
+   "dec": 10.89864,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -0.159,
+   "illuminated": 92.83759
+  },
+  {
+   "body": "Mars",
+   "time": "2027-03-28T01:00:00Z",
+   "ra": 144.58048,
+   "dec": 17.6925,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -0.503,
+   "illuminated": 95.07529
+  },
+  {
+   "body": "Mars",
+   "time": "2027-06-21T12:00:00Z",
+   "ra": 168.44001,
+   "dec": 5.86941,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.992,
+   "illuminated": 89.41589
+  },
+  {
+   "body": "Mars",
+   "time": "2027-10-31T01:00:00Z",
+   "ra": 249.15878,
+   "dec": -22.91151,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 1.378,
+   "illuminated": 96.29169
+  },
+  {
+   "body": "Mars",
+   "time": "2028-02-29T06:00:00Z",
+   "ra": 346.2439,
+   "dec": -6.91852,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 1.08,
+   "illuminated": 99.91827
+  },
+  {
+   "body": "Mars",
+   "time": "2029-07-04T18:00:00Z",
+   "ra": 190.78235,
+   "dec": -4.77972,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.459,
+   "illuminated": 87.64987
+  },
+  {
+   "body": "Mars",
+   "time": "2030-11-11T03:00:00Z",
+   "ra": 175.12086,
+   "dec": 3.75911,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 1.584,
+   "illuminated": 93.68643
+  },
+  {
+   "body": "Jupiter",
+   "time": "2026-01-15T22:00:00Z",
+   "ra": 110.99865,
+   "dec": 22.31149,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -2.671,
+   "illuminated": 99.98892
+  },
+  {
+   "body": "Jupiter",
+   "time": "2026-03-29T01:00:00Z",
+   "ra": 106.97302,
+   "dec": 22.89297,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -2.223,
+   "illuminated": 99.10051
+  },
+  {
+   "body": "Jupiter",
+   "time": "2026-06-21T00:00:00Z",
+   "ra": 120.23685,
+   "dec": 20.97114,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -1.827,
+   "illuminated": 99.78989
+  },
+  {
+   "body": "Jupiter",
+   "time": "2026-08-12T23:00:00Z",
+   "ra": 132.17895,
+   "dec": 18.32431,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -1.785,
+   "illuminated": 99.96854
+  },
+  {
+   "body": "Jupiter",
+   "time": "2026-10-25T01:00:00Z",
+   "ra": 145.97879,
+   "dec": 14.34081,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -1.968,
+   "illuminated": 99.23901
+  },
+  {
+   "body": "Jupiter",
+   "time": "2026-12-31T21:00:00Z",
+   "ra": 149.00722,
+   "dec": 13.57278,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -2.408,
+   "illuminated": 99.5546
+  },
+  {
+   "body": "Jupiter",
+   "time": "2027-03-28T01:00:00Z",
+   "ra": 140.18336,
+   "dec": 16.62358,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -2.368,
+   "illuminated": 99.49315
+  },
+  {
+   "body": "Jupiter",
+   "time": "2027-06-21T12:00:00Z",
+   "ra": 146.12346,
+   "dec": 14.56576,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -1.833,
+   "illuminated": 99.42014
+  },
+  {
+   "body": "Jupiter",
+   "time": "2027-10-31T01:00:00Z",
+   "ra": 171.32044,
+   "dec": 4.86039,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -1.79,
+   "illuminated": 99.5434
+  },
+  {
+   "body": "Jupiter",
+   "time": "2028-02-29T06:00:00Z",
+   "ra": 175.24387,
+   "dec": 3.68934,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -2.468,
+   "illuminated": 99.95079
+  },
+  {
+   "body": "Jupiter",
+   "time": "2029-07-04T18:00:00Z",
+   "ra": 197.22891,
+   "dec": -5.93029,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -2.043,
+   "illuminated": 99.12815
+  },
+  {
+   "body": "Jupiter",
+   "time": "2030-11-11T03:00:00Z",
+   "ra": 242.22725,
+   "dec": -20.35493,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -1.754,
+   "illuminated": 99.94006
+  },
+  {
+   "body": "Saturn",
+   "time": "2026-01-15T22:00:00Z",
+   "ra": 358.31196,
+   "dec": -3.14387,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 1.026,
+   "illuminated": 99.79347
+  },
+  {
+   "body": "Saturn",
+   "time": "2026-03-29T01:00:00Z",
+   "ra": 5.59669,
+   "dec": 0.10518,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.912,
+   "illuminated": 99.99876
+  },
+  {
+   "body": "Saturn",
+   "time": "2026-06-21T00:00:00Z",
+   "ra": 13.49831,
+   "dec": 3.24177,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.813,
+   "illuminated": 99.72784
+  },
+  {
+   "body": "Saturn",
+   "time": "2026-08-12T23:00:00Z",
+   "ra": 14.34927,
+   "dec": 3.33748,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.571,
+   "illuminated": 99.81
+  },
+  {
+   "body": "Saturn",
+   "time": "2026-10-25T01:00:00Z",
+   "ra": 10.01836,
+   "dec": 1.37965,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.429,
+   "illuminated": 99.96083
+  },
+  {
+   "body": "Saturn",
+   "time": "2026-12-31T21:00:00Z",
+   "ra": 8.61715,
+   "dec": 1.04428,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.732,
+   "illuminated": 99.72652
+  },
+  {
+   "body": "Saturn",
+   "time": "2027-03-28T01:00:00Z",
+   "ra": 15.90095,
+   "dec": 4.35415,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.722,
+   "illuminated": 99.99239
+  },
+  {
+   "body": "Saturn",
+   "time": "2027-06-21T12:00:00Z",
+   "ra": 24.86339,
+   "dec": 7.77888,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.635,
+   "illuminated": 99.76074
+  },
+  {
+   "body": "Saturn",
+   "time": "2027-10-31T01:00:00Z",
+   "ra": 22.6775,
+   "dec": 6.5068,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.17,
+   "illuminated": 99.9828
+  },
+  {
+   "body": "Saturn",
+   "time": "2028-02-29T06:00:00Z",
+   "ra": 23.84605,
+   "dec": 7.46327,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.58,
+   "illuminated": 99.85912
+  },
+  {
+   "body": "Saturn",
+   "time": "2029-07-04T18:00:00Z",
+   "ra": 49.8566,
+   "dec": 16.10749,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 0.299,
+   "illuminated": 99.81155
+  },
+  {
+   "body": "Saturn",
+   "time": "2030-11-11T03:00:00Z",
+   "ra": 65.30288,
+   "dec": 19.36557,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": -0.304,
+   "illuminated": 99.97113
+  },
+  {
+   "body": "Uranus",
+   "time": "2026-01-15T22:00:00Z",
+   "ra": 55.3948,
+   "dec": 19.43963,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 5.668,
+   "illuminated": 99.95405
+  },
+  {
+   "body": "Uranus",
+   "time": "2026-03-29T01:00:00Z",
+   "ra": 56.44053,
+   "dec": 19.68729,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 5.793,
+   "illuminated": 99.96117
+  },
+  {
+   "body": "Uranus",
+   "time": "2026-06-21T00:00:00Z",
+   "ra": 61.18419,
+   "dec": 20.63884,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 5.818,
+   "illuminated": 99.98642
+  },
+  {
+   "body": "Uranus",
+   "time": "2026-08-12T23:00:00Z",
+   "ra": 63.4549,
+   "dec": 21.04056,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 5.743,
+   "illuminated": 99.93666
+  },
+  {
+   "body": "Uranus",
+   "time": "2026-10-25T01:00:00Z",
+   "ra": 63.00059,
+   "dec": 20.96594,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 5.618,
+   "illuminated": 99.98026
+  },
+  {
+   "body": "Uranus",
+   "time": "2026-12-31T21:00:00Z",
+   "ra": 60.25676,
+   "dec": 20.48308,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 5.622,
+   "illuminated": 99.97586
+  },
+  {
+   "body": "Uranus",
+   "time": "2027-03-28T01:00:00Z",
+   "ra": 60.60388,
+   "dec": 20.57089,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 5.768,
+   "illuminated": 99.95513
+  },
+  {
+   "body": "Uranus",
+   "time": "2027-06-21T12:00:00Z",
+   "ra": 65.41536,
+   "dec": 21.40979,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 5.804,
+   "illuminated": 99.98975
+  },
+  {
+   "body": "Uranus",
+   "time": "2027-10-31T01:00:00Z",
+   "ra": 67.445,
+   "dec": 21.72516,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 5.598,
+   "illuminated": 99.98178
+  },
+  {
+   "body": "Uranus",
+   "time": "2028-02-29T06:00:00Z",
+   "ra": 64.17875,
+   "dec": 21.24637,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 5.696,
+   "illuminated": 99.9348
+  },
+  {
+   "body": "Uranus",
+   "time": "2029-07-04T18:00:00Z",
+   "ra": 74.85605,
+   "dec": 22.71244,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 5.765,
+   "illuminated": 99.98562
+  },
+  {
+   "body": "Uranus",
+   "time": "2030-11-11T03:00:00Z",
+   "ra": 81.4087,
+   "dec": 23.28844,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 5.549,
+   "illuminated": 99.97979
+  },
+  {
+   "body": "Neptune",
+   "time": "2026-01-15T22:00:00Z",
+   "ra": 0.29896,
+   "dec": -1.31284,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 7.785,
+   "illuminated": 99.97814
+  },
+  {
+   "body": "Neptune",
+   "time": "2026-03-29T01:00:00Z",
+   "ra": 2.43989,
+   "dec": -0.36715,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 7.825,
+   "illuminated": 99.99965
+  },
+  {
+   "body": "Neptune",
+   "time": "2026-06-21T00:00:00Z",
+   "ra": 4.52559,
+   "dec": 0.4804,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 7.774,
+   "illuminated": 99.97124
+  },
+  {
+   "body": "Neptune",
+   "time": "2026-08-12T23:00:00Z",
+   "ra": 4.29585,
+   "dec": 0.33321,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 7.699,
+   "illuminated": 99.98619
+  },
+  {
+   "body": "Neptune",
+   "time": "2026-10-25T01:00:00Z",
+   "ra": 2.61663,
+   "dec": -0.41018,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 7.689,
+   "illuminated": 99.99332
+  },
+  {
+   "body": "Neptune",
+   "time": "2026-12-31T21:00:00Z",
+   "ra": 2.12295,
+   "dec": -0.58132,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 7.763,
+   "illuminated": 99.97353
+  },
+  {
+   "body": "Neptune",
+   "time": "2027-03-28T01:00:00Z",
+   "ra": 4.39045,
+   "dec": 0.43184,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 7.824,
+   "illuminated": 99.99991
+  },
+  {
+   "body": "Neptune",
+   "time": "2027-06-21T12:00:00Z",
+   "ra": 6.58175,
+   "dec": 1.3224,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 7.776,
+   "illuminated": 99.97142
+  },
+  {
+   "body": "Neptune",
+   "time": "2027-10-31T01:00:00Z",
+   "ra": 4.61554,
+   "dec": 0.40862,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 7.69,
+   "illuminated": 99.99181
+  },
+  {
+   "body": "Neptune",
+   "time": "2028-02-29T06:00:00Z",
+   "ra": 5.46751,
+   "dec": 0.85164,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 7.816,
+   "illuminated": 99.99502
+  },
+  {
+   "body": "Neptune",
+   "time": "2029-07-04T18:00:00Z",
+   "ra": 10.80256,
+   "dec": 3.03066,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 7.763,
+   "illuminated": 99.97101
+  },
+  {
+   "body": "Neptune",
+   "time": "2030-11-11T03:00:00Z",
+   "ra": 10.74852,
+   "dec": 2.91247,
+   "azimuth": null,
+   "altitude": null,
+   "magnitude": 7.692,
+   "illuminated": 99.9897
+  }
+ ],
+ "topocentric": {
+  "Keswick": {
+   "latitude": 54.6,
+   "longitude": -3.13,
+   "rows": [
+    {
+     "body": "Sun",
+     "time": "2026-01-15T22:00:00Z",
+     "ra": 297.74858,
+     "dec": -20.99193,
+     "azimuth": 307.21934,
+     "altitude": -47.074393,
+     "magnitude": -26.778,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-03-29T01:00:00Z",
+     "ra": 7.67334,
+     "dec": 3.31091,
+     "azimuth": 12.488029,
+     "altitude": -31.417604,
+     "magnitude": -26.746,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-06-21T00:00:00Z",
+     "ra": 89.63537,
+     "dec": 23.43518,
+     "azimuth": 356.665262,
+     "altitude": -11.904872,
+     "magnitude": -26.707,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-08-12T23:00:00Z",
+     "ra": 142.65187,
+     "dec": 14.73289,
+     "azimuth": 340.197068,
+     "altitude": -18.736246,
+     "magnitude": -26.714,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-10-25T01:00:00Z",
+     "ra": 209.47429,
+     "dec": -12.04264,
+     "azimuth": 22.445575,
+     "altitude": -45.651127,
+     "magnitude": -26.754,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-12-31T21:00:00Z",
+     "ra": 281.08651,
+     "dec": -23.0478,
+     "azimuth": 290.992496,
+     "altitude": -42.022558,
+     "magnitude": -26.779,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2027-03-28T01:00:00Z",
+     "ra": 6.5464,
+     "dec": 2.82722,
+     "azimuth": 12.445735,
+     "altitude": -31.909683,
+     "magnitude": -26.747,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2027-06-21T12:00:00Z",
+     "ra": 89.90567,
+     "dec": 23.43595,
+     "azimuth": 173.677717,
+     "altitude": 58.721773,
+     "magnitude": -26.707,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2027-10-31T01:00:00Z",
+     "ra": 215.0272,
+     "dec": -13.9742,
+     "azimuth": 23.26365,
+     "altitude": -47.502914,
+     "magnitude": -26.757,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2028-02-29T06:00:00Z",
+     "ra": 341.69966,
+     "dec": -7.75385,
+     "azimuth": 89.436729,
+     "altitude": -9.927313,
+     "magnitude": -26.762,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2029-07-04T18:00:00Z",
+     "ra": 104.16376,
+     "dec": 22.79516,
+     "azimuth": 280.391813,
+     "altitude": 20.823737,
+     "magnitude": -26.706,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2030-11-11T03:00:00Z",
+     "ra": 226.30392,
+     "dec": -17.40181,
+     "azimuth": 61.736203,
+     "altitude": -38.948245,
+     "magnitude": -26.764,
+     "illuminated": 100
+    },
+    {
+     "body": "Moon",
+     "time": "2026-01-15T22:00:00Z",
+     "ra": 262.15911,
+     "dec": -28.63542,
+     "azimuth": 0.153064,
+     "altitude": -64.035363,
+     "magnitude": -6.948,
+     "illuminated": 8.13677
+    },
+    {
+     "body": "Moon",
+     "time": "2026-03-29T01:00:00Z",
+     "ra": 142.18131,
+     "dec": 15.87098,
+     "azimuth": 250.785893,
+     "altitude": 32.23105,
+     "magnitude": -11.473,
+     "illuminated": 82.93731
+    },
+    {
+     "body": "Moon",
+     "time": "2026-06-21T00:00:00Z",
+     "ra": 168.48177,
+     "dec": 2.33993,
+     "azimuth": 277.553212,
+     "altitude": -2.478195,
+     "magnitude": -9.65,
+     "illuminated": 40.44363
+    },
+    {
+     "body": "Moon",
+     "time": "2026-08-12T23:00:00Z",
+     "ra": 145.5767,
+     "dec": 13.42195,
+     "azimuth": 336.965212,
+     "altitude": -19.397072,
+     "magnitude": -4.269,
+     "illuminated": 0.07498
+    },
+    {
+     "body": "Moon",
+     "time": "2026-10-25T01:00:00Z",
+     "ra": 13.58027,
+     "dec": 9.36482,
+     "azimuth": 221.342584,
+     "altitude": 38.226106,
+     "magnitude": -12.402,
+     "illuminated": 98.10886
+    },
+    {
+     "body": "Moon",
+     "time": "2026-12-31T21:00:00Z",
+     "ra": 199.87469,
+     "dec": -13.80032,
+     "azimuth": 44.341055,
+     "altitude": -42.064569,
+     "magnitude": -9.565,
+     "illuminated": 38.63039
+    },
+    {
+     "body": "Moon",
+     "time": "2027-03-28T01:00:00Z",
+     "ra": 253.77771,
+     "dec": -28.00966,
+     "azimuth": 132.134852,
+     "altitude": -5.845242,
+     "magnitude": -10.773,
+     "illuminated": 68.33876
+    },
+    {
+     "body": "Moon",
+     "time": "2027-06-21T12:00:00Z",
+     "ra": 299.0642,
+     "dec": -22.56835,
+     "azimuth": 309.451068,
+     "altitude": -49.713299,
+     "magnitude": -11.842,
+     "illuminated": 94.6551
+    },
+    {
+     "body": "Moon",
+     "time": "2027-10-31T01:00:00Z",
+     "ra": 232.34816,
+     "dec": -24.30196,
+     "azimuth": 357.540968,
+     "altitude": -59.685031,
+     "magnitude": -5.877,
+     "illuminated": 2.83125
+    },
+    {
+     "body": "Moon",
+     "time": "2028-02-29T06:00:00Z",
+     "ra": 18.76057,
+     "dec": 12.47862,
+     "azimuth": 46.637323,
+     "altitude": -12.227834,
+     "magnitude": -7.623,
+     "illuminated": 12.91984
+    },
+    {
+     "body": "Moon",
+     "time": "2029-07-04T18:00:00Z",
+     "ra": 20.22754,
+     "dec": 13.10209,
+     "azimuth": 349.16814,
+     "altitude": -21.733253,
+     "magnitude": -9.548,
+     "illuminated": 40.99458
+    },
+    {
+     "body": "Moon",
+     "time": "2030-11-11T03:00:00Z",
+     "ra": 56.79565,
+     "dec": 20.19599,
+     "azimuth": 232.058711,
+     "altitude": 46.439405,
+     "magnitude": -12.384,
+     "illuminated": 99.19709
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-01-15T22:00:00Z",
+     "ra": 110.99888,
+     "dec": 22.31116,
+     "azimuth": 134.739617,
+     "altitude": 51.1912,
+     "magnitude": -2.671,
+     "illuminated": 99.98893
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-03-29T01:00:00Z",
+     "ra": 106.97271,
+     "dec": 22.89263,
+     "azimuth": 284.784618,
+     "altitude": 17.727639,
+     "magnitude": -2.223,
+     "illuminated": 99.10047
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-06-21T00:00:00Z",
+     "ra": 120.23667,
+     "dec": 20.97078,
+     "azimuth": 327.942283,
+     "altitude": -8.967418,
+     "magnitude": -1.827,
+     "illuminated": 99.78988
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-08-12T23:00:00Z",
+     "ra": 132.17886,
+     "dec": 18.32394,
+     "azimuth": 351.179446,
+     "altitude": -16.679502,
+     "magnitude": -1.785,
+     "illuminated": 99.96854
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-10-25T01:00:00Z",
+     "ra": 145.97904,
+     "dec": 14.34044,
+     "azimuth": 73.077868,
+     "altitude": 5.623986,
+     "magnitude": -1.968,
+     "illuminated": 99.23896
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-12-31T21:00:00Z",
+     "ra": 149.00753,
+     "dec": 13.57234,
+     "azimuth": 76.581741,
+     "altitude": 7.138037,
+     "magnitude": -2.408,
+     "illuminated": 99.55455
+    },
+    {
+     "body": "Jupiter",
+     "time": "2027-03-28T01:00:00Z",
+     "ra": 140.18312,
+     "dec": 16.62324,
+     "azimuth": 252.016178,
+     "altitude": 32.423352,
+     "magnitude": -2.368,
+     "illuminated": 99.49313
+    },
+    {
+     "body": "Jupiter",
+     "time": "2027-06-21T12:00:00Z",
+     "ra": 146.1237,
+     "dec": 14.56545,
+     "azimuth": 106.721326,
+     "altitude": 29.149921,
+     "magnitude": -1.833,
+     "illuminated": 99.42018
+    },
+    {
+     "body": "Jupiter",
+     "time": "2027-10-31T01:00:00Z",
+     "ra": 171.32061,
+     "dec": 4.86005,
+     "azimuth": 61.895995,
+     "altitude": -12.85293,
+     "magnitude": -1.79,
+     "illuminated": 99.54336
+    },
+    {
+     "body": "Jupiter",
+     "time": "2028-02-29T06:00:00Z",
+     "ra": 175.24359,
+     "dec": 3.68891,
+     "azimuth": 255.771322,
+     "altitude": 14.367695,
+     "magnitude": -2.468,
+     "illuminated": 99.9508
+    },
+    {
+     "body": "Jupiter",
+     "time": "2029-07-04T18:00:00Z",
+     "ra": 197.229,
+     "dec": -5.9307,
+     "azimuth": 171.648072,
+     "altitude": 29.160175,
+     "magnitude": -2.043,
+     "illuminated": 99.12818
+    },
+    {
+     "body": "Jupiter",
+     "time": "2030-11-11T03:00:00Z",
+     "ra": 242.22732,
+     "dec": -20.35515,
+     "azimuth": 45.460696,
+     "altitude": -48.946539,
+     "magnitude": -1.754,
+     "illuminated": 99.94007
+    }
+   ]
+  },
+  "Quito": {
+   "latitude": -0.18,
+   "longitude": -78.47,
+   "rows": [
+    {
+     "body": "Sun",
+     "time": "2026-01-15T22:00:00Z",
+     "ra": 297.74707,
+     "dec": -20.9908,
+     "azimuth": 247.7372,
+     "altitude": 19.478498,
+     "magnitude": -26.778,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-03-29T01:00:00Z",
+     "ra": 7.67087,
+     "dec": 3.31293,
+     "azimuth": 273.579108,
+     "altitude": -25.28032,
+     "magnitude": -26.746,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-06-21T00:00:00Z",
+     "ra": 89.63293,
+     "dec": 23.43738,
+     "azimuth": 293.805517,
+     "altitude": -10.251849,
+     "magnitude": -26.707,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-08-12T23:00:00Z",
+     "ra": 142.64992,
+     "dec": 14.7352,
+     "azimuth": 284.796796,
+     "altitude": 4.511323,
+     "magnitude": -26.714,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-10-25T01:00:00Z",
+     "ra": 209.47173,
+     "dec": -12.04072,
+     "azimuth": 255.996061,
+     "altitude": -29.716107,
+     "magnitude": -26.754,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-12-31T21:00:00Z",
+     "ra": 281.08555,
+     "dec": -23.04687,
+     "azimuth": 242.861264,
+     "altitude": 31.276682,
+     "magnitude": -26.779,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2027-03-28T01:00:00Z",
+     "ra": 6.54393,
+     "dec": 2.82923,
+     "azimuth": 273.042149,
+     "altitude": -25.193506,
+     "magnitude": -26.747,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2027-06-21T12:00:00Z",
+     "ra": 89.90811,
+     "dec": 23.43734,
+     "azimuth": 66.13697,
+     "altitude": 10.087198,
+     "magnitude": -26.707,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2027-10-31T01:00:00Z",
+     "ra": 215.02462,
+     "dec": -13.97231,
+     "azimuth": 253.775374,
+     "altitude": -29.57327,
+     "magnitude": -26.757,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2028-02-29T06:00:00Z",
+     "ra": 341.69851,
+     "dec": -7.75155,
+     "azimuth": 133.56501,
+     "altitude": -78.452771,
+     "magnitude": -26.762,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2029-07-04T18:00:00Z",
+     "ra": 104.16489,
+     "dec": 22.79783,
+     "azimuth": 336.914398,
+     "altitude": 64.893277,
+     "magnitude": -26.706,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2030-11-11T03:00:00Z",
+     "ra": 226.30152,
+     "dec": -17.39957,
+     "azimuth": 237.270376,
+     "altitude": -56.089361,
+     "magnitude": -26.764,
+     "illuminated": 100
+    },
+    {
+     "body": "Moon",
+     "time": "2026-01-15T22:00:00Z",
+     "ra": 261.16829,
+     "dec": -28.12751,
+     "azimuth": 240.91545,
+     "altitude": -13.742643,
+     "magnitude": -7.034,
+     "illuminated": 8.5367
+    },
+    {
+     "body": "Moon",
+     "time": "2026-03-29T01:00:00Z",
+     "ra": 143.00821,
+     "dec": 16.79997,
+     "azimuth": 48.318562,
+     "altitude": 63.967034,
+     "magnitude": -11.499,
+     "illuminated": 83.22059
+    },
+    {
+     "body": "Moon",
+     "time": "2026-06-21T00:00:00Z",
+     "ra": 168.67274,
+     "dec": 3.16813,
+     "azimuth": 278.815623,
+     "altitude": 67.692228,
+     "magnitude": -9.678,
+     "illuminated": 40.31239
+    },
+    {
+     "body": "Moon",
+     "time": "2026-08-12T23:00:00Z",
+     "ra": 144.78424,
+     "dec": 14.36484,
+     "azimuth": 284.483904,
+     "altitude": 6.58689,
+     "magnitude": -4.168,
+     "illuminated": 0.03388
+    },
+    {
+     "body": "Moon",
+     "time": "2026-10-25T01:00:00Z",
+     "ra": 14.58172,
+     "dec": 10.1966,
+     "azimuth": 75.463386,
+     "altitude": 44.434289,
+     "magnitude": -12.434,
+     "illuminated": 98.36485
+    },
+    {
+     "body": "Moon",
+     "time": "2026-12-31T21:00:00Z",
+     "ra": 198.93303,
+     "dec": -13.01455,
+     "azimuth": 250.800803,
+     "altitude": -46.235035,
+     "magnitude": -9.612,
+     "illuminated": 39.5988
+    },
+    {
+     "body": "Moon",
+     "time": "2027-03-28T01:00:00Z",
+     "ra": 254.04028,
+     "dec": -26.93455,
+     "azimuth": 124.589303,
+     "altitude": -36.75159,
+     "magnitude": -10.753,
+     "illuminated": 68.27664
+    },
+    {
+     "body": "Moon",
+     "time": "2027-06-21T12:00:00Z",
+     "ra": 298.44181,
+     "dec": -22.16363,
+     "azimuth": 246.925437,
+     "altitude": 16.193653,
+     "magnitude": -11.891,
+     "illuminated": 94.85506
+    },
+    {
+     "body": "Moon",
+     "time": "2027-10-31T01:00:00Z",
+     "ra": 231.35273,
+     "dec": -23.73052,
+     "azimuth": 245.560741,
+     "altitude": -12.988232,
+     "magnitude": -5.801,
+     "illuminated": 2.52904
+    },
+    {
+     "body": "Moon",
+     "time": "2028-02-29T06:00:00Z",
+     "ra": 17.92564,
+     "dec": 13.10106,
+     "azimuth": 296.237788,
+     "altitude": -59.563093,
+     "magnitude": -7.571,
+     "illuminated": 12.66619
+    },
+    {
+     "body": "Moon",
+     "time": "2029-07-04T18:00:00Z",
+     "ra": 19.39697,
+     "dec": 13.91844,
+     "azimuth": 283.957575,
+     "altitude": -5.056549,
+     "magnitude": -9.577,
+     "illuminated": 41.38809
+    },
+    {
+     "body": "Moon",
+     "time": "2030-11-11T03:00:00Z",
+     "ra": 57.75348,
+     "dec": 20.98469,
+     "azimuth": 59.489655,
+     "altitude": 44.785801,
+     "magnitude": -12.356,
+     "illuminated": 99.02147
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-01-15T22:00:00Z",
+     "ra": 110.99924,
+     "dec": 22.31141,
+     "azimuth": 67.104414,
+     "altitude": -13.098701,
+     "magnitude": -2.671,
+     "illuminated": 99.98893
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-03-29T01:00:00Z",
+     "ra": 106.97296,
+     "dec": 22.89317,
+     "azimuth": 327.03297,
+     "altitude": 62.161147,
+     "magnitude": -2.223,
+     "illuminated": 99.10049
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-06-21T00:00:00Z",
+     "ra": 120.23648,
+     "dec": 20.97122,
+     "azimuth": 292.181481,
+     "altitude": 18.09163,
+     "magnitude": -1.827,
+     "illuminated": 99.78986
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-08-12T23:00:00Z",
+     "ra": 132.17853,
+     "dec": 18.32433,
+     "azimuth": 288.394595,
+     "altitude": -5.522691,
+     "magnitude": -1.785,
+     "illuminated": 99.96855
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-10-25T01:00:00Z",
+     "ra": 145.97873,
+     "dec": 14.3407,
+     "azimuth": 15.41387,
+     "altitude": -75.298819,
+     "magnitude": -1.968,
+     "illuminated": 99.239
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-12-31T21:00:00Z",
+     "ra": 149.0072,
+     "dec": 13.57266,
+     "azimuth": 29.736372,
+     "altitude": -74.527111,
+     "magnitude": -2.408,
+     "illuminated": 99.55459
+    },
+    {
+     "body": "Jupiter",
+     "time": "2027-03-28T01:00:00Z",
+     "ra": 140.18362,
+     "dec": 16.62372,
+     "azimuth": 46.343769,
+     "altitude": 65.256734,
+     "magnitude": -2.368,
+     "illuminated": 99.49316
+    },
+    {
+     "body": "Jupiter",
+     "time": "2027-06-21T12:00:00Z",
+     "ra": 146.1237,
+     "dec": 14.56567,
+     "azimuth": 69.940079,
+     "altitude": -43.371744,
+     "magnitude": -1.833,
+     "illuminated": 99.42018
+    },
+    {
+     "body": "Jupiter",
+     "time": "2027-10-31T01:00:00Z",
+     "ra": 171.32024,
+     "dec": 4.86036,
+     "azimuth": 286.885791,
+     "altitude": -73.661064,
+     "magnitude": -1.79,
+     "illuminated": 99.54341
+    },
+    {
+     "body": "Jupiter",
+     "time": "2028-02-29T06:00:00Z",
+     "ra": 175.24401,
+     "dec": 3.68938,
+     "azimuth": 52.895982,
+     "altitude": 83.578562,
+     "magnitude": -2.468,
+     "illuminated": 99.95079
+    },
+    {
+     "body": "Jupiter",
+     "time": "2029-07-04T18:00:00Z",
+     "ra": 197.22939,
+     "dec": -5.93029,
+     "azimuth": 95.955895,
+     "altitude": 7.311996,
+     "magnitude": -2.043,
+     "illuminated": 99.12822
+    },
+    {
+     "body": "Jupiter",
+     "time": "2030-11-11T03:00:00Z",
+     "ra": 242.22688,
+     "dec": -20.35485,
+     "azimuth": 242.333324,
+     "altitude": -41.099905,
+     "magnitude": -1.754,
+     "illuminated": 99.94005
+    }
+   ]
+  },
+  "Sydney": {
+   "latitude": -33.87,
+   "longitude": 151.21,
+   "rows": [
+    {
+     "body": "Sun",
+     "time": "2026-01-15T22:00:00Z",
+     "ra": 297.7515,
+     "dec": -20.98951,
+     "azimuth": 93.257218,
+     "altitude": 34.985591,
+     "magnitude": -26.778,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-03-29T01:00:00Z",
+     "ra": 7.67373,
+     "dec": 3.31444,
+     "azimuth": 23.827582,
+     "altitude": 50.211982,
+     "magnitude": -26.746,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-06-21T00:00:00Z",
+     "ra": 89.63666,
+     "dec": 23.43942,
+     "azimuth": 29.973245,
+     "altitude": 26.306851,
+     "magnitude": -26.707,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-08-12T23:00:00Z",
+     "ra": 142.65392,
+     "dec": 14.73675,
+     "azimuth": 49.131644,
+     "altitude": 25.193104,
+     "magnitude": -26.714,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-10-25T01:00:00Z",
+     "ra": 209.47438,
+     "dec": -12.04006,
+     "azimuth": 24.635126,
+     "altitude": 66.403301,
+     "magnitude": -26.754,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2026-12-31T21:00:00Z",
+     "ra": 281.08991,
+     "dec": -23.04522,
+     "azimuth": 102.006647,
+     "altitude": 24.918733,
+     "magnitude": -26.779,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2027-03-28T01:00:00Z",
+     "ra": 6.54679,
+     "dec": 2.83072,
+     "azimuth": 24.228444,
+     "altitude": 50.634171,
+     "magnitude": -26.747,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2027-06-21T12:00:00Z",
+     "ra": 89.90438,
+     "dec": 23.43773,
+     "azimuth": 255.48993,
+     "altitude": -62.431395,
+     "magnitude": -26.707,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2027-10-31T01:00:00Z",
+     "ra": 215.02728,
+     "dec": -13.97176,
+     "azimuth": 26.179252,
+     "altitude": 68.245017,
+     "magnitude": -26.757,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2028-02-29T06:00:00Z",
+     "ra": 341.69651,
+     "dec": -7.75069,
+     "azimuth": 282.06749,
+     "altitude": 30.658707,
+     "magnitude": -26.763,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2029-07-04T18:00:00Z",
+     "ra": 104.16711,
+     "dec": 22.79771,
+     "azimuth": 85.31889,
+     "altitude": -36.712256,
+     "magnitude": -26.706,
+     "illuminated": 100
+    },
+    {
+     "body": "Sun",
+     "time": "2030-11-11T03:00:00Z",
+     "ra": 226.30221,
+     "dec": -17.39948,
+     "azimuth": 307.24713,
+     "altitude": 65.525248,
+     "magnitude": -26.764,
+     "illuminated": 100
+    },
+    {
+     "body": "Moon",
+     "time": "2026-01-15T22:00:00Z",
+     "ra": 262.53263,
+     "dec": -28.11897,
+     "azimuth": 82.529521,
+     "altitude": 67.086324,
+     "magnitude": -6.982,
+     "illuminated": 7.96034
+    },
+    {
+     "body": "Moon",
+     "time": "2026-03-29T01:00:00Z",
+     "ra": 143.07625,
+     "dec": 16.84469,
+     "azimuth": 115.284413,
+     "altitude": -58.48922,
+     "magnitude": -11.436,
+     "illuminated": 83.25031
+    },
+    {
+     "body": "Moon",
+     "time": "2026-06-21T00:00:00Z",
+     "ra": 169.78064,
+     "dec": 3.62747,
+     "azimuth": 97.972495,
+     "altitude": -18.058298,
+     "magnitude": -9.669,
+     "illuminated": 41.02842
+    },
+    {
+     "body": "Moon",
+     "time": "2026-08-12T23:00:00Z",
+     "ra": 146.44454,
+     "dec": 15.0039,
+     "azimuth": 51.936694,
+     "altitude": 22.56318,
+     "magnitude": -4.359,
+     "illuminated": 0.1035
+    },
+    {
+     "body": "Moon",
+     "time": "2026-10-25T01:00:00Z",
+     "ra": 13.96544,
+     "dec": 10.45593,
+     "azimuth": 166.134087,
+     "altitude": -66.013366,
+     "magnitude": -12.36,
+     "illuminated": 98.23765
+    },
+    {
+     "body": "Moon",
+     "time": "2026-12-31T21:00:00Z",
+     "ra": 199.47926,
+     "dec": -12.83905,
+     "azimuth": 341.405459,
+     "altitude": 68.017388,
+     "magnitude": -9.652,
+     "illuminated": 39.22942
+    },
+    {
+     "body": "Moon",
+     "time": "2027-03-28T01:00:00Z",
+     "ra": 252.43104,
+     "dec": -26.70949,
+     "azimuth": 242.916776,
+     "altitude": 7.720468,
+     "magnitude": -10.824,
+     "illuminated": 69.45147
+    },
+    {
+     "body": "Moon",
+     "time": "2027-06-21T12:00:00Z",
+     "ra": 300.06523,
+     "dec": -21.74042,
+     "azimuth": 93.148217,
+     "altitude": 36.806425,
+     "magnitude": -11.861,
+     "illuminated": 94.23992
+    },
+    {
+     "body": "Moon",
+     "time": "2027-10-31T01:00:00Z",
+     "ra": 232.76174,
+     "dec": -23.62294,
+     "azimuth": 74.072787,
+     "altitude": 63.960582,
+     "magnitude": -5.942,
+     "illuminated": 2.83569
+    },
+    {
+     "body": "Moon",
+     "time": "2028-02-29T06:00:00Z",
+     "ra": 18.07505,
+     "dec": 13.94295,
+     "azimuth": 332.921453,
+     "altitude": 37.90372,
+     "magnitude": -7.658,
+     "illuminated": 12.97462
+    },
+    {
+     "body": "Moon",
+     "time": "2029-07-04T18:00:00Z",
+     "ra": 20.78545,
+     "dec": 14.57057,
+     "azimuth": 41.902004,
+     "altitude": 30.358896,
+     "magnitude": -9.534,
+     "illuminated": 40.11013
+    },
+    {
+     "body": "Moon",
+     "time": "2030-11-11T03:00:00Z",
+     "ra": 57.24982,
+     "dec": 20.93917,
+     "azimuth": 145.259891,
+     "altitude": -74.689959,
+     "magnitude": -12.311,
+     "illuminated": 99.09948
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-01-15T22:00:00Z",
+     "ra": 110.99819,
+     "dec": 22.3117,
+     "azimuth": 271.161345,
+     "altitude": -41.184369,
+     "magnitude": -2.671,
+     "illuminated": 99.98891
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-03-29T01:00:00Z",
+     "ra": 106.97338,
+     "dec": 22.89313,
+     "azimuth": 82.424489,
+     "altitude": -32.118346,
+     "magnitude": -2.223,
+     "illuminated": 99.10057
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-06-21T00:00:00Z",
+     "ra": 120.2372,
+     "dec": 20.97138,
+     "azimuth": 55.306044,
+     "altitude": 10.971106,
+     "magnitude": -1.827,
+     "illuminated": 99.78991
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-08-12T23:00:00Z",
+     "ra": 132.1792,
+     "dec": 18.32459,
+     "azimuth": 37.701857,
+     "altitude": 28.286175,
+     "magnitude": -1.785,
+     "illuminated": 99.96854
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-10-25T01:00:00Z",
+     "ra": 145.97853,
+     "dec": 14.34111,
+     "azimuth": 303.951785,
+     "altitude": 19.78567,
+     "magnitude": -1.968,
+     "illuminated": 99.23907
+    },
+    {
+     "body": "Jupiter",
+     "time": "2026-12-31T21:00:00Z",
+     "ra": 149.00688,
+     "dec": 13.57314,
+     "azimuth": 300.653501,
+     "altitude": 17.626985,
+     "magnitude": -2.408,
+     "illuminated": 99.55465
+    },
+    {
+     "body": "Jupiter",
+     "time": "2027-03-28T01:00:00Z",
+     "ra": 140.18353,
+     "dec": 16.62374,
+     "azimuth": 113.768774,
+     "altitude": -57.093187,
+     "magnitude": -2.368,
+     "illuminated": 99.49317
+    },
+    {
+     "body": "Jupiter",
+     "time": "2027-06-21T12:00:00Z",
+     "ra": 146.1231,
+     "dec": 14.56599,
+     "azimuth": 279.764144,
+     "altitude": -11.765549,
+     "magnitude": -1.833,
+     "illuminated": 99.42009
+    },
+    {
+     "body": "Jupiter",
+     "time": "2027-10-31T01:00:00Z",
+     "ra": 171.32031,
+     "dec": 4.86064,
+     "azimuth": 313.600473,
+     "altitude": 39.687956,
+     "magnitude": -1.79,
+     "illuminated": 99.54343
+    },
+    {
+     "body": "Jupiter",
+     "time": "2028-02-29T06:00:00Z",
+     "ra": 175.24414,
+     "dec": 3.68962,
+     "azimuth": 116.094604,
+     "altitude": -38.779534,
+     "magnitude": -2.468,
+     "illuminated": 99.95078
+    },
+    {
+     "body": "Jupiter",
+     "time": "2029-07-04T18:00:00Z",
+     "ra": 197.22864,
+     "dec": -5.93001,
+     "azimuth": 224.516123,
+     "altitude": -39.431422,
+     "magnitude": -2.043,
+     "illuminated": 99.1281
+    },
+    {
+     "body": "Jupiter",
+     "time": "2030-11-11T03:00:00Z",
+     "ra": 242.2273,
+     "dec": -20.35484,
+     "azimuth": 343.182921,
+     "altitude": 75.95925,
+     "magnitude": -1.754,
+     "illuminated": 99.94006
+    }
+   ]
+  }
+ }
+}
