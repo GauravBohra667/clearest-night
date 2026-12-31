@@ -13,6 +13,11 @@ await Promise.all(
     await page.goto(url)
     await page.locator('.gauge, .has-problem').first().waitFor({ timeout: 20_000 })
     await page.screenshot({ path: `${folder}/${name}.png`, fullPage: size === 'full' })
+    if (name === 'mobile') return
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.getByRole('radio', { name: /Any time/ }).check()
+    await page.getByRole('button', { name: /^Show on map: The Pleiades/ }).click()
+    await page.locator('.map-view').screenshot({ path: `${folder}/map.png` })
   }),
 )
 await browser.close()
