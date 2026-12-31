@@ -18,6 +18,8 @@ export const WHOLE_SKY: Omit<View, 'azimuth'> = { altitude: 90, field: 205 }
 const FACES = [['North', 0], ['East', 90], ['South', 180], ['West', 270]] as const
 /** Tilted up a little, so the ground takes up less of the view. */
 export const FACING_HEIGHT = 40
+/** The cursor's corners squeeze in on a new target. They never go outwards, where its name is. */
+const SQUEEZE = [0, -2, -4, -7, -4, -2, 0, 0]
 /** How close a tap must be, in pixels. */
 const REACH = 26
 
@@ -42,6 +44,7 @@ export function SkyMap({ data, night, place, level, time, view, onView, targets,
   const red = useRedMode()
   const canvas = useRef<HTMLCanvasElement>(null)
   const drawn = useRef<Drawn[]>([])
+  const chosen = useRef<{ id: string | null; at: number }>({ id: null, at: 0 })
   const [size, setSize] = useState({ width: 0, height: 0 })
   const [fontsReady, setFontsReady] = useState(false)
   /** What was tapped, true only for the moment and target it was tapped with. */
@@ -68,7 +71,22 @@ export function SkyMap({ data, night, place, level, time, view, onView, targets,
     element.width = size.width * ratio
     element.height = size.height * ratio
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-    drawn.current = drawSky(ctx, size.width, size.height, { sky, observer: place, ms, view, level, targets, selected: selected?.id ?? null, red })
+    const draw = (reach: number) => {
+      drawn.current = drawSky(ctx, size.width, size.height, { sky, observer: place, ms, view, level, targets, selected: selected?.id ?? null, red, reach })
+    }
+    // A new choice gets a cursor that squeezes in on it a few times, to catch the eye.
+    const id = selected?.id ?? null
+    if (id !== chosen.current.id) chosen.current = { id, at: performance.now() }
+    const step = () => Math.floor((performance.now() - chosen.current.at) / 80)
+    const moving = () => id !== null && step() < SQUEEZE.length * 3 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    draw(moving() ? SQUEEZE[step() % SQUEEZE.length]! : 0)
+    if (!moving()) return
+    const timer = setInterval(() => {
+      const more = moving()
+      draw(more ? SQUEEZE[step() % SQUEEZE.length]! : 0)
+      if (!more) clearInterval(timer)
+    }, 80)
+    return () => clearInterval(timer)
   }, [sky, place, ms, view, level, targets, selected, size, fontsReady, red])
 
   const change = (next: Partial<View>) => onView(clampView({ ...view, ...next }))

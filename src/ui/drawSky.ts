@@ -60,11 +60,13 @@ interface Scene {
   level: SkyLevel
   targets: Target[]
   selected: string | null
+  /** Moves the corners round the selected target outwards, or inwards if negative. */
+  reach?: number
   red: boolean
 }
 
 export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: number, scene: Scene): Drawn[] {
-  const { sky, observer, ms, view, level, targets, selected, red } = scene
+  const { sky, observer, ms, view, level, targets, selected, red, reach = 0 } = scene
   const paint = red ? RED : NORMAL
   const cam = camera(view, width, height)
   const turn = skyTurner(observer, ms)
@@ -159,11 +161,12 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
       ctx.strokeStyle = paint.accent
       ctx.lineWidth = 3
       // Corners around it, like a game's cursor.
+      const out = 18 + reach
       ctx.beginPath()
       for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) {
-        ctx.moveTo(p.x + i * 18, p.y + j * 9)
-        ctx.lineTo(p.x + i * 18, p.y + j * 18)
-        ctx.lineTo(p.x + i * 9, p.y + j * 18)
+        ctx.moveTo(p.x + i * out, p.y + j * (out - 9))
+        ctx.lineTo(p.x + i * out, p.y + j * out)
+        ctx.lineTo(p.x + i * (out - 9), p.y + j * out)
       }
       ctx.stroke()
       boxes.push([p.x - 20, p.y - 20, p.x + 20, p.y + 20])

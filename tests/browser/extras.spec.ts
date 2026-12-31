@@ -200,3 +200,38 @@ test('nothing runs off the side at any width', async ({ page }) => {
     expect(outside, `at ${width} pixels`).toEqual([])
   }
 })
+
+const sceneChanges = (page: Page) => page.evaluate(async () => {
+  const canvas = document.querySelector<HTMLCanvasElement>('.scene canvas')!
+  const before = canvas.toDataURL()
+  await new Promise((done) => setTimeout(done, 1200))
+  return canvas.toDataURL() !== before
+})
+
+test('the scene moves, and stops for people who ask for less motion', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.gauge')).toBeVisible()
+  expect(await sceneChanges(page)).toBe(true)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.waitForTimeout(200)
+  expect(await sceneChanges(page)).toBe(false)
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+})
+
+test('the scene rests when it is scrolled out of sight', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.gauge')).toBeVisible()
+  await page.locator('footer').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(300)
+  expect(await sceneChanges(page)).toBe(false)
+})
+
+test('nothing but the scene keeps moving for more than a few seconds', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.gauge')).toBeVisible()
+  await expect(page.locator('.map-view canvas')).toBeVisible()
+  await page.locator('#gear-binoculars svg').scrollIntoViewIfNeeded()
+  await expect(page.locator('#gear-binoculars .icon-binoculars')).toBeVisible()
+  const endless = await page.evaluate(() => document.getAnimations().filter((a) => a.effect!.getComputedTiming().endTime === Infinity).length)
+  expect(endless).toBe(0)
+})
