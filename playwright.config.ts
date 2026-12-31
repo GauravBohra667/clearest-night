@@ -6,6 +6,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   // More than this starves a laptop with other programs open and causes false failures.
   workers: 2,
+  // Windows can hold up every program's connections for about 10 seconds. A second try shows such a test
+  // as "flaky", not failed. GitHub gets no second try, so a real fault still fails there.
+  retries: process.env.CI ? 0 : 1,
   reporter: 'list',
   use: { baseURL: 'http://localhost:4174', locale: 'en-GB', timezoneId: 'Europe/London', trace: 'retain-on-failure' },
   projects: [
