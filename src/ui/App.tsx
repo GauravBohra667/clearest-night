@@ -65,12 +65,17 @@ export function App() {
           <strong>Your privacy:</strong> no accounts, adverts or tracking. Two things are sent, both to{' '}
           <a href="https://open-meteo.com/en/terms">Open-Meteo</a>: what you type in the search box, and the place’s
           coordinates rounded to about 1 km, to get its weather. Open-Meteo may keep these in its server logs for up to 90 days.
-          Your place and its last forecast are saved on this device.
+          Your place, how dark you say its sky is and its last forecast are saved on this device.
         </p>
         <p>
           Forecasts by <a href="https://open-meteo.com/">Open-Meteo.com</a>, including{' '}
           <a href="https://www.ecmwf.int/">ECMWF</a> ensemble data (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),
-          turned into scores by us. Place names from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Planet orbits from{' '}
+          turned into scores by us. Place names from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Stars from the{' '}
+          <a href="https://github.com/astronexus/HYG-Database">HYG Database</a> and objects from{' '}
+          <a href="https://github.com/mattiaverga/OpenNGC">OpenNGC</a> (both adapted,{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Constellation lines from{' '}
+          <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a> (<a href="/data/DATA-LICENCES.md">BSD-3-Clause</a>). Meteor shower
+          figures from the <a href="https://www.imo.net/">International Meteor Organization</a>’s 2027 calendar. Planet orbits from{' '}
           <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">NASA JPL</a>.
           Made by <a href="https://github.com/GauravBohra667">Gaurav Bohra</a>.
         </p>

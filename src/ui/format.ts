@@ -38,20 +38,6 @@ export function addDays(date: string, days: number): string {
 export const longest = (intervals: Interval[]): Interval | null =>
   intervals.reduce<Interval | null>((a, b) => (!a || b.end - b.start > a.end - a.start ? b : a), null)
 
-export function heightInWords(altitude: number): string {
-  if (altitude >= 75) return 'almost overhead'
-  if (altitude >= 45) return 'high'
-  if (altitude >= 20) return 'partway up'
-  return 'low'
-}
-
-export function brightnessInWords(magnitude: number): string {
-  if (magnitude < -3) return 'Brilliant'
-  if (magnitude < -1) return 'Very bright'
-  if (magnitude < 1) return 'Bright'
-  return 'Fairly bright'
-}
-
 /** Instants when the local clock shows a whole hour divisible by `every`. */
 export function hourTicks(start: number, end: number, zone: string, every: number): number[] {
   const ticks: number[] = []

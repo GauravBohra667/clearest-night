@@ -1,11 +1,12 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import {
-  HOUR, MINUTE, apparentAltitude, compassPoint, darknessAt, moonEdgeAltitude, moonHorizontal, sunAltitude,
+  HOUR, apparentAltitude, compassPoint, darknessAt, moonEdgeAltitude, moonHorizontal, sunAltitude,
   type Darkness, type Interval, type Night,
 } from '../engine'
 import type { Place } from '../places/place'
 import type { HourScore, NightScore } from '../scoring/week'
 import { clock, hourTicks, longest } from './format'
+import type { NightTime } from './useNightTime'
 
 export const DARKNESS_WORDS: Record<Darkness, string> = {
   day: 'daylight',
@@ -15,39 +16,22 @@ export const DARKNESS_WORDS: Record<Darkness, string> = {
   dark: 'fully dark',
 }
 
-/** Sunset to sunrise with an hour either side, or the whole day if the Sun does neither. */
-export function timelineRange(night: Night): Interval {
-  const { sunset, sunrise } = night.sun
-  // Whole ten-minute steps, so the slider stops on round times.
-  const step = 10 * MINUTE
-  return {
-    start: sunset === null ? night.start : Math.max(night.start, Math.floor((sunset - HOUR) / step) * step),
-    end: sunrise === null ? night.end : Math.min(night.end, Math.ceil((sunrise + HOUR) / step) * step),
-  }
-}
-
 interface Props {
   night: Night
   place: Place
-  now: number
+  time: NightTime
   /** Missing for dates outside the forecast. */
   scored: NightScore | null
 }
 
-export function NightTimeline({ night, place, now, scored }: Props) {
-  const range = timelineRange(night)
+export function NightTimeline({ night, place, time, scored }: Props) {
+  const { range, ms } = time
   const span = range.end - range.start
   const at = (ms: number) => ((Math.min(range.end, Math.max(range.start, ms)) - range.start) / span) * 100
   const bar = ({ start, end }: Interval) => ({ left: `${at(start)}%`, width: `${at(end) - at(start)}%` })
   const inRange = (interval: Interval) => interval.end > range.start && interval.start < range.end
 
   const best = scored?.best ?? null
-  const isNow = now > range.start && now < range.end
-  const [chosen, setChosen] = useState<number | null>(null)
-  const steps = Math.floor(span / (10 * MINUTE))
-  const toStep = (ms: number) => Math.max(0, Math.min(steps, Math.round((ms - range.start) / (10 * MINUTE))))
-  const step = chosen ?? toStep(isNow ? now : best?.start ?? night.sun.darkestAt)
-  const ms = isNow && chosen === null ? now : range.start + step * 10 * MINUTE
 
   const moon = moonHorizontal(ms, place)
   const moonText =
@@ -137,15 +121,15 @@ export function NightTimeline({ night, place, now, scored }: Props) {
       <div className="scrub">
         <label className="row-name" htmlFor="scrub">Time</label>
         <input
-          id="scrub" type="range" min={0} max={steps} value={step} aria-valuetext={reading}
-          onChange={(event) => setChosen(Number(event.target.value))}
+          id="scrub" type="range" min={0} max={time.steps} value={time.step} aria-valuetext={reading}
+          onChange={(event) => time.setStep(Number(event.target.value))}
         />
       </div>
       <p className="reading">
         {reading}
-        {isNow && chosen === null && <span className="now-note"> That’s now.</span>}
-        {isNow && chosen !== null && (
-          <button type="button" className="link" onClick={() => setChosen(null)}>Back to now</button>
+        {time.live && <span className="now-note"> That’s now.</span>}
+        {time.canGoLive && !time.live && (
+          <button type="button" className="link" onClick={time.goLive}>Back to now</button>
         )}
       </p>
     </div>

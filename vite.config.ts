@@ -28,7 +28,7 @@ export default defineConfig({
       injectRegister: null,
       includeAssets: ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png'],
       workbox: {
-        globPatterns: ['**/*.{js,css,html,woff2}'],
+        globPatterns: ['**/*.{js,css,html,woff2}', 'data/*.json'],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
       },

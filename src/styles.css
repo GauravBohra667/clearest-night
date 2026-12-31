@@ -247,16 +247,58 @@ tr.past { color: var(--muted); }
 .note { max-width: 42rem; color: var(--muted); }
 .source { color: var(--muted); font-size: 0.9375rem; }
 
-/* Planets, Moon and Sun */
-.columns { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); padding: 2.5rem 0; }
+/* What to look for */
+.see { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.see h2 { font-size: 1.6rem; }
+.map-waiting { min-height: 32rem; color: var(--muted); }
+.see-options { display: flex; flex-wrap: wrap; gap: 1.25rem 3rem; margin: 1.1rem 0 1.25rem; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 0.5rem; color: var(--muted); }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choices label { display: block; position: relative; cursor: pointer; }
+.choices input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.choices span { display: block; min-height: 2.75rem; padding: 0.45rem 0.9rem; border: 1px solid var(--control); border-radius: 0.5rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.choices strong { display: block; color: var(--text); font-size: 1.0625rem; font-weight: 600; }
+.choices input:checked + span { border-color: var(--text); background: var(--raised); box-shadow: inset 0 0 0 1px var(--text); }
+.choices input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 3px; }
+.see-options .muted { margin-top: 0.5rem; font-size: 0.9375rem; }
+
+.map { margin-top: 1rem; }
+.map-view { position: relative; height: clamp(22rem, 62vh, 36rem); border-radius: 0.5rem; overflow: hidden; background: #0f1a2f; cursor: grab; touch-action: pan-y; user-select: none; }
+.map-view:active { cursor: grabbing; }
+.map-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-about { margin-top: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.map-about span { font-weight: 400; color: var(--muted); }
+.map-scrub { display: grid; grid-template-columns: var(--label) 1fr; align-items: center; }
+.map-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+.map-controls > div { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.map-controls .button { min-width: 2.75rem; padding-inline: 0.8rem; }
+.map-controls .button[aria-pressed='true'] { border-color: var(--text); background: var(--raised); box-shadow: inset 0 0 0 1px var(--text); }
+.button:disabled { opacity: 0.45; cursor: default; }
+.map-reading { min-height: 3.1rem; margin-top: 0.9rem; color: var(--muted); }
+
+.gears { display: grid; gap: 2.5rem; margin-top: 2rem; }
+.gear > .muted { margin-top: 0.5rem; }
+.gear ul { margin: 0.5rem 0 1rem; }
+.gear li { display: grid; grid-template-columns: 14rem 1fr auto; gap: 0.25rem clamp(1rem, 3vw, 2.5rem); padding: 1rem 0; border-bottom: 1px solid var(--line); }
+h4 { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+.target-when { font-variant-numeric: tabular-nums; }
+.target-when span { display: block; color: var(--muted); }
+.target-find { margin-top: 0.25rem; color: var(--muted); }
+.target-find strong { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.gear li .link { align-self: center; }
+.see-notes { max-width: 46rem; margin-top: 1.25rem; }
+.showers { max-width: 46rem; margin: 2.5rem 0; }
+.showers > * + *, .shower-peak > * + * { margin-top: 0.6rem; }
+.showers ul { padding-left: 1.2rem; list-style: disc; }
+.showers strong { font-weight: 600; }
+.shower-peak { padding-left: 1rem; border-left: 3px solid var(--amber); }
+
+/* Moon and Sun */
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); padding: 2.5rem 0; border-top: 1px solid var(--line); }
 .columns .muted { margin-top: 1rem; max-width: 34rem; }
 .moon { display: flex; align-items: center; gap: 1.25rem; margin: 1.1rem 0 0.75rem; }
 .moon-disc { flex: none; width: 5.5rem; }
-.planets { margin-top: 0.75rem; }
-.planets li { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
-.planets h3 { font-size: 1.0625rem; }
-.planets p:last-child { grid-column: 1 / -1; color: var(--muted); }
-.planet-when { font-variant-numeric: tabular-nums; }
 .moon strong { display: block; font-weight: 600; }
 .moon span { color: var(--muted); }
 .moon-shadow { fill: var(--raised); stroke: var(--control); }
@@ -265,7 +307,6 @@ tr.past { color: var(--muted); }
 .facts dt { color: var(--muted); }
 .facts dd { text-align: right; font-variant-numeric: tabular-nums; }
 .facts dd span { display: block; }
-.sun-title { margin: 2rem 0 0.35rem; }
 
 .term { padding: 0; border: 0; background: none; text-decoration: underline dotted; text-underline-offset: 0.25em; cursor: help; }
 .term-note {
@@ -306,6 +347,14 @@ footer strong { font-weight: 600; color: var(--text); }
   .search-field { flex-basis: 11rem; }
   .button { padding-inline: 0.8rem; }
   .columns { grid-template-columns: 1fr; }
+  .map-view { height: 25rem; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; }
+  .see-options, .see-options fieldset { width: 100%; }
+  .map-controls > div { width: 100%; }
+  .map-controls .button { flex: 1 1 auto; min-width: 2.25rem; padding-inline: 0.3rem; font-size: 0.9375rem; }
+  .gear li { grid-template-columns: 1fr; gap: 0.3rem; }
+  .target-when span { display: inline; }
+  .gear li .link { justify-self: start; }
   .answer { grid-template-columns: 1fr; min-height: 30rem; padding-top: 1.75rem; }
   .answer .gauge { grid-area: auto; justify-self: center; margin: 0.25rem 0 1.1rem; }
   .ranking button { grid-template-columns: 1.25rem 1fr auto; gap: 0.15rem 0.6rem; padding-block: 0.7rem; }
