@@ -11,6 +11,7 @@ import { whereIs, type Target } from '../sky/targets'
 import { drawSky, prepareSky, type Drawn } from './drawSky'
 import { clock } from './format'
 import { DARKNESS_WORDS } from './NightTimeline'
+import { useRedMode } from './redMode'
 import type { NightTime } from './useNightTime'
 
 export const WHOLE_SKY: Omit<View, 'azimuth'> = { altitude: 90, field: 205 }
@@ -38,6 +39,7 @@ interface Props {
 
 export function SkyMap({ data, night, place, level, time, view, onView, targets, selected, mapRef }: Props) {
   const { ms } = time
+  const red = useRedMode()
   const canvas = useRef<HTMLCanvasElement>(null)
   const drawn = useRef<Drawn[]>([])
   const [size, setSize] = useState({ width: 0, height: 0 })
@@ -66,8 +68,8 @@ export function SkyMap({ data, night, place, level, time, view, onView, targets,
     element.width = size.width * ratio
     element.height = size.height * ratio
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-    drawn.current = drawSky(ctx, size.width, size.height, { sky, observer: place, ms, view, level, targets, selected: selected?.id ?? null })
-  }, [sky, place, ms, view, level, targets, selected, size, fontsReady])
+    drawn.current = drawSky(ctx, size.width, size.height, { sky, observer: place, ms, view, level, targets, selected: selected?.id ?? null, red })
+  }, [sky, place, ms, view, level, targets, selected, size, fontsReady, red])
 
   const change = (next: Partial<View>) => onView(clampView({ ...view, ...next }))
   const turn = (right: number, up: number) => change({ azimuth: view.azimuth + right, altitude: view.altitude + up })

@@ -38,16 +38,27 @@ const ELEMENTS: Record<PlanetName | 'Earth', { at2000: Elements; perCentury: Ele
 /**
  * Solve Kepler's equation M = E - e sin E for E with Newton's method.
  * Angles in degrees. Settles in a handful of steps for planetary orbits.
+ *
+ * @param guesses filled with each guess in degrees, if given
  */
-export function solveKepler(meanAnomaly: number, eccentricity: number): number {
+export function solveKepler(meanAnomaly: number, eccentricity: number, guesses?: number[]): number {
   const m = norm180(meanAnomaly) * RAD
   let e = m + eccentricity * Math.sin(m)
+  guesses?.push(e / RAD)
   for (let i = 0; i < 30; i++) {
     const step = (e - eccentricity * Math.sin(e) - m) / (1 - eccentricity * Math.cos(e))
     e -= step
+    guesses?.push(e / RAD)
     if (Math.abs(step) < 1e-13) break
   }
   return e / RAD
+}
+
+/** How far round its orbit a planet is, as if it moved evenly, and how stretched the orbit is. */
+export function orbitAt(planet: PlanetName, t: number): { meanAnomaly: number; eccentricity: number } {
+  const { at2000, perCentury } = ELEMENTS[planet]
+  const at = (i: 1 | 3 | 4) => at2000[i] + perCentury[i] * t
+  return { meanAnomaly: norm180(at(3) - at(4)), eccentricity: at(1) }
 }
 
 type Vector = readonly [x: number, y: number, z: number]
@@ -78,6 +89,9 @@ export function heliocentric(planet: PlanetName | 'Earth', t: number): Vector {
 const LIGHT_CENTURIES_PER_AU = 0.0057755183 / 36525
 const J2000_OBLIQUITY = 23.43928
 
+/** Time light takes to cover this distance, in centuries. */
+export const lightDelay = (distanceAu: number): number => distanceAu * LIGHT_CENTURIES_PER_AU
+
 export interface PlanetPosition extends Equatorial {
   /** Distance from the Earth, AU. */
   distanceAu: number
@@ -100,7 +114,7 @@ export function planetPosition(planet: PlanetName, ms: number): PlanetPosition {
   let z = 0
   // We see a planet where it was when the light left it, so step back and repeat.
   for (let i = 0; i < 3; i++) {
-    sunVector = heliocentric(planet, t - distanceAu * LIGHT_CENTURIES_PER_AU)
+    sunVector = heliocentric(planet, t - lightDelay(distanceAu))
     x = sunVector[0] - earth[0]
     y = sunVector[1] - earth[1]
     z = sunVector[2] - earth[2]

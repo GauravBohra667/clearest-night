@@ -2,8 +2,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { isValidZone } from '../engine'
 import { loadCompared, saveCompared, tidy } from '../places/compared'
 import { EXAMPLE_PLACE, loadPlace, placeKey, savePlace, type Place } from '../places/place'
+import { readShared, type Shared } from '../share/link'
 import { PlaceSearch } from './PlaceSearch'
-import { PlaceView } from './PlaceView'
+import { PlaceView, type Origin } from './PlaceView'
+import { setRedMode, useRedMode } from './redMode'
 import { UpdateNotice } from './UpdateNotice'
 
 function useNow(): number {
@@ -20,19 +22,53 @@ function useNow(): number {
   return now
 }
 
+interface Shown {
+  place: Place
+  origin: Origin
+  /** The night a shared link asked for. */
+  night: string | null
+}
+
+const fromLink = ({ place, night }: Shared): Shown => ({ place, night, origin: 'shared' })
+
+function openingPlace(): Shown {
+  const shared = readShared(window.location.hash, isValidZone)
+  if (shared) return fromLink(shared)
+  const saved = loadPlace(isValidZone)
+  return { place: saved ?? EXAMPLE_PLACE, origin: saved ? 'own' : 'example', night: null }
+}
+
+/** Once the reader picks a place of their own, the link no longer applies. */
+const forgetLink = () => window.history.replaceState(null, '', window.location.pathname)
+
 export function App() {
   const now = useNow()
-  const [saved] = useState(() => loadPlace(isValidZone))
-  const [place, setPlace] = useState<Place>(saved ?? EXAMPLE_PLACE)
-  const [isExample, setIsExample] = useState(saved === null)
+  const [{ place, origin, night }, setShown] = useState(openingPlace)
+  const red = useRedMode()
   const [answer, setAnswer] = useState('')
   const [compared, setCompared] = useState(() => loadCompared(isValidZone))
   const others = useMemo(() => tidy(compared, place), [compared, place])
 
+  useEffect(() => {
+    const onLink = () => {
+      const shared = readShared(window.location.hash, isValidZone)
+      if (shared) setShown(fromLink(shared))
+    }
+    window.addEventListener('hashchange', onLink)
+    return () => window.removeEventListener('hashchange', onLink)
+  }, [])
+
   function choosePlace(next: Place) {
-    setPlace(next)
-    setIsExample(false)
+    setShown({ place: next, origin: 'own', night: null })
     savePlace(next)
+    forgetLink()
+  }
+
+  /** Keeps the night on screen, unlike choosing a place afresh. */
+  function keepShared() {
+    setShown((shown) => ({ ...shown, origin: 'own' }))
+    savePlace(place)
+    forgetLink()
   }
 
   function changeCompared(next: Place[]) {
@@ -57,13 +93,20 @@ export function App() {
           </svg>
           Clearest Night
         </p>
+        <button type="button" className="button red-button" aria-pressed={red} onClick={() => setRedMode(!red)}>Red night mode</button>
         <PlaceSearch onChoose={choosePlace} />
+        {red && (
+          <p className="red-note">
+            Red light helps your eyes stay used to the dark. Turn your screen’s brightness right down too. Menus drawn by your
+            device, such as the date picker, may not turn red.
+          </p>
+        )}
       </header>
 
       <main>
         <p className="visually-hidden" role="status">{answer}</p>
         <PlaceView
-          key={`${placeKey(place)}${place.name}`} place={place} isExample={isExample} now={now} onAnswer={setAnswer}
+          key={`${placeKey(place)}${place.name}${night}`} place={place} origin={origin} sharedNight={night} onKeep={keepShared} now={now} onAnswer={setAnswer}
           others={others} onOthers={changeCompared} onMakeMain={makeMain}
         />
         <p className="warning">
@@ -81,7 +124,8 @@ export function App() {
           <strong>Your privacy:</strong> no accounts, adverts or tracking. Two things are sent, both to{' '}
           <a href="https://open-meteo.com/en/terms">Open-Meteo</a>: what you type in a search box, and the coordinates of each
           place you open or compare, rounded to about 1 km, to get its weather. Open-Meteo may keep these in its server logs for up to 90 days.
-          Your places, how dark you say they are and their last forecasts are saved on this device.
+          Your places, how dark you say they are and their last forecasts are saved on this device. If you share a night, its place
+          goes in the link after a # sign, which browsers don’t send to our server.
         </p>
         <p>
           Forecasts by <a href="https://open-meteo.com/">Open-Meteo.com</a>, including{' '}

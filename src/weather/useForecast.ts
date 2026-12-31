@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { HOUR, MINUTE } from '../engine'
 import { placeKey, type Place } from '../places/place'
-import { BusyError, fetchForecast } from './openMeteo'
+import { BusyError, fetchForecast, isComplete, keepRecentRuns } from './openMeteo'
 import { loadForecast, saveForecast } from './saved'
 import type { Forecast } from './types'
 
 /** Forecast models update every few hours, so hourly is often enough. */
 const FRESH_FOR = HOUR
+/** Without its ensemble a forecast is much weaker, so try again soon. */
+const PARTIAL_FRESH_FOR = 4 * MINUTE
+const freshUntil = (forecast: Forecast) => forecast.fetchedAt + (isComplete(forecast) ? FRESH_FOR : PARTIAL_FRESH_FOR)
 
 export type Problem = 'offline' | 'busy' | 'failed'
 
@@ -24,7 +27,7 @@ export function useForecast(place: Place): ForecastState {
   const [forecast, setForecast] = useState(() => loadForecast(key))
   const [loading, setLoading] = useState(true)
   const [problem, setProblem] = useState<Problem | null>(null)
-  const latest = useRef(forecast?.fetchedAt ?? 0)
+  const latest = useRef(forecast)
   const running = useRef<AbortController | null>(null)
 
   const refresh = useCallback(async () => {
@@ -33,8 +36,8 @@ export function useForecast(place: Place): ForecastState {
     running.current = controller
     setLoading(true)
     try {
-      const next = await fetchForecast({ latitude, longitude }, controller.signal)
-      latest.current = next.fetchedAt
+      const next = keepRecentRuns(await fetchForecast({ latitude, longitude }, controller.signal), latest.current)
+      latest.current = next
       saveForecast(key, next)
       setForecast(next)
       setProblem(null)
@@ -50,12 +53,12 @@ export function useForecast(place: Place): ForecastState {
   useEffect(() => {
     const refreshIfOld = () => {
       if (document.hidden) return
-      if (Date.now() - latest.current > FRESH_FOR) void refresh()
+      if (!latest.current || Date.now() > freshUntil(latest.current)) void refresh()
       else setLoading(false)
     }
     // Deferred so a quick remount doesn't send the request twice.
     const first = setTimeout(refreshIfOld, 0)
-    const timer = setInterval(refreshIfOld, 10 * MINUTE)
+    const timer = setInterval(refreshIfOld, 5 * MINUTE)
     document.addEventListener('visibilitychange', refreshIfOld)
     window.addEventListener('online', refreshIfOld)
     return () => {

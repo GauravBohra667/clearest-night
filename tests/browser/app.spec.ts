@@ -86,6 +86,8 @@ test('search by keyboard alone, and the place is remembered', async ({ page }) =
   await page.goto('/')
   await expect(heading(page)).toHaveText(BEST)
   await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Red night mode' })).toBeFocused()
+  await page.keyboard.press('Tab')
   await expect(page.getByRole('combobox', { name: 'Search for a place' })).toBeFocused()
   await page.keyboard.type('Edinb')
   await expect(page.getByRole('option', { name: /Edinburgh/ })).toHaveAttribute('aria-selected', 'true')

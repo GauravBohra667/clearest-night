@@ -5,9 +5,10 @@ import type { NightScore } from '../scoring/week'
 import { OUTVOTED, noHoursText, reasonFor } from './answer'
 import { clock, clockChange, longDate, percent } from './format'
 import { HourTable } from './HourTable'
+import { Maths } from './Maths'
 import { MoonDisc } from './MoonDisc'
 import { NightTimeline } from './NightTimeline'
-import { RATING_WORDS } from './ScoreGauge'
+import { RATING_WORDS } from './ratings'
 import { summarise } from './summary'
 import { Term } from './Term'
 import { useNightTime } from './useNightTime'
@@ -112,6 +113,7 @@ export function NightDetail({ dark, place, now, scored }: Props) {
           <p className="muted">{longDate(night.date)}, evening to next morning.</p>
         </section>
       </div>
+      <Maths night={night} place={place} ms={time.ms} hours={forecast?.hours ?? []} />
     </>
   )
 }

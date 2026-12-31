@@ -1,7 +1,7 @@
 import type { Week } from '../scoring/week'
 import { dayName, hoursText, noHoursText } from './answer'
 import { shortDate } from './format'
-import { RATING_WORDS } from './ScoreGauge'
+import { RATING_WORDS } from './ratings'
 
 interface Props {
   week: Week

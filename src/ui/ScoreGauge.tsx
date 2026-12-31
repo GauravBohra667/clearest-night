@@ -1,8 +1,5 @@
 import type { Rating } from '../scoring/week'
-
-export const RATING_WORDS: Record<Rating, string> = {
-  excellent: 'Excellent', good: 'Good', fair: 'Fair', poor: 'Poor',
-}
+import { RATING_WORDS } from './ratings'
 
 /** The score as an arc from horizon to horizon. */
 export function ScoreGauge({ score, rating }: { score: number; rating: Rating }) {

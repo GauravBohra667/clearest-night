@@ -16,6 +16,8 @@ export interface CloudEnsemble {
   start: number
   /** One list of hourly cloud (0 to 100) per run. */
   members: Array<Array<number | null>>
+  /** When it was downloaded. Can be earlier than the forecast it's used with. */
+  fetchedAt?: number
 }
 
 export interface Forecast {

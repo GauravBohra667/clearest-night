@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, afterEach } from 'vitest'
 import { HOUR } from '../../src/engine'
-import { BusyError, fetchForecast, parseEnsemble, parseForecast } from '../../src/weather/openMeteo'
+import { BusyError, fetchForecast, isComplete, keepRecentRuns, parseEnsemble, parseForecast } from '../../src/weather/openMeteo'
+import { forecast } from './helpers'
 
 const time = Array.from({ length: 48 }, (_, i) => 1798675200 + i * 3600)
 const flat = (v: unknown) => time.map(() => v)
@@ -10,6 +11,7 @@ const body = (extra = {}) => ({
 const runs = (n: number) => ({
   hourly: { time, cloud_cover: flat(10), ...Object.fromEntries(Array.from({ length: n - 1 }, (_, i) => [`cloud_cover_member${i + 1}`, flat(i)])) },
 })
+const NOW = Date.parse('2027-01-06T15:00Z')
 const signal = () => new AbortController().signal
 const respond = (answers: Record<string, () => Response>) => {
   const asked: string[] = []
@@ -65,5 +67,26 @@ describe('fetching', () => {
     await expect(fetchForecast({ latitude: 1, longitude: 2 }, signal())).rejects.toBeInstanceOf(BusyError)
     respond({ ...ensemble, 'api.open-meteo.com': () => new Response('', { status: 503 }) })
     await expect(fetchForecast({ latitude: 1, longitude: 2 }, signal())).rejects.toThrow('503')
+  })
+})
+
+describe('losing the ensemble for a moment', () => {
+  const at = (hoursAgo: number, own = true) => {
+    const f = forecast(NOW - hoursAgo * HOUR, () => 10)
+    return own ? { ...f, ensemble: { ...f.ensemble!, fetchedAt: f.fetchedAt } } : { ...f, ensemble: null }
+  }
+  it('keeps runs less than six hours old, but not older ones', () => {
+    const next = at(0, false)
+    expect(keepRecentRuns(next, at(5)).ensemble).toEqual(at(5).ensemble)
+    expect(keepRecentRuns(next, at(7)).ensemble).toBeNull()
+    expect(keepRecentRuns(next, null)).toBe(next)
+    // Kept twice, they still age from when they were downloaded.
+    const kept = keepRecentRuns(at(2, false), at(5))
+    expect(keepRecentRuns({ ...next, fetchedAt: NOW + 2 * HOUR }, kept).ensemble).toBeNull()
+  })
+  it('knows when a forecast needs another try', () => {
+    expect(isComplete(at(0))).toBe(true)
+    expect(isComplete(at(0, false))).toBe(false)
+    expect(isComplete(keepRecentRuns(at(0, false), at(1)))).toBe(false)
   })
 })

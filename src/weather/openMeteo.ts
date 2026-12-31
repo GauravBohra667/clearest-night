@@ -94,5 +94,19 @@ export async function fetchForecast(spot: Spot, signal: AbortSignal): Promise<Fo
     // Worth one retry, but losing it must not lose the forecast.
     fetchEnsemble(spot, short).catch(() => (short.aborted ? null : fetchEnsemble(spot, short))).catch(() => null),
   ])
-  return { fetchedAt: Date.now(), hourly, ensemble }
+  const fetchedAt = Date.now()
+  return { fetchedAt, hourly, ensemble: ensemble && { ...ensemble, fetchedAt } }
 }
+
+/** The ensemble is only recalculated every six hours, so this is still current. */
+const RUNS_LAST = 6 * HOUR
+
+/** If the ensemble didn't load this time, keep using a recent one rather than lose it. */
+export function keepRecentRuns(next: Forecast, previous: Forecast | null): Forecast {
+  const kept = previous?.ensemble
+  if (next.ensemble || !kept?.fetchedAt || next.fetchedAt - kept.fetchedAt > RUNS_LAST) return next
+  return { ...next, ensemble: kept }
+}
+
+/** True if the ensemble came with this forecast, not missing or kept from earlier. */
+export const isComplete = ({ ensemble, fetchedAt }: Forecast): boolean => ensemble?.fetchedAt === fetchedAt

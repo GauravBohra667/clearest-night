@@ -18,6 +18,18 @@ export interface PreparedSky {
 /** Real star colours are faint, so only hint at them. */
 const tintFor = (colour: number) => (colour < 0.1 ? '#dbe6ff' : colour < 0.9 ? '#f6f7fb' : colour < 1.35 ? '#ffeccf' : '#ffd9b0')
 
+const NORMAL = {
+  sky: { day: '#4f6d9d', civil: '#3d5688', nautical: '#263a69', astronomical: '#142145', dark: '#050a14' },
+  ground: '#0f1a2f', text: '#eef1f7', muted: '#adb8cc', line: '#4a6191', accent: '#f2b866',
+  sun: '#fff3d6', planet: '#fff6e0', mars: '#ffc09a', moonDark: '#2a3a5a', moonLit: '#dfe4ee',
+}
+/** Red light only, for red night mode. */
+const RED: typeof NORMAL = {
+  sky: { day: '#5a0000', civil: '#430000', nautical: '#2c0000', astronomical: '#170000', dark: '#000000' },
+  ground: '#1c0000', text: '#ff0000', muted: '#f00000', line: '#7a0000', accent: '#ff0000',
+  sun: '#ff0000', planet: '#ff0000', mars: '#ff0000', moonDark: '#4a0000', moonLit: '#ff0000',
+}
+
 export function prepareSky(data: SkyData, ms: number): PreparedSky {
   const now = (p: { ra: number; dec: number }) => starVector(precess(p, ms))
   return {
@@ -34,12 +46,6 @@ export interface Drawn extends Point {
   weight: number
 }
 
-const SKY_COLOUR = { day: '#4f6d9d', civil: '#3d5688', nautical: '#263a69', astronomical: '#142145', dark: '#050a14' } as const
-const GROUND = '#0f1a2f'
-const TEXT = '#eef1f7'
-const MUTED = '#adb8cc'
-const LINE = '#4a6191'
-const AMBER = '#f2b866'
 const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
 const FONT = `'Figtree Variable', system-ui, sans-serif`
 
@@ -51,10 +57,12 @@ interface Scene {
   level: SkyLevel
   targets: Target[]
   selected: string | null
+  red: boolean
 }
 
 export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: number, scene: Scene): Drawn[] {
-  const { sky, observer, ms, view, level, targets, selected } = scene
+  const { sky, observer, ms, view, level, targets, selected, red } = scene
+  const paint = red ? RED : NORMAL
   const cam = camera(view, width, height)
   const turn = skyTurner(observer, ms)
   const sun = sunHorizontal(ms, observer)
@@ -63,13 +71,13 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
   const drawn: Drawn[] = []
 
   // Ground first, then the dome of sky on top of it.
-  ctx.fillStyle = GROUND
+  ctx.fillStyle = paint.ground
   ctx.fillRect(0, 0, width, height)
   const { horizon } = cam
   const dome = new Path2D()
   if ('radius' in horizon) dome.arc(horizon.x, horizon.y, horizon.radius, 0, 2 * Math.PI)
   else dome.rect(-10, -10, width + 20, horizon.y + 10)
-  ctx.fillStyle = SKY_COLOUR[darknessAt(sun.altitude)]
+  ctx.fillStyle = paint.sky[darknessAt(sun.altitude)]
   ctx.fill(dome)
   ctx.save()
   ctx.clip(dome)
@@ -79,7 +87,7 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
   // Constellation lines show where to look even when the sky is too bright for their stars.
   const night = sun.altitude < -4
   if (night) {
-    ctx.strokeStyle = LINE
+    ctx.strokeStyle = paint.line
     ctx.lineWidth = 1
     ctx.beginPath()
     for (const { lines } of sky.constellations) {
@@ -109,7 +117,7 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
     if (seen > faintest) continue
     const p = cam.project(g)
     if (!visible(p)) continue
-    ctx.fillStyle = star.tint
+    ctx.fillStyle = red ? paint.text : star.tint
     ctx.globalAlpha = Math.min(1, 0.45 + 0.25 * (faintest - seen))
     ctx.beginPath()
     ctx.arc(p.x, p.y, Math.max(0.7, 3.6 - 0.62 * star.magnitude) * zoom, 0, 2 * Math.PI)
@@ -136,7 +144,7 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
     ctx.textAlign = align
     ctx.lineWidth = 3
     ctx.lineJoin = 'round'
-    ctx.strokeStyle = SKY_COLOUR[darknessAt(sun.altitude)]
+    ctx.strokeStyle = paint.sky[darknessAt(sun.altitude)]
     ctx.strokeText(text, x, y)
     ctx.fillStyle = colour
     ctx.fillText(text, x, y)
@@ -147,24 +155,24 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
     const at = whereIs(chosen, ms, observer)
     const p = at.altitude > -1 ? cam.project(groundVector(at)) : null
     if (visible(p)) {
-      ctx.strokeStyle = AMBER
+      ctx.strokeStyle = paint.accent
       ctx.lineWidth = 2.5
       ctx.beginPath()
       ctx.arc(p.x, p.y, 19, 0, 2 * Math.PI)
       ctx.stroke()
       boxes.push([p.x - 20, p.y - 20, p.x + 20, p.y + 20])
-      label(chosen.name, p.x, p.y + (p.y > height - 60 ? -32 : 32), AMBER, '600 14px', 'center')
+      label(chosen.name, p.x, p.y + (p.y > height - 60 ? -32 : 32), paint.accent, '600 14px', 'center')
     }
   }
 
   if (sun.altitude > -1) {
     const p = cam.project(groundVector(sun))
     if (visible(p)) {
-      ctx.fillStyle = '#fff3d6'
+      ctx.fillStyle = paint.sun
       ctx.beginPath()
       ctx.arc(p.x, p.y, 11, 0, 2 * Math.PI)
       ctx.fill()
-      label('Sun', p.x + 17, p.y, TEXT, '600 14px')
+      label('Sun', p.x + 17, p.y, paint.text, '600 14px')
       drawn.push({ ...p, name: 'The Sun', what: 'never look at it through binoculars or a telescope', at: sun, weight: -9 })
     }
   }
@@ -176,8 +184,8 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
       // Step a little way towards the Sun to see which side is lit.
       const toSun = nudge(moon, sun)
       const q = cam.project(toSun) ?? p
-      drawMoon(ctx, p, r, phase.illuminated, Math.atan2(q.y - p.y, q.x - p.x))
-      label('Moon', p.x + r + 6, p.y, TEXT, '600 14px')
+      drawMoon(ctx, p, r, phase.illuminated, Math.atan2(q.y - p.y, q.x - p.x), paint)
+      label('Moon', p.x + r + 6, p.y, paint.text, '600 14px')
       drawn.push({ ...p, name: 'The Moon', what: `${phase.name.toLowerCase()}, ${Math.round(phase.illuminated * 100)}% lit`, at: moon, weight: -8 })
     }
   }
@@ -189,11 +197,11 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
     const p = cam.project(groundVector(at))
     if (!visible(p)) continue
     const r = Math.max(2.5, 4.4 - 0.45 * position.magnitude)
-    ctx.fillStyle = name === 'Mars' ? '#ffc09a' : '#fff6e0'
+    ctx.fillStyle = name === 'Mars' ? paint.mars : paint.planet
     ctx.beginPath()
     ctx.arc(p.x, p.y, r, 0, 2 * Math.PI)
     ctx.fill()
-    label(name, p.x + r + 5, p.y, TEXT, '600 14px')
+    label(name, p.x + r + 5, p.y, paint.text, '600 14px')
     drawn.push({ ...p, name, what: 'a planet', at, weight: -5 })
   }
 
@@ -204,31 +212,31 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
       const at = whereIs(target, ms, observer)
       const p = at.altitude > 0 ? cam.project(groundVector(at)) : null
       if (!visible(p)) continue
-      ctx.strokeStyle = MUTED
+      ctx.strokeStyle = paint.muted
       ctx.lineWidth = 1.25
       ctx.setLineDash([3, 2.5])
       ctx.beginPath()
       ctx.arc(p.x, p.y, 6, 0, 2 * Math.PI)
       ctx.stroke()
       ctx.setLineDash([])
-      if (view.field < 75) label(target.name, p.x + 11, p.y, MUTED, '400 13px')
+      if (view.field < 75) label(target.name, p.x + 11, p.y, paint.muted, '400 13px')
       drawn.push({ ...p, name: target.name, what: target.gear === 'eyes' ? 'visible by eye' : `use ${target.gear === 'binoculars' ? 'binoculars' : 'a telescope'}`, at, weight: 0 })
     }
     for (const c of [...sky.constellations].sort((a, b) => a.rank - b.rank)) {
       if (c.rank > (view.field > 110 ? 1 : view.field > 60 ? 2 : 3)) continue
       const g = turn(c.label)
       const p = g[2] > 0.05 ? cam.project(g) : null
-      if (visible(p)) label(c.name, p.x, p.y, MUTED, '500 13px', 'center')
+      if (visible(p)) label(c.name, p.x, p.y, paint.muted, '500 13px', 'center')
     }
     const labelled = view.field > 110 ? 0.5 : view.field > 60 ? 1.5 : 3
     for (const d of drawn) {
-      if (d.what.startsWith('a star') && d.weight <= labelled) label(d.name, d.x + 8, d.y, TEXT, '400 13px')
+      if (d.what.startsWith('a star') && d.weight <= labelled) label(d.name, d.x + 8, d.y, paint.text, '400 13px')
     }
   }
   ctx.restore()
 
   // The horizon and compass points, just below it.
-  ctx.strokeStyle = MUTED
+  ctx.strokeStyle = paint.muted
   ctx.lineWidth = 1.5
   ctx.stroke(dome)
   boxes.length = 0
@@ -243,7 +251,7 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
     if (x < 8 || x > width - 8 || y < 8) return
     ctx.font = `${name.length === 1 ? 600 : 400} 15px ${FONT}`
     ctx.textAlign = 'center'
-    ctx.fillStyle = name.length === 1 ? TEXT : MUTED
+    ctx.fillStyle = name.length === 1 ? paint.text : paint.muted
     ctx.fillText(name, x, y)
   })
   return drawn
@@ -263,16 +271,16 @@ function nudge(from: Horizontal, to: Horizontal): Vector {
   return [v[0]! / length, v[1]! / length, v[2]! / length]
 }
 
-function drawMoon(ctx: CanvasRenderingContext2D, { x, y }: Point, r: number, lit: number, angle: number): void {
+function drawMoon(ctx: CanvasRenderingContext2D, { x, y }: Point, r: number, lit: number, angle: number, paint: typeof NORMAL): void {
   ctx.save()
   ctx.translate(x, y)
   ctx.rotate(angle)
-  ctx.fillStyle = '#2a3a5a'
+  ctx.fillStyle = paint.moonDark
   ctx.beginPath()
   ctx.arc(0, 0, r, 0, 2 * Math.PI)
   ctx.fill()
   // The lit side faces the Sun (now to the right). The edge of the shadow is half an ellipse.
-  ctx.fillStyle = '#dfe4ee'
+  ctx.fillStyle = paint.moonLit
   ctx.beginPath()
   ctx.arc(0, 0, r, -Math.PI / 2, Math.PI / 2)
   ctx.ellipse(0, 0, Math.abs(1 - 2 * lit) * r, r, 0, Math.PI / 2, -Math.PI / 2, lit < 0.5)

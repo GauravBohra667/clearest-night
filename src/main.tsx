@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/figtree'
 import './styles.css'
 import { App } from './ui/App'
+import { startRedMode } from './ui/redMode'
+
+startRedMode()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

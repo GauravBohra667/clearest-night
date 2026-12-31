@@ -1,15 +1,16 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { describeDarkness, fromLocal } from '../engine'
 import type { Place } from '../places/place'
 import { comingNights, scoreWeek, type Week } from '../scoring/week'
 import { useForecast, type ForecastState, type Problem } from '../weather/useForecast'
 import { ago, answerFor, confidenceText } from './answer'
-import { addDays, longDate } from './format'
+import { addDays, longDate, shortDate, weekday } from './format'
 import { ComparePlaces } from './ComparePlaces'
 import { HowScored } from './HowScored'
 import { NightDetail } from './NightDetail'
 import { NightList } from './NightList'
 import { ScoreGauge } from './ScoreGauge'
+import { ShareNight } from './ShareNight'
 import { Term } from './Term'
 
 /** Orbital elements used by the engine are valid to 2050. */
@@ -39,7 +40,8 @@ function Freshness({ state: { forecast, loading, problem, refresh }, now }: { st
   )
 }
 
-function Hero({ week, state, zone, now }: { week: Week | null; state: ForecastState; zone: string; now: number }) {
+function Hero({ week, state, place, now }: { week: Week | null; state: ForecastState; place: Place; now: number }) {
+  const { zone } = place
   if (!week) {
     return state.problem ? (
       <>
@@ -73,13 +75,21 @@ function Hero({ week, state, zone, now }: { week: Week | null; state: ForecastSt
         </p>
       )}
       <Freshness state={state} now={now} />
+      {best?.best && <ShareNight entry={{ ...best, best: best.best }} place={place} fetchedAt={state.forecast!.fetchedAt} />}
     </>
   )
 }
 
+/** Where the place came from: a first visit, someone's link, or the reader. */
+export type Origin = 'example' | 'shared' | 'own'
+
 interface Props {
   place: Place
-  isExample: boolean
+  origin: Origin
+  /** The night a shared link asked for. */
+  sharedNight: string | null
+  /** Save a shared place as the reader's own. */
+  onKeep: () => void
   now: number
   /** Tells screen readers about a new answer. */
   onAnswer: (text: string) => void
@@ -89,13 +99,14 @@ interface Props {
   onMakeMain: (place: Place) => void
 }
 
-export function PlaceView({ place, isExample, now, onAnswer, others, onOthers, onMakeMain }: Props) {
+export function PlaceView({ place, origin, sharedNight, onKeep, now, onAnswer, others, onOthers, onMakeMain }: Props) {
   const { zone } = place
   const state = useForecast(place)
   const { forecast } = state
-  const [date, setDate] = useState<string | null>(null)
-
   const nights = useMemo(() => comingNights(now, place, zone), [now, place, zone])
+  const tonight = nights[0]!.date
+  const sharedIsOver = sharedNight !== null && sharedNight < tonight
+  const [date, setDate] = useState(sharedNight !== null && sharedNight >= tonight && sharedNight <= LAST_DATE ? sharedNight : null)
   const week = useMemo(() => {
     const result = forecast && scoreWeek(nights, place, forecast, now)
     // A saved forecast that ended before tonight is no use to anyone.
@@ -111,6 +122,7 @@ export function PlaceView({ place, isExample, now, onAnswer, others, onOthers, o
   }, [coming, shown, place, zone])
   const scored = week?.nights.find((n) => n.night.date === shown) ?? null
 
+  const nightTitle = useRef<HTMLHeadingElement>(null)
   const headline = week && answerFor(week, zone, now).headline
   const failed = !week && state.problem !== null
   useEffect(() => {
@@ -118,18 +130,36 @@ export function PlaceView({ place, isExample, now, onAnswer, others, onOthers, o
     else if (failed) onAnswer(`${place.name}: no cloud forecast available`)
   }, [headline, failed, place.name, onAnswer])
 
+  /** The address bar holds the shared link, so scroll without changing it. */
+  function goToNight(event: MouseEvent) {
+    event.preventDefault()
+    setDate(sharedNight)
+    nightTitle.current?.scrollIntoView()
+    nightTitle.current?.focus({ preventScroll: true })
+  }
+
   const move = (days: number) => setDate(addDays(shown, days))
   const isBest = week?.worthGoing && week.best?.night.date === shown
-  const tonight = nights[0]!.date
+  const other = scored?.best && scored !== week?.best ? { ...scored, best: scored.best } : null
 
   return (
     <>
       <section className="answer" aria-label="Best night">
         <p className="where">
           <strong>{place.name}</strong> {place.region}
-          {isExample && <span className="tag">Example place</span>}
+          {origin === 'example' && <span className="tag">Example place</span>}
+          {origin === 'shared' && <span className="tag">From a shared link</span>}
         </p>
-        <Hero week={week} state={state} zone={zone} now={now} />
+        {origin === 'shared' && (
+          <p className="shared-note">
+            {sharedIsOver && 'The night in this link has passed, so here’s the coming week. '}
+            {sharedNight !== null && !sharedIsOver && (
+              <>You were sent {weekday(sharedNight)} {shortDate(sharedNight)}. <a href="#night-title" onClick={goToNight}>See that night</a>{' '}</>
+            )}
+            <button type="button" className="link" onClick={onKeep}>Save as my place</button>
+          </p>
+        )}
+        <Hero week={week} state={state} place={place} now={now} />
       </section>
 
       {week && <NightList week={week} zone={zone} now={now} selected={shown} onSelect={setDate} />}
@@ -142,7 +172,7 @@ export function PlaceView({ place, isExample, now, onAnswer, others, onOthers, o
 
       <section className="night" aria-labelledby="night-title">
         <div className="night-picker">
-          <h2 id="night-title">
+          <h2 id="night-title" ref={nightTitle} tabIndex={-1}>
             {longDate(night.date)}
             <span>
               {isBest ? 'The best night' : shown === tonight ? 'Tonight' : 'Evening to next morning'}
@@ -166,6 +196,7 @@ export function PlaceView({ place, isExample, now, onAnswer, others, onOthers, o
             </label>
           </div>
         </div>
+        {other && <ShareNight entry={other} place={place} fetchedAt={forecast!.fetchedAt} />}
         <NightDetail key={night.date} dark={night} place={place} now={now} scored={scored} />
       </section>
     </>

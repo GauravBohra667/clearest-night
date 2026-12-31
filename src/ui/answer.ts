@@ -24,7 +24,7 @@ export function hoursText({ start, end }: BestHours, zone: string, now: number):
 }
 
 /** Someone reading "Saturday night, 02:00" could turn up a day late. */
-function morningNote({ night, best }: NightScore, zone: string): string {
+export function morningNote({ night, best }: NightScore, zone: string): string {
   if (!best) return ''
   const { year, month, day } = toLocal(best.start, zone)
   const date = new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10)

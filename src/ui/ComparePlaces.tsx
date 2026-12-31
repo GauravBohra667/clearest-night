@@ -10,7 +10,7 @@ import { useForecast, type ForecastState } from '../weather/useForecast'
 import { ago, cloudWords, dayName, hoursText, noHoursText } from './answer'
 import { comparisonAnswer, verdict, type PlaceNight } from './comparison'
 import { PlaceSearch } from './PlaceSearch'
-import { RATING_WORDS } from './ScoreGauge'
+import { RATING_WORDS } from './ratings'
 import { distance } from './units'
 import { LEVELS, useSkyChoices, type SkyChoice } from './useSkyLevel'
 
