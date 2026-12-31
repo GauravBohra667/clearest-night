@@ -6,11 +6,15 @@ People go stargazing on the wrong night. Clearest Night takes a place and answer
 
 It scores every hour of the next seven nights from cloud, moonlight, darkness, humidity and wind, then says how far to trust the forecast. If every night looks poor, it says so. Then it shows what to look for: an interactive sky map, targets for your eyes, binoculars or a small telescope with directions to find them, and realistic meteor shower rates. You can also compare up to five places on the same night, including 14 UK dark sky areas, and get a verdict such as "darker, but cloudier".
 
+There's a red mode for using it outside, a calendar file, a picture or link to send to friends, and a panel that shows the working behind the numbers.
+
 ![The app on a computer, showing the best night for Keswick with its hours, score and confidence](docs/desktop.png)
 
 ![The sky map, with the Pleiades circled above and to the right of Aldebaran](docs/map.png)
 
 ![Three places side by side with their scores, hours, cloud and a verdict](docs/compare.png)
+
+![Red night mode, with everything on the page in shades of red](docs/red.png)
 
 <img src="docs/mobile.png" alt="The app on a phone" width="320">
 
@@ -26,6 +30,8 @@ All the astronomy is written from scratch in [`src/engine`](src/engine), as pure
 | Moon | The 120 main terms of the ELP-2000/82 lunar theory, then shifted from the Earth's centre to where you're standing |
 | Planets | NASA JPL's orbital elements. Kepler's equation, `M = E − e sin E`, is solved with Newton's method: `E ← E − (E − e sin E − M) / (1 − e cos E)` |
 | Rise, set and twilight | Sampling every 10 minutes, then repeated halving. Turning points are checked too, so brief polar sunrises aren't missed |
+
+**Show the maths**, at the bottom of each night, lists these steps with the real numbers for the time you've picked, including each of Newton's guesses. The tests check that the last line is exactly the position the app uses.
 
 A "night" runs from local noon to noon, so 1am belongs to the evening before and clock changes are handled.
 
@@ -73,6 +79,19 @@ These points are judgements. Until you choose, the app assumes countryside for t
 
 **The UK dark sky list** has 14 areas with an official award, each linked to the page we checked on 31 December 2026. It isn't every one in the UK. Each area's forecast is for one village in or beside it, not a viewing spot. Distances are straight lines, never driving times. The list is in [`src/places/darkSky.ts`](src/places/darkSky.ts).
 
+## Red night mode
+
+Your eyes take about 20 minutes to adjust to the dark, and white or blue light undoes it. Red mode uses only the red part of the screen. A browser test reads the pixels of the whole page to check that no green or blue is left. Menus drawn by your device, such as the date picker, may not turn red, and brightness is still up to you.
+
+## Why there's no light pollution data
+
+I looked for a dataset that could say how dark a place is, and didn't find a suitable one:
+
+- The [World Atlas of Artificial Night Sky Brightness](https://doi.org/10.5880/GFZ.1.4.2016.001) (Falchi and others, 2016) is the right kind of data. But it's licensed for non-commercial use only, which doesn't fit code anyone can reuse. The full file is 2.9 GB and available by request.
+- [VIIRS satellite maps](https://developers.google.com/earth-engine/datasets/catalog/NOAA_VIIRS_DNB_ANNUAL_V22) are free to use, but they measure light leaving the ground, not how bright the sky looks from below. Turning one into the other needs a model of how light scatters.
+
+So the app asks you instead, and labels its assumptions.
+
 ## How accurate the astronomy is
 
 These are measured by the test suite, not estimated. Run `npm test` to see them.
@@ -97,17 +116,19 @@ The calendar's stated time for an eighth shower, the Eta Aquariids, is 6 hours f
 
 For scale, the full Moon is about 0.5° wide. The Naval Observatory publishes to the nearest minute, so half a minute is as close as that check can get.
 
-The tests also include worked examples from Jean Meeus' *Astronomical Algorithms*, and cover both hemispheres, all seasons, UK and Lord Howe Island clock changes, midnight sun and polar night. `astronomy-engine` is used only in the tests. Browser tests run at desktop and phone sizes and cover keyboard use, accessibility rules, offline use, service failures and updates. They use a stand-in weather service, so results don't depend on the day.
+The tests also include worked examples from Jean Meeus' *Astronomical Algorithms*, and cover both hemispheres, all seasons, UK and Lord Howe Island clock changes, midnight sun and polar night. `astronomy-engine`, and `ical.js` for checking calendar files, are used only in the tests. Browser tests run at desktop and phone sizes and cover keyboard use, accessibility rules, offline use, service failures and updates. They use a stand-in weather service, so results don't depend on the day.
 
 ## Privacy
 
 No accounts, adverts, cookies or tracking. Scores and sky positions are worked out on your device. Two things are sent, both to [Open-Meteo](https://open-meteo.com/en/terms): the text you type in a search box, and the coordinates of each place you open or compare, rounded to two decimals (about 1 km). Open-Meteo may keep these in its server logs for up to 90 days. Your places, how dark you say they are and up to eight recent forecasts are saved on your device.
 
+If you share a night, the link contains the place's name and its position to about 1 km. They come after a `#`, which browsers don't send to the website's server. The person you send it to can see them.
+
 ## Limitations
 
 - Cloud forecasts more than three or four days ahead often change. Local fog, valley mist and thin high cloud are easily missed, so look outside before you set off.
 - All 51 ensemble runs come from one weather model, so they can be wrong together.
-- The free weather service has no uptime guarantee. If it's down, the app shows your last forecast with its age, or the sky alone.
+- The free weather service has no uptime guarantee. If it's down, the app shows your last forecast with its age, or the sky alone. If only the 51 runs are missing, it keeps using ones less than six hours old, then says it couldn't compare runs.
 - It assumes a flat horizon. Hills, trees, buildings and street lights aren't counted.
 - Real refraction varies with the weather, which can move sunset by a minute or so, and by more near the poles.
 - Whether you can see something is an estimate. Your eyes, your equipment and haze all matter, and the sky choice is your own judgement.
@@ -125,7 +146,7 @@ You need [Node.js](https://nodejs.org) 22 or newer.
 ```sh
 npm install
 npm run dev            # start the app
-npm test               # engine, scoring, sky and wording tests
+npm test               # engine, scoring, sky, sharing and wording tests
 npm run build
 npx playwright install chromium
 npm run test:browser   # browser tests, using the build

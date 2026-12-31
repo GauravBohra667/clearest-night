@@ -23,6 +23,9 @@ await Promise.all(
     await page.getByRole('radio', { name: /Any time/ }).check()
     await page.getByRole('button', { name: /^Show on map: The Pleiades/ }).click()
     await page.locator('.map-view').screenshot({ path: `${folder}/map.png` })
+    await page.getByRole('button', { name: 'Red night mode' }).click()
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.screenshot({ path: `${folder}/red.png` })
   }),
 )
 await browser.close()
