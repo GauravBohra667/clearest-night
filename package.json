@@ -39,7 +39,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --reporter=default",
     "test:browser": "playwright test",
     "images": "node scripts/make-images.mjs",
     "check:attribution": "node scripts/check-attribution.mjs"

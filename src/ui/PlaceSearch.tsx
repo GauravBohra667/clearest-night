@@ -1,16 +1,9 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { searchPlaces, type FoundPlace } from '../places/geocoding'
+import { homeCountry } from '../places/home'
 import { roundCoordinate, type Place } from '../places/place'
 
 type Status = 'idle' | 'loading' | 'done' | 'offline' | 'error'
-
-const homeCountry = (): string | undefined => {
-  try {
-    return new Intl.Locale(navigator.language).region
-  } catch {
-    return undefined
-  }
-}
 
 export function PlaceSearch({ onChoose }: { onChoose: (place: Place) => void }) {
   const id = useId()

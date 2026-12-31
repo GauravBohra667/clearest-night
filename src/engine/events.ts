@@ -75,10 +75,14 @@ export interface Interval {
 }
 
 /** The stretches between start and end during which `f` is zero or more. */
-export function findIntervals(f: (ms: number) => number, start: number, end: number): Interval[] {
+export const findIntervals = (f: (ms: number) => number, start: number, end: number): Interval[] =>
+  intervalsBetween(findCrossings(f, start, end), f(start) >= 0, start, end)
+
+/** The same, from crossings already found. */
+export function intervalsBetween(crossings: Crossing[], startsAbove: boolean, start: number, end: number): Interval[] {
   const intervals: Interval[] = []
-  let open: number | null = f(start) >= 0 ? start : null
-  for (const crossing of findCrossings(f, start, end)) {
+  let open: number | null = startsAbove ? start : null
+  for (const crossing of crossings) {
     if (crossing.direction === 'up') open = crossing.ms
     else if (open !== null) {
       intervals.push({ start: open, end: crossing.ms })

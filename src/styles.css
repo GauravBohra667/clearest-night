@@ -35,7 +35,7 @@ body {
 
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
-h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+h2, h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
 a { color: inherit; text-underline-offset: 0.2em; }
 a:hover { color: var(--amber); }
 button, input { font: inherit; color: inherit; }
@@ -102,49 +102,110 @@ button, input { font: inherit; color: inherit; }
 .answer {
   display: grid;
   grid-template-columns: 1fr auto;
-  column-gap: 2rem;
-  padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3.25rem);
+  column-gap: clamp(1.5rem, 5vw, 4rem);
+  align-content: start;
+  min-height: 26rem;
+  padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(2rem, 5vw, 3rem);
 }
 .answer > * { grid-column: 1; }
-.answer .moon { grid-area: 1 / 2 / span 4; align-self: center; text-align: center; }
-.moon-disc { display: block; width: clamp(9rem, 20vw, 15rem); margin-bottom: 1rem; }
 .where { color: var(--muted); }
 .where strong { color: var(--text); font-weight: 600; margin-right: 0.35rem; }
 .tag { margin-left: 0.75rem; padding: 0.15rem 0.6rem; border: 1px solid var(--line); border-radius: 1rem; font-size: 0.875rem; white-space: nowrap; }
 h1 {
-  max-width: 17ch;
+  max-width: 15ch;
   margin: 0.6rem 0 1rem;
-  font-size: clamp(2.35rem, 7.2vw, 4.5rem);
+  font-size: clamp(2.35rem, 7vw, 4.25rem);
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.022em;
   text-wrap: balance;
-  font-variant-numeric: tabular-nums;
 }
+h1.is-loading { color: var(--muted); }
 .detail { max-width: 36rem; font-size: 1.25rem; line-height: 1.45; }
-.caution { max-width: 36rem; margin-top: 1rem; padding-left: 0.9rem; border-left: 3px solid var(--amber); color: var(--muted); }
+.confidence { max-width: 36rem; margin-top: 0.9rem; }
+.freshness { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; min-height: 2.75rem; margin-top: 0.5rem; color: var(--muted); }
+.freshness.has-problem { margin-top: 1rem; padding-left: 0.9rem; border-left: 3px solid var(--amber); }
+.freshness strong { color: var(--text); font-weight: 600; }
+.answer .gauge { grid-area: 1 / 2 / span 5; align-self: center; }
+.gauge { position: relative; width: clamp(12rem, 24vw, 18rem); text-align: center; }
+.gauge svg { display: block; fill: none; stroke-width: 9; stroke-linecap: round; }
+.gauge-track { stroke: var(--line); }
+.gauge-value { stroke: var(--amber); }
+.gauge p { margin-top: -4.6rem; line-height: 1.2; }
+.gauge strong { display: block; font-size: 4.25rem; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.gauge span { display: block; color: var(--muted); }
+.gauge b { display: block; margin-top: 0.35rem; font-size: 1.25rem; font-weight: 600; }
 
-/* Choosing a night */
-.night-picker {
-  display: flex;
-  flex-wrap: wrap;
+/* The seven nights */
+.ranking { padding-top: 2rem; border-top: 1px solid var(--line); }
+.ranking ol { margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.ranking li { border-bottom: 1px solid var(--line); }
+.ranking button {
+  display: grid;
+  grid-template-columns: 1.5rem 14rem 9.5rem 1fr 10rem;
   align-items: center;
-  gap: 0.75rem 1rem;
-  padding: 1rem 0;
-  border-block: 1px solid var(--line);
+  gap: 0 1rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  text-align: left;
+  cursor: pointer;
 }
-.night-picker p { min-width: 13rem; text-align: center; line-height: 1.35; }
-.night-picker p strong { display: block; font-weight: 600; }
-.night-picker p span { font-size: 0.9375rem; color: var(--muted); }
-.night-picker label { display: flex; align-items: center; gap: 0.6rem; margin-left: auto; color: var(--muted); }
-.night-picker input { color: var(--text); }
+.ranking button:hover { background: var(--raised); }
+.ranking button[aria-pressed='true'] { background: var(--raised); box-shadow: inset 0 0 0 1px var(--control); }
+.ranking strong { font-weight: 600; }
+.rank, .rank-day span, .rank-confidence { color: var(--muted); }
+.rank-day span { white-space: nowrap; }
+.rank-hours { font-variant-numeric: tabular-nums; }
+.rank-score { display: grid; grid-template-columns: 1fr 7rem; align-items: center; gap: 1rem; }
+.rank-confidence::first-letter { text-transform: uppercase; }
+.rank-confidence { display: block; text-align: right; }
+.meter { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.meter span { display: block; height: 100%; border-radius: 4px; background: var(--sky-day); }
+.meter .meter-best { background: var(--amber); }
+
+.more { margin-top: 0.75rem; }
+.more summary { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--amber); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.prose { max-width: 42rem; padding: 0.25rem 0 1rem; }
+.prose > * + * { margin-top: 0.8rem; }
+.prose ul { padding-left: 1.2rem; list-style: disc; }
+.prose strong { font-weight: 600; }
+.table-scroll { overflow-x: auto; margin-top: 0.25rem; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.45rem 1rem 0.45rem 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; white-space: nowrap; }
+thead th { color: var(--muted); }
+tr.past { color: var(--muted); }
+
+/* One night */
+.night { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.night-picker, .night-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.night-picker { justify-content: space-between; }
+.night-picker h2 { font-size: 1.6rem; line-height: 1.25; }
+.night-picker h2 span { display: block; font-size: 1.0625rem; font-weight: 400; color: var(--muted); }
+.night-controls label { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); }
+.night-controls input { color: var(--text); }
+.night-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem clamp(1.5rem, 5vw, 4rem); margin-top: 1.5rem; }
+.night-summary strong { font-weight: 600; }
 
 /* Timeline */
-.timeline { padding: 2.25rem 0 1rem; }
-.plot { position: relative; margin-top: 1.25rem; }
+.timeline { padding: 1.75rem 0 0.5rem; }
+.plot { position: relative; }
 .row, .scrub { display: grid; grid-template-columns: var(--label) 1fr; align-items: center; }
 .row { min-height: 2.1rem; }
 .row-name { color: var(--muted); }
+.row-name small { display: block; font-size: 0.8125rem; line-height: 1.2; }
+.row-tall .track { height: 4.75rem; margin-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
+.best-row { min-height: 1.75rem; }
+.best-hours { inset-block: 0; border-bottom: 3px solid var(--amber); text-align: center; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; display: grid; justify-content: center; }
+.column { inset-block: 1.2rem 0; padding: 0 1px; }
+.column i { position: absolute; inset: auto 1px 0; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--sky-day); }
+.column-cloud i { background: repeating-linear-gradient(0deg, #8f9bb3 0 3px, #6d7a94 3px 5px); }
+.column-score.is-best i { background: var(--amber); }
+.column.is-past { opacity: 0.45; }
+.column em { position: absolute; inset: auto 0 calc(100% + 0.05rem); font-style: normal; font-size: 0.8125rem; line-height: 1.2; text-align: center; color: var(--muted); }
 .track { position: relative; height: 100%; min-height: 0.75rem; }
 .track > span { position: absolute; }
 .sky { height: 3.5rem; margin-bottom: 0.5rem; border-radius: 0.4rem; overflow: hidden; background: var(--sky-day); }
@@ -157,7 +218,6 @@ h1 {
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-bottom: 3px solid var(--amber);
   font-size: 0.9375rem;
   white-space: nowrap;
 }
@@ -168,6 +228,7 @@ h1 {
 .axis { min-height: 1.75rem; border-top: 1px solid var(--line); margin-top: 0.35rem; }
 .tick { top: 0.3rem; transform: translateX(-50%); font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .cursor-layer { position: absolute; inset: 0 0 1.75rem var(--label); pointer-events: none; }
+.cursor-layer.below-label { top: 1.75rem; }
 .cursor { position: absolute; inset-block: 0; width: 2px; margin-left: -1px; background: var(--text); box-shadow: 0 0 0 1px var(--night); }
 .scrub { min-height: 2.75rem; }
 .scrub input {
@@ -184,13 +245,16 @@ h1 {
 .reading { min-height: 2.75rem; margin-left: var(--label); display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; font-variant-numeric: tabular-nums; }
 .now-note { color: var(--muted); }
 .note { max-width: 42rem; color: var(--muted); }
+.source { color: var(--muted); font-size: 0.9375rem; }
 
 /* Planets, Moon and Sun */
 .columns { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); padding: 2.5rem 0; }
 .columns .muted { margin-top: 1rem; max-width: 34rem; }
+.moon { display: flex; align-items: center; gap: 1.25rem; margin: 1.1rem 0 0.75rem; }
+.moon-disc { flex: none; width: 5.5rem; }
 .planets { margin-top: 0.75rem; }
 .planets li { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
-.planets h3 { font-size: 1.0625rem; font-weight: 600; }
+.planets h3 { font-size: 1.0625rem; }
 .planets p:last-child { grid-column: 1 / -1; color: var(--muted); }
 .planet-when { font-variant-numeric: tabular-nums; }
 .moon strong { display: block; font-weight: 600; }
@@ -242,12 +306,20 @@ footer strong { font-weight: 600; color: var(--text); }
   .search-field { flex-basis: 11rem; }
   .button { padding-inline: 0.8rem; }
   .columns { grid-template-columns: 1fr; }
-  .answer { grid-template-columns: 1fr; }
-  .answer .moon { grid-area: auto; display: flex; align-items: center; gap: 1rem; margin-top: 1.25rem; text-align: left; }
-  .moon-disc { width: 4rem; margin: 0; }
-  .night-picker { justify-content: space-between; }
-  .night-picker p { order: -1; flex-basis: 100%; }
-  .night-picker label { order: 1; flex-basis: 100%; justify-content: space-between; margin: 0; }
+  .answer { grid-template-columns: 1fr; min-height: 30rem; padding-top: 1.75rem; }
+  .answer .gauge { grid-area: auto; justify-self: center; margin: 0.25rem 0 1.1rem; }
+  .ranking button { grid-template-columns: 1.25rem 1fr auto; gap: 0.15rem 0.6rem; padding-block: 0.7rem; }
+  .rank-day { grid-column: 2; }
+  .rank-hours { grid-column: 3; text-align: right; }
+  .rank-score { grid-column: 2 / 4; grid-template-columns: 1fr auto; gap: 0.75rem; }
+  .rank-confidence { grid-column: 2 / 4; text-align: left; font-size: 0.9375rem; }
+  .night-controls { width: 100%; justify-content: space-between; }
+  .night-controls label { flex-basis: 100%; justify-content: space-between; }
+  .night-summary { grid-template-columns: 1fr; }
+  .column em { display: none; }
+  .column i { inset-inline: 0.5px; }
+  .row-tall .track { height: 3.5rem; }
+  .column { inset-block: 0.25rem 0; }
   .tick:nth-child(even) { display: none; }
   .reading { margin-left: 0; }
 }

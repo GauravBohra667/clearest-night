@@ -1,6 +1,9 @@
 /** Turning a night into plain English. Pure, so the wording can be tested. */
-import { subtractIntervals, type Interval, type Night } from '../engine'
+import { subtractIntervals, type Interval, type Night as FullNight } from '../engine'
 import { clock, duration, longest, percent } from './format'
+
+/** Planets aren't mentioned, so they aren't needed. */
+type Night = Omit<FullNight, 'planets'>
 
 export interface Summary {
   headline: string

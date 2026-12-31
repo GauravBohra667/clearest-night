@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, join } from 'node:path'
 import { expect, test } from '@playwright/test'
+import { mockWeather } from './weather'
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
@@ -28,6 +29,7 @@ test('a returning visitor gets the new version without doing anything', async ({
   })
   await new Promise<void>((done) => server.listen(0, done))
   const { port } = server.address() as { port: number }
+  await mockWeather(page)
   const canonical = page.locator('link[rel=canonical]')
   try {
     await page.goto(`http://localhost:${port}/`)

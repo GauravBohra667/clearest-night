@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DAY, HOUR, describeNight, subtractIntervals, upcomingNight } from '../../src/engine'
+import { DAY, HOUR, describeDarkness, describeNight, moonNight, subtractIntervals, upcomingNight } from '../../src/engine'
 import { parseResults } from '../../src/places/geocoding'
 import { EXAMPLE_PLACE, roundCoordinate } from '../../src/places/place'
 import { clock, clockChange, duration, hourTicks } from '../../src/ui/format'
@@ -29,7 +29,8 @@ describe('the headline', () => {
   it('never prints a broken value, for any place, all year', () => {
     for (const p of PLACES) {
       for (let day = 0; day < 365; day += 3) {
-        const night = describeNight(Date.UTC(2027, 0, 1, 12) + day * DAY, p, p.zone)
+        const dark = describeDarkness(Date.UTC(2027, 0, 1, 12) + day * DAY, p, p.zone)
+        const night = { ...dark, moon: moonNight(dark, p, dark.sun) }
         const { headline, detail } = summarise(night, p.zone)
         expect(`${headline} ${detail}`).not.toMatch(/NaN|undefined|null|Infinity|-\d/)
         const free = moonFreeDark(night)

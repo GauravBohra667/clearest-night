@@ -22,6 +22,13 @@ export const longDate = (date: string): string =>
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
   }).format(Date.parse(date)).replace(',', '')
 
+export const weekday = (date: string): string =>
+  new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'UTC' }).format(Date.parse(date))
+
+/** "2 January" */
+export const shortDate = (date: string): string =>
+  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(Date.parse(date))
+
 export function addDays(date: string, days: number): string {
   const d = new Date(date)
   d.setUTCDate(d.getUTCDate() + days)

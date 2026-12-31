@@ -49,3 +49,7 @@ export function savePlace(place: Place): void {
     // Private browsing or full storage: the app still works, it just forgets.
   }
 }
+
+/** Identifies a spot, to about a kilometre. */
+export const placeKey = ({ latitude, longitude }: Place): string =>
+  `${roundCoordinate(latitude).toFixed(2)},${roundCoordinate(longitude).toFixed(2)}`

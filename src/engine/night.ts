@@ -1,6 +1,6 @@
 /** Everything about one night at one place, before any weather is considered. */
 import { apparentAltitude, compassPoint, type CompassPoint, type Observer } from './coordinates'
-import { findCrossings, findIntervals, findPeak, type Interval } from './events'
+import { findCrossings, findIntervals, findPeak, intervalsBetween, type Interval } from './events'
 import { moonHorizontal, moonPhase, type MoonPhase } from './moon'
 import { planetHorizontal, planetPosition, type PlanetName } from './planets'
 import { sunAltitude } from './sun'
@@ -63,8 +63,12 @@ export interface PlanetNight {
   best: { ms: number; altitude: number; azimuth: number; direction: CompassPoint } | null
 }
 
-export interface Night extends NightWindow {
+/** A night with only its darkness worked out: quick, for looking at many nights. */
+export interface DarkNight extends NightWindow {
   sun: SunNight
+}
+
+export interface Night extends DarkNight {
   moon: MoonNight
   planets: PlanetNight[]
 }
@@ -74,7 +78,9 @@ const totalLength = (intervals: Interval[]) =>
 
 export function sunNight({ start, end }: NightWindow, observer: Observer): SunNight {
   const below = (limit: number) => findIntervals((ms) => limit - sunAltitude(ms, observer), start, end)
-  const crossings = findCrossings((ms) => sunAltitude(ms, observer) - SUN_LIMITS.sunset, start, end)
+  // Upwards here means the Sun has gone below the line for sunset.
+  const beneath = (ms: number) => SUN_LIMITS.sunset - sunAltitude(ms, observer)
+  const crossings = findCrossings(beneath, start, end)
 
   // The Sun has one low point between two noons, but clock time and Sun time
   // can differ by hours, so scan before refining.
@@ -90,9 +96,9 @@ export function sunNight({ start, end }: NightWindow, observer: Observer): SunNi
   )
   const dark = below(SUN_LIMITS.astronomical)
   return {
-    sunset: crossings.find((c) => c.direction === 'down')?.ms ?? null,
-    sunrise: crossings.findLast((c) => c.direction === 'up')?.ms ?? null,
-    belowHorizon: below(SUN_LIMITS.sunset),
+    sunset: crossings.find((c) => c.direction === 'up')?.ms ?? null,
+    sunrise: crossings.findLast((c) => c.direction === 'down')?.ms ?? null,
+    belowHorizon: intervalsBetween(crossings, beneath(start) >= 0, start, end),
     belowCivil: below(SUN_LIMITS.civil),
     belowNautical: below(SUN_LIMITS.nautical),
     dark,
@@ -111,7 +117,7 @@ export function moonEdgeAltitude(ms: number, observer: Observer): number {
 export function moonNight(window: NightWindow, observer: Observer, sun: SunNight): MoonNight {
   const edge = (ms: number) => moonEdgeAltitude(ms, observer)
   const crossings = findCrossings(edge, window.start, window.end)
-  const up = findIntervals(edge, window.start, window.end)
+  const up = intervalsBetween(crossings, edge(window.start) >= 0, window.start, window.end)
   // Describe the Moon for the hours people are outside, not the afternoon.
   const night = sun.belowHorizon[0] ?? window
   const from = night.start
@@ -164,25 +170,29 @@ export function planetNight(name: PlanetName, { start, end }: NightWindow, obser
 }
 
 /** Describe the night containing `ms` (or `offset` nights later) at a place. */
-export function describeNight(ms: number, observer: Observer, zone: string, offset = 0): Night {
+export const describeNight = (ms: number, observer: Observer, zone: string, offset = 0): Night =>
+  completeNight(describeDarkness(ms, observer, zone, offset), observer)
+
+export function describeDarkness(ms: number, observer: Observer, zone: string, offset = 0): DarkNight {
   const window = nightWindow(ms, zone, offset)
-  const sun = sunNight(window, observer)
-  return {
-    ...window,
-    sun,
-    moon: moonNight(window, observer, sun),
-    planets: NAKED_EYE_PLANETS.map((name) => planetNight(name, window, observer)),
-  }
+  return { ...window, sun: sunNight(window, observer) }
 }
+
+/** Add the Moon and planets. */
+export const completeNight = (night: DarkNight, observer: Observer): Night => ({
+  ...night,
+  moon: moonNight(night, observer, night.sun),
+  planets: NAKED_EYE_PLANETS.map((name) => planetNight(name, night, observer)),
+})
 
 /**
  * The night to show someone opening the app now: tonight, or the coming night
  * once this morning's sunrise has passed.
  */
-export function upcomingNight(ms: number, observer: Observer, zone: string): Night {
-  const night = describeNight(ms, observer, zone)
+export function upcomingNight(ms: number, observer: Observer, zone: string): DarkNight {
+  const night = describeDarkness(ms, observer, zone)
   return night.sun.sunrise !== null && ms > night.sun.sunrise
-    ? describeNight(ms, observer, zone, 1)
+    ? describeDarkness(ms, observer, zone, 1)
     : night
 }
 

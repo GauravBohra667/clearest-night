@@ -36,7 +36,7 @@ export default defineConfig({
         id: '/',
         name: 'Clearest Night',
         short_name: 'Clearest Night',
-        description: 'Find out when it gets properly dark, and what you can see.',
+        description: 'The best night and hours to go stargazing this week.',
         lang: 'en-GB',
         start_url: '/',
         display: 'standalone',
