@@ -1,6 +1,6 @@
 # Clearest Night
 
-**Live app:** not published yet.
+**Live app: [clearest-night.pages.dev](https://clearest-night.pages.dev/)**
 
 People go stargazing on the wrong night. Clearest Night takes a place and answers one question first: which night this week, and which hours?
 
