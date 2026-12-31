@@ -166,4 +166,5 @@ The code is under the [MIT licence](LICENSE). Data and other people's work keep 
 - Planet orbits: [E. M. Standish, NASA JPL](https://ssd.jpl.nasa.gov/planets/approx_pos.html)
 - Formulas: Jean Meeus, *Astronomical Algorithms*, 2nd edition
 - Test values: [NASA JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) and the [US Naval Observatory](https://aa.usno.navy.mil/data/api)
-- Typeface: [Figtree](https://github.com/erikdkennedy/figtree), SIL Open Font Licence 1.1
+- Typeface: [Handjet](https://github.com/rosettatype/handjet) and [Chakra Petch](https://github.com/cadsondemak/Chakra-Petch), SIL Open Font Licence 1.1
+- Pixel art: drawn in code for this app. The scene is decoration, but it has about one cloud for every 20% of cloud in the best hours
