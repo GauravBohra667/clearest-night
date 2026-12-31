@@ -2,11 +2,11 @@
 
 **Live app:** not published yet.
 
-People go stargazing on the wrong night. Clearest Night takes a place and tells you when it's worth going out.
+People go stargazing on the wrong night. Clearest Night takes a place and answers one question first: which night this week, and which hours?
 
-This first version covers the sky itself: when it gets properly dark, what the Moon is doing and which planets you can see with your own eyes. Cloud forecasts and a "best night this week" answer come next.
+It scores every hour of the next seven nights from cloud, moonlight, darkness, humidity and wind, then says how far to trust the forecast. If every night looks poor, it says so. You also get the dark hours, the Moon and the planets you can see with your own eyes.
 
-![The app on a computer, showing dark hours and the Moon for Keswick](docs/desktop.png)
+![The app on a computer, showing the best night for Keswick with its hours, score and confidence](docs/desktop.png)
 
 <img src="docs/mobile.png" alt="The app on a phone" width="320">
 
@@ -25,7 +25,28 @@ All the astronomy is written from scratch in [`src/engine`](src/engine), as pure
 
 A "night" runs from local noon to noon, so 1am belongs to the evening before and clock changes are handled.
 
-## How accurate it is
+## How the score works
+
+`score = 100 × cloud × darkness × moonlight × humidity × wind`
+
+Each factor runs from 0 to 1. Because they multiply, good conditions can't hide a bad one: with 80% cloud, an otherwise perfect hour scores 12.
+
+| Factor | Keeps all its points | Loses points |
+|---|---|---|
+| Cloud | 0% cover | 0.8 at 25%, 0.4 at 50%, 0.12 at 80%, 0 at 100% |
+| Darkness | Sun 18° or more below the horizon | 0.45 at 12° below, 0 at 6° below |
+| Moonlight | Moon below the horizon | Up to 0.45 for a full Moon overhead: `1 − 0.55 × lit × √sin(height)` |
+| Humidity | 75% or less | 0.92 at 90%, 0.75 at 100% |
+| Wind | 15 km/h or less | 0.85 at 30 km/h, 0.2 at 80 km/h |
+
+- **Best hours** are the longest run that stays close to the night's best hour. The night's score is their average, with up to 15% off if there are fewer than three.
+- **50 or more** is worth going out for.
+- **Cloud** blends Open-Meteo's detailed forecast with the average of 51 ECMWF ensemble runs. The average counts for 30% tonight, rising to 80% by the end of the week.
+- **Confidence** is how many of the 51 runs give the same verdict, with a ceiling that drops for later nights. If fewer than a quarter back a night, it can't score above 49.
+
+The weights, blend and ceilings are judgements. They haven't been checked against real observing nights. The code is in [`src/scoring`](src/scoring).
+
+## How accurate the astronomy is
 
 These are measured by the test suite, not estimated. Run `npm test` to see them.
 
@@ -45,15 +66,17 @@ These are measured by the test suite, not estimated. Run `npm test` to see them.
 
 For scale, the full Moon is about 0.5° wide. The Naval Observatory publishes to the nearest minute, so half a minute is as close as that check can get.
 
-The tests also include worked examples from Jean Meeus' *Astronomical Algorithms*, and cover both hemispheres, all seasons, UK and Lord Howe Island clock changes, midnight sun and polar night. `astronomy-engine` is used only in the tests. Browser tests run at desktop and phone sizes and cover keyboard use, accessibility rules, offline use, service failures and updates.
+The tests also include worked examples from Jean Meeus' *Astronomical Algorithms*, and cover both hemispheres, all seasons, UK and Lord Howe Island clock changes, midnight sun and polar night. `astronomy-engine` is used only in the tests. Browser tests run at desktop and phone sizes and cover keyboard use, accessibility rules, offline use, service failures and updates. They use a stand-in weather service, so results don't depend on the day.
 
 ## Privacy
 
-No accounts, adverts, cookies or tracking. Everything is worked out on your device. The only thing sent is the text you type in the search box, which goes to [Open-Meteo](https://open-meteo.com/en/terms). Your last place is saved on your device, rounded to about 1 km.
+No accounts, adverts, cookies or tracking. Scores and sky positions are worked out on your device. Two things are sent, both to [Open-Meteo](https://open-meteo.com/en/terms): the text you type in the search box, and the place's coordinates rounded to two decimals (about 1 km). Open-Meteo may keep these in its server logs for up to 90 days. Your last place and up to five recent forecasts are saved on your device.
 
 ## Limitations
 
-- There's no weather yet, so check a forecast before going out.
+- Cloud forecasts more than three or four days ahead often change. Local fog, valley mist and thin high cloud are easily missed, so look outside before you set off.
+- All 51 ensemble runs come from one weather model, so they can be wrong together.
+- The free weather service has no uptime guarantee. If it's down, the app shows your last forecast with its age, or the sky alone.
 - It assumes a flat horizon. Hills, trees, buildings and street lights aren't counted.
 - Real refraction varies with the weather, which can move sunset by a minute or so, and by more near the poles.
 - Whether you can see a planet is judged with simple height and twilight rules.
@@ -68,7 +91,7 @@ You need [Node.js](https://nodejs.org) 22 or newer.
 ```sh
 npm install
 npm run dev            # start the app
-npm test               # engine and wording tests
+npm test               # engine, scoring and wording tests
 npm run build
 npx playwright install chromium
 npm run test:browser   # browser tests, using the build
@@ -78,6 +101,7 @@ npm run test:browser   # browser tests, using the build
 
 The code is under the [MIT licence](LICENSE). Data and other people's work keep their own terms:
 
+- Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0, including [ECMWF](https://www.ecmwf.int/) ensemble data. We turn it into scores
 - Place search: [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), using [GeoNames](https://www.geonames.org/) data, CC BY 4.0
 - Planet orbits: [E. M. Standish, NASA JPL](https://ssd.jpl.nasa.gov/planets/approx_pos.html)
 - Formulas: Jean Meeus, *Astronomical Algorithms*, 2nd edition
