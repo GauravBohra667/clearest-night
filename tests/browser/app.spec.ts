@@ -366,3 +366,24 @@ test('tabbing never leaves the focus hidden behind the menu', async ({ page }) =
     expect(hidden, name).toEqual([])
   }
 })
+
+test('no search result is covered by the menu, and a click chooses it', async ({ page }) => {
+  await mockSearch(page, Array.from({ length: 7 }, (_, i) => ({ ...EDINBURGH, id: i + 1, admin1: `Area ${i + 1}`, population: 100 - i })))
+  const options = page.getByRole('option', { name: /Edinburgh/ })
+  await page.goto('/')
+  await expect(page.locator('.gauge')).toBeVisible()
+  for (const [name, section] of [['Add a place to compare', 'Compare'], ['Search for a place', 'Best night']] as const) {
+    await openSection(page, section)
+    await page.getByRole('combobox', { name }).fill('Edinburgh')
+    await expect(options).toHaveCount(7)
+    const covered = await options.evaluateAll((all) => all.filter((option) => {
+      option.scrollIntoView({ block: 'nearest' })
+      const { left, top, width, height } = option.getBoundingClientRect()
+      return !option.contains(document.elementFromPoint(left + width / 2, top + height / 2))
+    }).map((option) => option.textContent))
+    expect(covered, name).toEqual([])
+    if (section === 'Compare') await page.keyboard.press('Escape')
+  }
+  await options.first().click()
+  await expect(page.locator('.where')).toContainText('Area 1')
+})
