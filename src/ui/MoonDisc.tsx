@@ -1,3 +1,5 @@
+import { cellPath, isLit, isSea, type Cell } from './pixels'
+
 interface Props {
   illuminated: number
   waxing: boolean
@@ -5,18 +7,28 @@ interface Props {
   southern: boolean
 }
 
-/** The Moon's shape as it looks from this hemisphere. */
+const SIZE = 24
+
+/** The Moon's shape as it looks from this hemisphere, in pixels. */
 export function MoonDisc({ illuminated, waxing, southern }: Props) {
-  const r = 46
-  // The edge of the shadow is half an ellipse that narrows towards the quarters.
-  const width = Math.abs(1 - 2 * illuminated) * r
-  const bulge = illuminated > 0.5 ? 1 : 0
-  const lit = `M50 ${50 - r} A${r} ${r} 0 0 1 50 ${50 + r} A${width} ${r} 0 0 ${bulge} 50 ${50 - r}Z`
-  const flip = waxing === southern
+  const dark: Cell[] = []
+  const lit: Cell[] = []
+  const seas: Cell[] = []
+  for (let j = 0; j < SIZE; j++) {
+    for (let i = 0; i < SIZE; i++) {
+      const turn = southern ? -1 : 1
+      const x = (((i + 0.5) * 2) / SIZE - 1) * turn
+      const y = (((j + 0.5) * 2) / SIZE - 1) * turn
+      if (Math.hypot(x, y) > 1) continue
+      const cells = !isLit(waxing ? x : -x, y, illuminated) ? dark : isSea(x, y) ? seas : lit
+      cells.push([i, j])
+    }
+  }
   return (
-    <svg className="moon-disc" viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r={r} className="moon-shadow" />
-      <path d={lit} className="moon-lit" transform={flip ? 'rotate(180 50 50)' : undefined} />
+    <svg className="moon-disc" viewBox={`0 0 ${SIZE} ${SIZE}`} shapeRendering="crispEdges" aria-hidden="true">
+      <path d={cellPath(dark)} className="moon-shadow" />
+      <path d={cellPath(lit)} className="moon-lit" />
+      <path d={cellPath(seas)} className="moon-sea" />
     </svg>
   )
 }

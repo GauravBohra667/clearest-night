@@ -103,7 +103,7 @@ export function NightTimeline({ night, place, time, scored }: Props) {
         {night.planets.filter((p) => p.window).map((p) => (
           <div className="row" key={p.name}>
             <span className="row-name">{p.name}</span>
-            <div className="track"><span className="bar bar-planet" style={bar(p.window!)} /></div>
+            <div className="track"><span className={`bar bar-planet is-${p.name.toLowerCase()}`} style={bar(p.window!)} /></div>
           </div>
         ))}
         <div className="row axis" aria-hidden="true">

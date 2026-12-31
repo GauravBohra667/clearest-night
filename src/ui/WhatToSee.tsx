@@ -9,6 +9,7 @@ import { saveSkyLevel } from '../sky/saved'
 import { GEAR, nightMoments, targetsFor, type Target } from '../sky/targets'
 import { cloudWords } from './answer'
 import { clock } from './format'
+import { GearIcon } from './GearIcon'
 import { Showers } from './Showers'
 import { FACING_HEIGHT, SkyMap } from './SkyMap'
 import { Term } from './Term'
@@ -26,7 +27,7 @@ function TargetList({ gear, targets, zone, selected, onShow }: {
   const shown = all ? targets : targets.slice(0, SHOW_FIRST)
   return (
     <section aria-labelledby={`gear-${gear}`} className="gear">
-      <h3 id={`gear-${gear}`}>{GEAR_TITLES[gear]}</h3>
+      <h3 id={`gear-${gear}`}><GearIcon gear={gear} />{GEAR_TITLES[gear]}</h3>
       {targets.length === 0 && (
         <p className="muted">
           Nothing extra stands out in these hours{gear === 'eyes' ? '.' : ' beyond what’s above. Try the whole night, or a darker sky.'}

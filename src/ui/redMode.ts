@@ -8,10 +8,10 @@ const isRed = () => document.documentElement.hasAttribute('data-red')
 
 function apply(on: boolean): void {
   document.documentElement.toggleAttribute('data-red', on)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#000000' : '#0b1426')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#000000' : '#09080b')
 }
 
-/** Call before the first paint, so there's no flash of blue. */
+/** Call before the first paint, so there's no flash of other colours. */
 export function startRedMode(): void {
   try {
     apply(localStorage.getItem(STORAGE_KEY) === 'on')

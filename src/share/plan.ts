@@ -16,6 +16,8 @@ export interface Plan {
   longDate: string
   detail: string
   score: number
+  /** Cloud cover in those hours, 0 to 100. */
+  cloud: number
   rating: string
   confidence: string
   /** "Forecast from 31 December, 18:05." */
@@ -35,7 +37,7 @@ export function planFor(entry: NightScore & { best: BestHours }, place: Place, f
     headline: `${weekday(night.date)} night, ${clock(best.start, zone)} to ${clock(best.end, zone)}`,
     longDate: longDate(night.date),
     detail: `${reasonFor(best)}${morningNote(entry, zone)}`,
-    score, rating: RATING_WORDS[rating],
+    score, cloud: best.cloud, rating: RATING_WORDS[rating],
     confidence: `${confidence.level.charAt(0).toUpperCase()}${confidence.level.slice(1)} confidence. ${confidenceText(confidence, nightsAhead, score >= 50)}`,
     forecastFrom: `Forecast from ${shortDate(day)}, ${clock(fetchedAt, zone)}.`,
   }

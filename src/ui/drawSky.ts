@@ -3,6 +3,7 @@ import {
   darknessAt, moonHorizontal, moonPhase, planetPosition, precess, sunHorizontal, toHorizontal, PLANETS,
   type Horizontal, type Observer,
 } from '../engine'
+import { isLit, isSea } from './pixels'
 import { separation } from '../engine/angles'
 import type { SkyData } from '../sky/data'
 import { dimming, faintestAt, type SkyLevel } from '../sky/limits'
@@ -19,15 +20,17 @@ export interface PreparedSky {
 const tintFor = (colour: number) => (colour < 0.1 ? '#dbe6ff' : colour < 0.9 ? '#f6f7fb' : colour < 1.35 ? '#ffeccf' : '#ffd9b0')
 
 const NORMAL = {
-  sky: { day: '#4f6d9d', civil: '#3d5688', nautical: '#263a69', astronomical: '#142145', dark: '#050a14' },
-  ground: '#0f1a2f', text: '#eef1f7', muted: '#adb8cc', line: '#4a6191', accent: '#f2b866',
-  sun: '#fff3d6', planet: '#fff6e0', mars: '#ffc09a', moonDark: '#2a3a5a', moonLit: '#dfe4ee',
+  sky: { day: '#8a4a30', civil: '#6b3430', nautical: '#431e28', astronomical: '#21111a', dark: '#050406' },
+  ground: '#1b171c', text: '#fff4e0', muted: '#c4b5b0', line: '#3f7f78', accent: '#ffd166',
+  sun: '#ffd166', moonDark: '#3a323a', moonLit: '#fff4e0', moonSea: '#d8c6b4',
+  Mercury: '#cbb8a6', Venus: '#ffe9bd', Mars: '#ff7a4d', Jupiter: '#f3b983', Saturn: '#f4d58a', Uranus: '#8fe3dc', Neptune: '#86a8ff',
 }
 /** Red light only, for red night mode. */
 const RED: typeof NORMAL = {
   sky: { day: '#5a0000', civil: '#430000', nautical: '#2c0000', astronomical: '#170000', dark: '#000000' },
   ground: '#1c0000', text: '#ff0000', muted: '#f00000', line: '#7a0000', accent: '#ff0000',
-  sun: '#ff0000', planet: '#ff0000', mars: '#ff0000', moonDark: '#4a0000', moonLit: '#ff0000',
+  sun: '#ff0000', moonDark: '#4a0000', moonLit: '#ff0000', moonSea: '#c00000',
+  Mercury: '#ff0000', Venus: '#ff0000', Mars: '#ff0000', Jupiter: '#ff0000', Saturn: '#ff0000', Uranus: '#ff0000', Neptune: '#ff0000',
 }
 
 export function prepareSky(data: SkyData, ms: number): PreparedSky {
@@ -47,7 +50,7 @@ export interface Drawn extends Point {
 }
 
 const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
-const FONT = `'Figtree Variable', system-ui, sans-serif`
+const FONT = `'Chakra Petch', system-ui, sans-serif`
 
 interface Scene {
   sky: PreparedSky
@@ -119,9 +122,7 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
     if (!visible(p)) continue
     ctx.fillStyle = red ? paint.text : star.tint
     ctx.globalAlpha = Math.min(1, 0.45 + 0.25 * (faintest - seen))
-    ctx.beginPath()
-    ctx.arc(p.x, p.y, Math.max(0.7, 3.6 - 0.62 * star.magnitude) * zoom, 0, 2 * Math.PI)
-    ctx.fill()
+    drawStar(ctx, p, Math.max(0.7, 3.6 - 0.62 * star.magnitude) * zoom)
     if (star.name) {
       drawn.push({ ...p, name: star.name, what: `a star in ${star.constellation}`, at: whereFrom(g), weight: star.magnitude })
     }
@@ -156,9 +157,14 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
     const p = at.altitude > -1 ? cam.project(groundVector(at)) : null
     if (visible(p)) {
       ctx.strokeStyle = paint.accent
-      ctx.lineWidth = 2.5
+      ctx.lineWidth = 3
+      // Corners around it, like a game's cursor.
       ctx.beginPath()
-      ctx.arc(p.x, p.y, 19, 0, 2 * Math.PI)
+      for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) {
+        ctx.moveTo(p.x + i * 18, p.y + j * 9)
+        ctx.lineTo(p.x + i * 18, p.y + j * 18)
+        ctx.lineTo(p.x + i * 9, p.y + j * 18)
+      }
       ctx.stroke()
       boxes.push([p.x - 20, p.y - 20, p.x + 20, p.y + 20])
       label(chosen.name, p.x, p.y + (p.y > height - 60 ? -32 : 32), paint.accent, '600 14px', 'center')
@@ -169,9 +175,7 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
     const p = cam.project(groundVector(sun))
     if (visible(p)) {
       ctx.fillStyle = paint.sun
-      ctx.beginPath()
-      ctx.arc(p.x, p.y, 11, 0, 2 * Math.PI)
-      ctx.fill()
+      drawDisc(ctx, p, 12, 3)
       label('Sun', p.x + 17, p.y, paint.text, '600 14px')
       drawn.push({ ...p, name: 'The Sun', what: 'never look at it through binoculars or a telescope', at: sun, weight: -9 })
     }
@@ -197,10 +201,9 @@ export function drawSky(ctx: CanvasRenderingContext2D, width: number, height: nu
     const p = cam.project(groundVector(at))
     if (!visible(p)) continue
     const r = Math.max(2.5, 4.4 - 0.45 * position.magnitude)
-    ctx.fillStyle = name === 'Mars' ? paint.mars : paint.planet
-    ctx.beginPath()
-    ctx.arc(p.x, p.y, r, 0, 2 * Math.PI)
-    ctx.fill()
+    ctx.fillStyle = paint[name]
+    drawDisc(ctx, p, r + 1, 2)
+    if (name === 'Saturn') ctx.fillRect(Math.round(p.x - r - 4), Math.round(p.y - 1), Math.round(2 * r + 8), 2)
     label(name, p.x + r + 5, p.y, paint.text, '600 14px')
     drawn.push({ ...p, name, what: 'a planet', at, weight: -5 })
   }
@@ -272,18 +275,39 @@ function nudge(from: Horizontal, to: Horizontal): Vector {
 }
 
 function drawMoon(ctx: CanvasRenderingContext2D, { x, y }: Point, r: number, lit: number, angle: number, paint: typeof NORMAL): void {
-  ctx.save()
-  ctx.translate(x, y)
-  ctx.rotate(angle)
-  ctx.fillStyle = paint.moonDark
-  ctx.beginPath()
-  ctx.arc(0, 0, r, 0, 2 * Math.PI)
-  ctx.fill()
-  // The lit side faces the Sun (now to the right). The edge of the shadow is half an ellipse.
-  ctx.fillStyle = paint.moonLit
-  ctx.beginPath()
-  ctx.arc(0, 0, r, -Math.PI / 2, Math.PI / 2)
-  ctx.ellipse(0, 0, Math.abs(1 - 2 * lit) * r, r, 0, Math.PI / 2, -Math.PI / 2, lit < 0.5)
-  ctx.fill()
-  ctx.restore()
+  const size = Math.max(2, Math.round(r / 7))
+  const n = Math.ceil(r / size)
+  for (let j = -n; j < n; j++) {
+    for (let i = -n; i < n; i++) {
+      const u = ((i + 0.5) * size) / r
+      const v = ((j + 0.5) * size) / r
+      if (Math.hypot(u, v) > 1) continue
+      // Turn so that sunlight comes from the right.
+      const lights = isLit(u * Math.cos(angle) + v * Math.sin(angle), v * Math.cos(angle) - u * Math.sin(angle), lit)
+      ctx.fillStyle = !lights ? paint.moonDark : r > 20 && isSea(u, v) ? paint.moonSea : paint.moonLit
+      ctx.fillRect(Math.round(x) + i * size, Math.round(y) + j * size, size, size)
+    }
+  }
+}
+
+/** A disc made of square pixels, in the current colour. */
+function drawDisc(ctx: CanvasRenderingContext2D, { x, y }: Point, r: number, size: number): void {
+  const n = Math.max(1, Math.round(r / size))
+  for (let j = -n; j < n; j++) {
+    const half = Math.max(1, Math.round(Math.sqrt(n * n - (j + 0.5) ** 2)))
+    ctx.fillRect(Math.round(x) - half * size, Math.round(y) + j * size, 2 * half * size, size)
+  }
+}
+
+/** Faint stars are single pixels. Brighter ones grow into little crosses. */
+function drawStar(ctx: CanvasRenderingContext2D, { x, y }: Point, r: number): void {
+  const block = (w: number, h: number) => ctx.fillRect(x - w / 2, y - h / 2, w, h)
+  if (r < 2) return block(1.8 * r, 1.8 * r)
+  block(1.8 * r, 1.8 * r)
+  block(3.2 * r, 0.8 * r)
+  block(0.8 * r, 3.2 * r)
+  if (r > 4) {
+    block(4.8 * r, 0.35 * r)
+    block(0.35 * r, 4.8 * r)
+  }
 }

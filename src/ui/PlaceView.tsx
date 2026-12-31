@@ -9,6 +9,7 @@ import { ComparePlaces } from './ComparePlaces'
 import { HowScored } from './HowScored'
 import { NightDetail } from './NightDetail'
 import { NightList } from './NightList'
+import { PixelSky } from './PixelSky'
 import { ScoreGauge } from './ScoreGauge'
 import { ShareNight } from './ShareNight'
 import { Term } from './Term'
@@ -61,9 +62,11 @@ function Hero({ week, state, place, now }: { week: Week | null; state: ForecastS
   }
   const { best } = week
   const { headline, detail } = answerFor(week, zone, now)
+  // Pick out the times, as in "Friday night, 20:00 to 22:00".
+  const [, day = headline, times] = /^(.*, )(\d.*)$/.exec(headline) ?? []
   return (
     <>
-      <h1>{headline}</h1>
+      <h1>{day}{times && <span>{times}</span>}</h1>
       {best && <ScoreGauge score={best.score} rating={best.rating} />}
       <p className="detail">{detail}</p>
       {best && (
@@ -145,6 +148,7 @@ export function PlaceView({ place, origin, sharedNight, onKeep, now, onAnswer, o
   return (
     <>
       <section className="answer" aria-label="Best night">
+        <PixelSky cloud={week?.best?.best?.cloud ?? 0} />
         <p className="where">
           <strong>{place.name}</strong> {place.region}
           {origin === 'example' && <span className="tag">Example place</span>}

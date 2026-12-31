@@ -87,10 +87,7 @@ export function App() {
     <>
       <header className="top">
         <p className="brand">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M3 25a13 13 0 0 1 26 0" />
-            <path className="brand-star" d="M16 4l1.7 5.3L23 11l-5.3 1.7L16 18l-1.7-5.3L9 11l5.3-1.7z" />
-          </svg>
+          <img src="/favicon.svg" alt="" width="40" height="40" />
           Clearest Night
         </p>
         <button type="button" className="button red-button" aria-pressed={red} onClick={() => setRedMode(!red)}>Red night mode</button>

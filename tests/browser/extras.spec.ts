@@ -186,3 +186,17 @@ test('asks again soon if the 51 runs didn’t load', async ({ page, problems }) 
   await expect(page.getByText('45 of 51 forecast runs agree.')).toBeVisible()
   expect(problems.splice(0).filter((p) => !/Failed to load resource/.test(p))).toEqual([])
 })
+
+test('nothing runs off the side at any width', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.map-view canvas')).toBeVisible()
+  for (const width of [320, 390, 600, 740, 768, 900, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    // The page hides sideways overflow because of the full-width scene, so measure what's in it.
+    const outside = await page.evaluate(() =>
+      [...document.querySelectorAll('#root *')]
+        .filter((e) => !e.closest('.scene, .table-scroll, .map-view, .timeline') && e.getBoundingClientRect().right > innerWidth + 1)
+        .map((e) => e.className || e.tagName))
+    expect(outside, `at ${width} pixels`).toEqual([])
+  }
+})

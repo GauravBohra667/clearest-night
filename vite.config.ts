@@ -26,7 +26,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: null,
-      includeAssets: ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png'],
+      includeAssets: ['favicon.svg', 'stars.svg', 'favicon-32.png', 'apple-touch-icon.png'],
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2}', 'data/*.json'],
         cleanupOutdatedCaches: true,
@@ -40,8 +40,8 @@ export default defineConfig({
         lang: 'en-GB',
         start_url: '/',
         display: 'standalone',
-        background_color: '#0b1426',
-        theme_color: '#0b1426',
+        background_color: '#09080b',
+        theme_color: '#09080b',
         categories: ['weather', 'education', 'travel'],
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
