@@ -4,11 +4,13 @@
 
 People go stargazing on the wrong night. Clearest Night takes a place and answers one question first: which night this week, and which hours?
 
-It scores every hour of the next seven nights from cloud, moonlight, darkness, humidity and wind, then says how far to trust the forecast. If every night looks poor, it says so. Then it shows what to look for: an interactive sky map, targets for your eyes, binoculars or a small telescope with directions to find them, and realistic meteor shower rates.
+It scores every hour of the next seven nights from cloud, moonlight, darkness, humidity and wind, then says how far to trust the forecast. If every night looks poor, it says so. Then it shows what to look for: an interactive sky map, targets for your eyes, binoculars or a small telescope with directions to find them, and realistic meteor shower rates. You can also compare up to five places on the same night, including 14 UK dark sky areas, and get a verdict such as "darker, but cloudier".
 
 ![The app on a computer, showing the best night for Keswick with its hours, score and confidence](docs/desktop.png)
 
 ![The sky map, with the Pleiades circled above and to the right of Aldebaran](docs/map.png)
+
+![Three places side by side with their scores, hours, cloud and a verdict](docs/compare.png)
 
 <img src="docs/mobile.png" alt="The app on a phone" width="320">
 
@@ -59,6 +61,18 @@ The weights, blend and ceilings are judgements. They haven't been checked agains
 
 The equipment and fuzziness allowances are rules of thumb. The code is in [`src/sky`](src/sky).
 
+## How it compares places
+
+The score covers weather, twilight and the Moon, but not how dark a place is. So the best choice also counts the sky you pick for each place:
+
+1. A place scoring 50 or more always beats one that doesn't. Below 50, only the score counts, because a dark sky is no use under cloud.
+2. Above 50, each magnitude of fainter stars you could see overhead adds 20 points. Town to countryside is worth up to 30. Moonlight shrinks this, because it brightens every sky.
+3. If another place wins by fewer than 8 points, the app suggests sticking with yours. If a different night at any of your places is at least 8 points better, it says so.
+
+These points are judgements. Until you choose, the app assumes countryside for the official dark sky areas and a town everywhere else, and labels both as assumptions.
+
+**The UK dark sky list** has 14 areas with an official award, each linked to the page we checked on 31 December 2026. It isn't every one in the UK. Each area's forecast is for one village in or beside it, not a viewing spot. Distances are straight lines, never driving times. The list is in [`src/places/darkSky.ts`](src/places/darkSky.ts).
+
 ## How accurate the astronomy is
 
 These are measured by the test suite, not estimated. Run `npm test` to see them.
@@ -87,7 +101,7 @@ The tests also include worked examples from Jean Meeus' *Astronomical Algorithms
 
 ## Privacy
 
-No accounts, adverts, cookies or tracking. Scores and sky positions are worked out on your device. Two things are sent, both to [Open-Meteo](https://open-meteo.com/en/terms): the text you type in the search box, and the place's coordinates rounded to two decimals (about 1 km). Open-Meteo may keep these in its server logs for up to 90 days. Your last place, how dark you say its sky is and up to five recent forecasts are saved on your device.
+No accounts, adverts, cookies or tracking. Scores and sky positions are worked out on your device. Two things are sent, both to [Open-Meteo](https://open-meteo.com/en/terms): the text you type in a search box, and the coordinates of each place you open or compare, rounded to two decimals (about 1 km). Open-Meteo may keep these in its server logs for up to 90 days. Your places, how dark you say they are and up to eight recent forecasts are saved on your device.
 
 ## Limitations
 
@@ -97,6 +111,7 @@ No accounts, adverts, cookies or tracking. Scores and sky positions are worked o
 - It assumes a flat horizon. Hills, trees, buildings and street lights aren't counted.
 - Real refraction varies with the weather, which can move sunset by a minute or so, and by more near the poles.
 - Whether you can see something is an estimate. Your eyes, your equipment and haze all matter, and the sky choice is your own judgement.
+- Dark sky awards can change, and one forecast can't describe a whole national park. Check the area's own page, access and travel before you go.
 - The map shows stars to magnitude 6, using positions for the year 2000 corrected for the Earth's wobble but not for the stars' own tiny movements.
 - Shower peaks use the 2027 calendar's solar positions for every year. Real peaks shift by a few hours and strengths vary.
 - Dates are limited to 2000 to 2049, within the range of JPL's orbital elements.
@@ -126,6 +141,7 @@ The code is under the [MIT licence](LICENSE). Data and other people's work keep 
 - Clusters, nebulae and galaxies: [OpenNGC](https://github.com/mattiaverga/OpenNGC) by Mattia Verga, CC BY-SA 4.0, adapted
 - Constellation lines: [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, BSD-3-Clause
 - Meteor showers: [International Meteor Organization](https://www.imo.net/), 2027 Meteor Shower Calendar, edited by Jürgen Rendtel
+- Dark sky areas: the official pages linked in the app. Village positions from GeoNames, CC BY 4.0
 - Planet orbits: [E. M. Standish, NASA JPL](https://ssd.jpl.nasa.gov/planets/approx_pos.html)
 - Formulas: Jean Meeus, *Astronomical Algorithms*, 2nd edition
 - Test values: [NASA JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) and the [US Naval Observatory](https://aa.usno.navy.mil/data/api)

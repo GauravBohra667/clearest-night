@@ -15,6 +15,11 @@ await Promise.all(
     await page.screenshot({ path: `${folder}/${name}.png`, fullPage: size === 'full' })
     if (name === 'mobile') return
     await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.getByText('Pick a UK dark sky place').click()
+    for (const area of ['Northumberland', 'Yorkshire Dales']) await page.getByRole('button', { name: `Add ${area}` }).click()
+    await page.locator('.compare-score').nth(2).waitFor({ timeout: 20_000 })
+    await page.getByText('Pick a UK dark sky place').click()
+    await page.locator('.compare').screenshot({ path: `${folder}/compare.png` })
     await page.getByRole('radio', { name: /Any time/ }).check()
     await page.getByRole('button', { name: /^Show on map: The Pleiades/ }).click()
     await page.locator('.map-view').screenshot({ path: `${folder}/map.png` })
