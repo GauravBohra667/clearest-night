@@ -40,8 +40,8 @@ export default defineConfig({
         lang: 'en-GB',
         start_url: '/',
         display: 'standalone',
-        background_color: '#09080b',
-        theme_color: '#09080b',
+        background_color: '#060b0a',
+        theme_color: '#060b0a',
         categories: ['weather', 'education', 'travel'],
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },

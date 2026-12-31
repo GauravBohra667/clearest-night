@@ -1,26 +1,26 @@
 :root {
   color-scheme: dark;
-  /* Black space, starlight, and colours borrowed from the planets and dusk. */
-  --night: #09080b;
-  --raised: #1b171c;
-  --line: #3a323a;
-  --control: #8d7f86;
-  --text: #fff4e0;
-  --muted: #c4b5b0;
-  --star: #ffd166;
-  --on-star: #09080b;
-  --data: #6fd3c1;
-  /* Dusk, from daylight to fully dark. */
+  /* Aurora: green-black space, pale green for the answer, pink beside it. */
+  --night: #060b0a;
+  --raised: #12201c;
+  --line: #2a3f38;
+  --control: #7d968c;
+  --text: #f0f7e8;
+  --muted: #abc2b6;
+  --star: #b9e986;
+  --on-star: #060b0a;
+  --data: #f0a3b4;
+  /* Twilight keeps sunset colours, from daylight to fully dark. */
   --sky-day: #d98a4a;
   --sky-civil: #a84a36;
   --sky-nautical: #5e2430;
   --sky-astronomical: #2c141f;
-  --sky-dark: #050406;
-  --moon: #fff4e0;
-  --moon-sea: #d8c6b4;
-  --hatch-light: #c4b5b0;
-  --hatch-dark: #6d6067;
-  --ground: #1b171c;
+  --sky-dark: #030606;
+  --moon: #f0f7e8;
+  --moon-sea: #cfdcc4;
+  --hatch-light: #abc2b6;
+  --hatch-dark: #5a7068;
+  --ground: #12201c;
   --mercury: #cbb8a6;
   --venus: #ffe9bd;
   --mars: #ff7a4d;

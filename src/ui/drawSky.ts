@@ -20,9 +20,9 @@ export interface PreparedSky {
 const tintFor = (colour: number) => (colour < 0.1 ? '#dbe6ff' : colour < 0.9 ? '#f6f7fb' : colour < 1.35 ? '#ffeccf' : '#ffd9b0')
 
 const NORMAL = {
-  sky: { day: '#8a4a30', civil: '#6b3430', nautical: '#431e28', astronomical: '#21111a', dark: '#050406' },
-  ground: '#1b171c', text: '#fff4e0', muted: '#c4b5b0', line: '#3f7f78', accent: '#ffd166',
-  sun: '#ffd166', moonDark: '#3a323a', moonLit: '#fff4e0', moonSea: '#d8c6b4',
+  sky: { day: '#8a4a30', civil: '#6b3430', nautical: '#431e28', astronomical: '#21111a', dark: '#030606' },
+  ground: '#12201c', text: '#f0f7e8', muted: '#abc2b6', line: '#5f8f6f', accent: '#b9e986',
+  sun: '#b9e986', moonDark: '#2a3f38', moonLit: '#f0f7e8', moonSea: '#cfdcc4',
   Mercury: '#cbb8a6', Venus: '#ffe9bd', Mars: '#ff7a4d', Jupiter: '#f3b983', Saturn: '#f4d58a', Uranus: '#8fe3dc', Neptune: '#86a8ff',
 }
 /** Red light only, for red night mode. */

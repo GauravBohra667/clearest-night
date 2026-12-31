@@ -6,10 +6,10 @@ export const PICTURE = { width: 1200, height: 630 }
 
 const PIXEL = `'Handjet Variable', 'Chakra Petch', monospace`
 const BODY = `'Chakra Petch', system-ui, sans-serif`
-const TEXT = '#fff4e0'
-const MUTED = '#c4b5b0'
-const STAR = '#ffd166'
-const LINE = '#3a323a'
+const TEXT = '#f0f7e8'
+const MUTED = '#abc2b6'
+const STAR = '#b9e986'
+const LINE = '#2a3f38'
 
 /** Break text into lines that fit, ending with "…" if there are too many. */
 export function wrap(text: string, fits: (line: string) => boolean, most: number): string[] {

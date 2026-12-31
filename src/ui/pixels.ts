@@ -50,14 +50,14 @@ const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => 
 const threshold = (x: number, y: number) => BAYER[(y & 3) * 4 + (x & 3)]!
 
 const NORMAL = {
-  dusk: ['#09080b', '#1c0f15', '#3c181f', '#702a27', '#ad452c', '#e27a35'],
-  faint: '#3f3539', star: '#fff4e0', gold: '#ffd166', ice: '#6fd3c1', ember: '#ff7a4d',
-  planet: ['#17413f', '#2b7a72', '#4fb3a4', '#8fe8d8'], ring: '#ffe2a8',
-  hill: '#2b1219', cloud: '#4a2b30', cloudTop: '#7d4a45', torch: '#ff3b30',
+  glow: ['#060b0a', '#0a1d19', '#0f382e', '#175a45', '#2e8a60', '#86cc7f'],
+  faint: '#25352f', star: '#f0f7e8', lime: '#b9e986', pink: '#f0a3b4', ember: '#ff7a4d',
+  planet: ['#5b2440', '#96405f', '#d2708a', '#f7b3bd'], ring: '#f6ecc0',
+  hill: '#0b2620', cloud: '#214a40', cloudTop: '#3f7763', torch: '#ff3b30',
 }
 const RED: typeof NORMAL = {
-  dusk: ['#000000', '#120000', '#260000', '#420000', '#620000', '#860000'],
-  faint: '#3a0000', star: '#ff0000', gold: '#ff0000', ice: '#c00000', ember: '#e00000',
+  glow: ['#000000', '#120000', '#260000', '#420000', '#620000', '#860000'],
+  faint: '#3a0000', star: '#ff0000', lime: '#ff0000', pink: '#c00000', ember: '#e00000',
   planet: ['#2a0000', '#5a0000', '#8a0000', '#b80000'], ring: '#e00000',
   hill: '#1a0000', cloud: '#3a0000', cloudTop: '#5a0000', torch: '#ff0000',
 }
@@ -94,7 +94,7 @@ export interface SceneOptions {
   quietAbove?: number
 }
 
-/** How far the glow of dusk reaches above the ground, in cells. */
+/** How far the glow reaches above the ground, in cells. */
 export const GLOW = 40
 
 /** Paint the scene, one canvas pixel per cell. */
@@ -110,14 +110,14 @@ export function paintScene(ctx: CanvasRenderingContext2D, width: number, height:
   const sprite = (rows: string[], x: number, bottom: number, colours: Record<string, string>) =>
     rows.forEach((row, j) => [...row].forEach((mark, i) => colours[mark] && dot(x + i, bottom - rows.length + j, colours[mark])))
 
-  dot(0, 0, paint.dusk[0]!, width, height)
+  dot(0, 0, paint.glow[0]!, width, height)
 
   // Dusk, in a few flat colours mixed by a dot pattern rather than blended.
   for (let y = Math.max(0, base - GLOW); y < base; y++) {
-    const level = ((y - base + GLOW) / GLOW) ** 1.25 * (paint.dusk.length - 1)
+    const level = ((y - base + GLOW) / GLOW) ** 1.25 * (paint.glow.length - 1)
     for (let x = 0; x < width; x++) {
       const step = Math.floor(level) + (level % 1 > threshold(x, y) ? 1 : 0)
-      if (step > 0) dot(x, y, paint.dusk[Math.min(step, paint.dusk.length - 1)]!)
+      if (step > 0) dot(x, y, paint.glow[Math.min(step, paint.glow.length - 1)]!)
     }
   }
 
@@ -132,7 +132,7 @@ export function paintScene(ctx: CanvasRenderingContext2D, width: number, height:
       continue
     }
     if (size < 0.62) { dot(x, y, paint.faint); continue }
-    const colour = hue < 0.6 ? paint.star : hue < 0.78 ? paint.gold : hue < 0.9 ? paint.ice : paint.ember
+    const colour = hue < 0.6 ? paint.star : hue < 0.78 ? paint.lime : hue < 0.9 ? paint.pink : paint.ember
     dot(x, y, colour)
     if (y > base - 26) continue
     if (size > 0.93) {
@@ -162,7 +162,7 @@ export function paintScene(ctx: CanvasRenderingContext2D, width: number, height:
         const u = x * 0.94 - y * 0.34
         const v = (x * 0.34 + y * 0.94) * 4.2
         const d = Math.hypot(u, v)
-        if (d > r + 5 && d < r + 12 && Math.floor(d - r) !== 8 && v > 0 === front) dot(cx + x, cy + y, d < r + 8 ? paint.ring : paint.gold)
+        if (d > r + 5 && d < r + 12 && Math.floor(d - r) !== 8 && v > 0 === front) dot(cx + x, cy + y, d < r + 8 ? paint.ring : paint.lime)
       }
     }
     ring(false)
@@ -190,9 +190,9 @@ export function paintScene(ctx: CanvasRenderingContext2D, width: number, height:
 
   for (let x = 0; x < width; x++) {
     dot(x, base - far(x), paint.hill, 1, height)
-    dot(x, base - near(x), paint.dusk[0]!, 1, height)
+    dot(x, base - near(x), paint.glow[0]!, 1, height)
   }
-  const black = { '#': paint.dusk[0]! }
+  const black = { '#': paint.glow[0]! }
   const stand = (x: number, w: number) => base - near(x + w / 2) + 2
   for (let x = 4; x < width; x += 9 + Math.floor(next() * 26)) {
     if (x > spot - 12 && x < spot + 36) continue
@@ -200,5 +200,5 @@ export function paintScene(ctx: CanvasRenderingContext2D, width: number, height:
   }
   sprite(STARGAZER, spot, stand(spot, 9), { ...black, T: paint.torch })
   const camp = spot + 24
-  sprite(TENT, camp, stand(camp, 11), { ...black, y: paint.gold, o: paint.ember })
+  sprite(TENT, camp, stand(camp, 11), { ...black, y: paint.lime, o: paint.ember })
 }

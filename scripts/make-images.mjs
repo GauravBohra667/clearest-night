@@ -28,7 +28,7 @@ while (placed.length < 80) {
   if (placed.every(([a, b]) => Math.hypot(x - a, y - b) > 14)) placed.push([x, y])
 }
 const stars = placed.map(([x, y]) => `M${x * 4} ${y * 4}h4v4h-4z`).join('')
-await writeFile('public/stars.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1228" shape-rendering="crispEdges"><path fill="#332b30" d="${stars}"/></svg>\n`)
+await writeFile('public/stars.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1228" shape-rendering="crispEdges"><path fill="#1d2b27" d="${stars}"/></svg>\n`)
 
 const embed = async (family, file) => `@font-face { font-family: ${family}; src: url(data:font/woff2;base64,${await readFile(`node_modules/${file}`, 'base64')}); font-weight: 100 900 }`
 const code = stripTypeScriptTypes(await readFile('src/ui/pixels.ts', 'utf8')).replaceAll('export ', '')
@@ -37,11 +37,11 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
 await page.setContent(`<style>
   ${await embed('Pixel', '@fontsource-variable/handjet/files/handjet-latin-wght-normal.woff2')}
   ${await embed('Body', '@fontsource/chakra-petch/files/chakra-petch-latin-600-normal.woff2')}
-  body { margin: 0; height: 630px; color: #fff4e0; position: relative; overflow: hidden }
+  body { margin: 0; height: 630px; color: #f0f7e8; position: relative; overflow: hidden }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated }
   h1 { position: absolute; left: 80px; top: 64px; margin: 0; font: 700 168px/.86 Pixel }
   p { position: absolute; left: 84px; top: 372px; margin: 0; font: 600 34px Body }
-  span { color: #ffd166 }
+  span { color: #b9e986 }
 </style><canvas width="240" height="126"></canvas><h1>Clearest<br><span>Night</span></h1><p>Know which night to go stargazing</p>
 <script>${code}
 paintScene(document.querySelector('canvas').getContext('2d'), 240, 126, { cloud: 20, red: false, quiet: [14, 150] })</script>`)

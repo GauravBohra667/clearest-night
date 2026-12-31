@@ -8,7 +8,7 @@ const isRed = () => document.documentElement.hasAttribute('data-red')
 
 function apply(on: boolean): void {
   document.documentElement.toggleAttribute('data-red', on)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#000000' : '#09080b')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#000000' : '#060b0a')
 }
 
 /** Call before the first paint, so there's no flash of other colours. */
