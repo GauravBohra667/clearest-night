@@ -262,7 +262,7 @@ export function ComparePlaces({ title, main, mainWeek, others, date, isComing, t
       {full ? (
         <p className="muted compare-add">That’s five places, the most you can compare. Remove one to add another.</p>
       ) : (
-        <div className="compare-add"><PlaceSearch label="Add a place to compare" onChoose={add} canLocate={false} /></div>
+        <div className="compare-add"><PlaceSearch label="Add a place to compare" locateLabel="Add my location" onChoose={add} /></div>
       )}
       <p className="visually-hidden" aria-live="polite">{notice}</p>
       <DarkPlaces main={main} taken={new Set(keys)} full={full} onAdd={add} />

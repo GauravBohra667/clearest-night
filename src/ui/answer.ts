@@ -31,6 +31,15 @@ export function morningNote({ night, best }: NightScore, zone: string): string {
   return date === night.date ? '' : ` That’s early on ${weekday(date)} morning.`
 }
 
+export type CloudLevel = 'clear' | 'some' | 'cloudy'
+/** The pictures on the hourly chart. They change at the same figures as the words below. */
+export const CLOUD_LEVELS: ReadonlyArray<{ level: CloudLevel; words: string }> = [
+  { level: 'clear', words: 'Mostly clear' },
+  { level: 'some', words: 'Some cloud' },
+  { level: 'cloudy', words: 'Mostly cloudy' },
+]
+export const cloudLevel = (percent: number): CloudLevel => (percent < 25 ? 'clear' : percent < 50 ? 'some' : 'cloudy')
+
 export function cloudWords(percent: number): string {
   if (percent < 10) return 'clear skies'
   if (percent < 25) return 'mostly clear skies'

@@ -2,17 +2,17 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { searchPlaces, type FoundPlace } from '../places/geocoding'
 import { homeCountry } from '../places/home'
 import { roundCoordinate, type Place } from '../places/place'
+import { readPostcode } from '../places/postcode'
 
 type Status = 'idle' | 'loading' | 'done' | 'offline' | 'error'
 
 interface Props {
   onChoose: (place: Place) => void
   label?: string
-  /** Offer "Use my location". */
-  canLocate?: boolean
+  locateLabel?: string
 }
 
-export function PlaceSearch({ onChoose, label = 'Search for a place', canLocate = true }: Props) {
+export function PlaceSearch({ onChoose, label = 'Search for a place', locateLabel = 'Use my location' }: Props) {
   const id = useId()
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<FoundPlace[]>([])
@@ -111,7 +111,7 @@ export function PlaceSearch({ onChoose, label = 'Search for a place', canLocate 
         <label className="visually-hidden" htmlFor={id}>{label}</label>
         <input
           ref={input} id={id} type="text" role="combobox" autoComplete="off" spellCheck={false}
-          placeholder={label}
+          placeholder="Town or UK postcode"
           aria-expanded={open} aria-controls={`${id}-list`} aria-autocomplete="list"
           aria-activedescendant={open && results[active] ? `${id}-${results[active].id}` : undefined}
           value={query}
@@ -131,13 +131,17 @@ export function PlaceSearch({ onChoose, label = 'Search for a place', canLocate 
                   key={place.id} id={`${id}-${place.id}`} role="option" aria-selected={i === active}
                   onClick={() => choose(place)} onMouseEnter={() => setActive(i)}
                 >
-                  <strong>{place.name}</strong> <span>{place.region}</span>
+                  <strong>{place.label ?? place.name}</strong> <span>{place.region}</span>
                 </li>
               ))}
             </ul>
             <p className="results-note" role="status">
               {status === 'loading' && results.length === 0 && 'Searching…'}
-              {status === 'done' && results.length === 0 && `No places called “${text}”. Try a nearby town.`}
+              {status === 'done' && results.length === 0 && (
+                readPostcode(text)?.rest
+                  ? 'That postcode couldn’t be found. Check it, or try a nearby town.'
+                  : `No places called “${text}”. Try a nearby town or a postcode.`
+              )}
               {status === 'offline' && 'You’re offline, so search isn’t available. Your last place still works.'}
               {status === 'error' && 'Search isn’t responding.'}
             </p>
@@ -147,11 +151,9 @@ export function PlaceSearch({ onChoose, label = 'Search for a place', canLocate 
           </div>
         )}
       </div>
-      {canLocate && (
-        <button type="button" className="button" onClick={locate} disabled={locating}>
-          {locating ? 'Finding you…' : 'Use my location'}
-        </button>
-      )}
+      <button type="button" className="button" onClick={locate} disabled={locating}>
+        {locating ? 'Finding you…' : locateLabel}
+      </button>
       {locationError && <p className="search-error" role="alert">{locationError}</p>}
     </div>
   )

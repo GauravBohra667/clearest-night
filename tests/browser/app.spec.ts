@@ -179,10 +179,84 @@ test.describe('my location', () => {
   })
 })
 
+test.describe('my location, to compare', () => {
+  test.use({ geolocation: { latitude: 51.507351, longitude: -0.127758 }, permissions: ['geolocation'] })
+  test('can be added beside the main place', async ({ page }) => {
+    await page.goto('/')
+    await openSection(page, 'Compare')
+    await page.getByRole('button', { name: 'Add my location' }).click()
+    await expect(page.locator('.compare-columns > li')).toHaveCount(2)
+    await expect(page.locator('.compare-columns > li').last()).toContainText('My location')
+  })
+})
+
 test('location refused', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Use my location' }).click()
   await expect(page.getByRole('alert')).toContainText('Search for a place instead')
+})
+
+const mockPostcodes = (page: Page, asked: string[] = []) =>
+  page.route('https://api.postcodes.io/**', (route) => {
+    const { pathname } = new URL(route.request().url())
+    asked.push(pathname)
+    const result = pathname === '/postcodes/EH11YZ' || pathname === '/outcodes/EH1'
+      ? { latitude: 55.950123, longitude: -3.190456, parish: null, admin_district: 'City of Edinburgh', country: 'Scotland' }
+      : null
+    return route.fulfill({ status: result ? 200 : 404, json: { result }, headers: { 'access-control-allow-origin': '*' } })
+  })
+
+test('search by UK postcode, which is never saved whole', async ({ page }) => {
+  const asked: string[] = []
+  await mockPostcodes(page, asked)
+  await mockSearch(page, [])
+  await page.goto('/')
+  await expect(heading(page)).toHaveText(BEST)
+  await page.getByRole('combobox', { name: 'Search for a place' }).fill('eh1 1yz')
+  await page.getByRole('option', { name: 'EH1 1YZ City of Edinburgh, Scotland' }).click()
+  await expect(page.locator('.where')).toContainText('EH1 City of Edinburgh, Scotland')
+  await expect(heading(page)).toHaveText(BEST)
+  expect(asked).toEqual(['/postcodes/EH11YZ'])
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toMatch(/1yz|55\.9501/i)
+})
+
+test('a postcode that doesn’t exist', async ({ page, problems }) => {
+  await mockPostcodes(page)
+  await page.goto('/')
+  await page.getByRole('combobox', { name: 'Search for a place' }).fill('ZZ99 9ZZ')
+  await expect(page.getByText('That postcode couldn’t be found')).toBeVisible()
+  expectOnlyFailedRequests(problems)
+})
+
+test('the hourly chart has a key for everything it shows', async ({ page }) => {
+  await page.goto('/')
+  await expect(heading(page)).toHaveText(BEST)
+  await openSection(page, 'Hourly')
+  const key = page.getByRole('region', { name: 'Key' })
+  await expect(key.getByRole('term')).toHaveText(['Score', 'Cloud', 'Darkness', 'Moon'])
+  await expect(key.getByRole('listitem')).toHaveText([
+    'Best hours', 'Other hours', 'Mostly clear', 'Some cloud', 'Mostly cloudy',
+    'Daylight', 'Twilight', 'Fully dark, best for stars', 'Moon is up. A bright Moon hides faint stars',
+  ])
+  await expect(page.locator('.plot .row-name')).toHaveText(['Score', 'Cloud', 'Darkness', 'Moon', ''])
+  // One picture for each hour with a bar.
+  expect(await page.locator('.plot .cloud-icon').count()).toBe(await page.locator('.plot .column').count())
+  // The band behind the chart is exactly as wide as the green bars.
+  const edges = await page.evaluate(() => {
+    const band = document.querySelector('.best-hours')!.getBoundingClientRect()
+    const bars = [...document.querySelectorAll('.column.is-best')].map((bar) => bar.getBoundingClientRect())
+    return Math.max(Math.abs(band.left - bars[0]!.left), Math.abs(band.right - bars.at(-1)!.right))
+  })
+  expect(edges).toBeLessThan(1)
+})
+
+test('without a forecast the key leaves out scores and cloud', async ({ page, problems }) => {
+  await breakWeather(page)
+  await page.goto('/')
+  await expect(heading(page)).toHaveText('No cloud forecast')
+  await openSection(page, 'Hourly')
+  await expect(page.getByRole('region', { name: 'Key' }).getByRole('term')).toHaveText(['Darkness', 'Moon'])
+  expectOnlyFailedRequests(problems)
 })
 
 test('search with no matches', async ({ page }) => {

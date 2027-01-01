@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { DAY, HOUR } from '../../src/engine'
 import { comingNights, scoreWeek } from '../../src/scoring/week'
 import { guessCountry } from '../../src/places/home'
-import { ago, answerFor, confidenceText, noHoursText } from '../../src/ui/answer'
+import { CLOUD_LEVELS, ago, answerFor, cloudLevel, cloudWords, confidenceText, noHoursText } from '../../src/ui/answer'
 import { temperature, windSpeed } from '../../src/ui/units'
 import { PLACES, place } from '../engine/helpers'
 import { forecast } from '../scoring/helpers'
@@ -71,6 +71,12 @@ describe('the answer', () => {
 })
 
 describe('small wording', () => {
+  it('draws cloud to match the words for it', () => {
+    const words = { clear: /clear skies$/, some: /^some cloud$/, cloudy: /^(a lot of|thick) cloud$/ }
+    for (let percent = 0; percent <= 100; percent++) expect(cloudWords(percent)).toMatch(words[cloudLevel(percent)])
+    expect(CLOUD_LEVELS.map((l) => l.level)).toEqual(Object.keys(words))
+  })
+
   it('says why a night has no hours to offer', () => {
     const p = place('Keswick')
     const [overcast] = scoreWeek(comingNights(NOW, p, p.zone), p, forecast(NOW, () => 100), NOW).nights

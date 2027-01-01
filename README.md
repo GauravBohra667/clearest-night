@@ -2,7 +2,7 @@
 
 **Live app: [clearest-night.pages.dev](https://clearest-night.pages.dev/)**
 
-People go stargazing on the wrong night. Clearest Night takes a place and answers one question first: which night this week, and which hours?
+People go stargazing on the wrong night. Clearest Night takes a town, a UK postcode or your location and answers one question first: which night this week, and which hours?
 
 It scores every hour of the next seven nights from cloud, moonlight, darkness, humidity and wind, then says how far to trust the forecast. If every night looks poor, it says so. Then it shows what to look for: an interactive sky map, targets for your eyes, binoculars or a small telescope with directions to find them, and realistic meteor shower rates. You can also compare up to five places on the same night, including 14 UK dark sky areas, and get a verdict such as "darker, but cloudier".
 
@@ -120,7 +120,7 @@ The tests also include worked examples from Jean Meeus' *Astronomical Algorithms
 
 ## Privacy
 
-No accounts, adverts, cookies or tracking. Scores and sky positions are worked out on your device. Two things are sent, both to [Open-Meteo](https://open-meteo.com/en/terms): the text you type in a search box, and the coordinates of each place you open or compare, rounded to two decimals (about 1 km). Open-Meteo may keep these in its server logs for up to 90 days. Your places, how dark you say they are and up to eight recent forecasts are saved on your device.
+No accounts, adverts, cookies or tracking. Scores and sky positions are worked out on your device. Two things are sent to [Open-Meteo](https://open-meteo.com/en/terms): the text you type in a search box, and the coordinates of each place you open or compare, rounded to two decimals (about 1 km). Open-Meteo may keep these in its server logs for up to 90 days. UK postcodes go to [postcodes.io](https://postcodes.io/) instead, which doesn't say how long it keeps searches. Only the first half is saved or shared, such as CA12. Your places, how dark you say they are and up to eight recent forecasts are saved on your device.
 
 If you share a night, the link contains the place's name and its position to about 1 km. They come after a `#`, which browsers don't send to the website's server. The person you send it to can see them.
 
@@ -129,6 +129,7 @@ If you share a night, the link contains the place's name and its position to abo
 - Cloud forecasts more than three or four days ahead often change. Local fog, valley mist and thin high cloud are easily missed, so look outside before you set off.
 - All 51 ensemble runs come from one weather model, so they can be wrong together.
 - The free weather service has no uptime guarantee. If it's down, the app shows your last forecast with its age, or the sky alone. If only the 51 runs are missing, it keeps using ones less than six hours old, then says it couldn't compare runs.
+- Postcode search covers the UK. Jersey, Guernsey and the Isle of Man have no positions in the free data, so search for a town there. Some other countries' postcodes work too, but not all.
 - It assumes a flat horizon. Hills, trees, buildings and street lights aren't counted.
 - Real refraction varies with the weather, which can move sunset by a minute or so, and by more near the poles.
 - Whether you can see something is an estimate. Your eyes, your equipment and haze all matter, and the sky choice is your own judgement.
@@ -158,6 +159,7 @@ The code is under the [MIT licence](LICENSE). Data and other people's work keep 
 
 - Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0, including [ECMWF](https://www.ecmwf.int/) ensemble data. We turn it into scores
 - Place search: [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), using [GeoNames](https://www.geonames.org/) data, CC BY 4.0
+- UK postcodes: [postcodes.io](https://postcodes.io/docs/licences), with Ordnance Survey and National Statistics data. Northern Ireland postcodes are free for non-commercial use only. Contains Ordnance Survey data © Crown copyright and database right 2025. Contains Royal Mail data © Royal Mail copyright and database right 2025. Contains National Statistics data © Crown copyright and database right 2025. Contains NRS data © Crown copyright and database right 2025
 - Stars: [HYG Database](https://github.com/astronexus/HYG-Database) by David Nash, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), adapted
 - Clusters, nebulae and galaxies: [OpenNGC](https://github.com/mattiaverga/OpenNGC) by Mattia Verga, CC BY-SA 4.0, adapted
 - Constellation lines: [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, BSD-3-Clause

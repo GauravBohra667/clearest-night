@@ -122,9 +122,10 @@ export function App() {
         <details className="more">
           <summary>Your privacy</summary>
           <p>
-            Two things are sent, both to{' '}
-            <a href="https://open-meteo.com/en/terms">Open-Meteo</a>: what you type in a search box, and the coordinates of each
-            place you open or compare, rounded to about 1 km, to get its weather. Open-Meteo may keep these in its server logs for up to 90 days.
+            Two things are sent to <a href="https://open-meteo.com/en/terms">Open-Meteo</a>: what you type in a search box, and the
+            coordinates of each place you open or compare, rounded to about 1 km, to get its weather. Open-Meteo may keep these in its
+            server logs for up to 90 days. If you type a UK postcode, it goes to <a href="https://postcodes.io/">postcodes.io</a> instead,
+            which doesn’t say how long it keeps searches. Only the first half of a postcode is saved or shared, such as CA12.
             Your places, how dark you say they are and their last forecasts are saved on this device. If you share a night, its place
             goes in the link after a # sign, which browsers don’t send to our server.
           </p>
@@ -134,7 +135,9 @@ export function App() {
           <p>
             Forecasts by <a href="https://open-meteo.com/">Open-Meteo.com</a>, including{' '}
             <a href="https://www.ecmwf.int/">ECMWF</a> ensemble data (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>),
-            turned into scores by us. Place names from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Stars from the{' '}
+            turned into scores by us. Place names from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). UK postcodes from{' '}
+            <a href="https://postcodes.io/docs/licences">postcodes.io</a>, and contain Ordnance Survey, Royal Mail, National Statistics and NRS
+            data © Crown copyright, Royal Mail copyright and database right 2025. Stars from the{' '}
             <a href="https://github.com/astronexus/HYG-Database">HYG Database</a> and objects from{' '}
             <a href="https://github.com/mattiaverga/OpenNGC">OpenNGC</a> (both adapted,{' '}
             <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Constellation lines from{' '}

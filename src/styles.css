@@ -19,18 +19,10 @@
   --moon: #f0f7e8;
   --moon-sea: #cfdcc4;
   --hatch-light: #abc2b6;
-  --hatch-dark: #5a7068;
   --ground: #12201c;
-  --mercury: #cbb8a6;
-  --venus: #ffe9bd;
   --mars: #ff7a4d;
-  --jupiter: #f3b983;
-  --saturn: #f4d58a;
-  --uranus: #8fe3dc;
-  --neptune: #86a8ff;
   --label: 5.5rem;
   --dots: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 12px) top / 100% 4px no-repeat;
-  --checks: conic-gradient(var(--hatch-light) 25%, var(--hatch-dark) 0 50%, var(--hatch-light) 0 75%, var(--hatch-dark) 0) 0 100% / 8px 8px;
   --pixel: 'Handjet Variable', 'Chakra Petch', monospace;
   font: 400 1.0625rem/1.55 'Chakra Petch', system-ui, sans-serif;
 }
@@ -54,15 +46,8 @@
   --moon: #e00000;
   --moon-sea: #a80000;
   --hatch-light: #b00000;
-  --hatch-dark: #700000;
   --ground: #1c0000;
-  --mercury: #e00000;
-  --venus: #e00000;
   --mars: #e00000;
-  --jupiter: #e00000;
-  --saturn: #e00000;
-  --uranus: #e00000;
-  --neptune: #e00000;
   background: #000;
 }
 /* A red filter over the page catches anything the colours above don't, such as browser buttons. */
@@ -364,19 +349,22 @@ tr.past { color: var(--muted); }
 .row, .scrub { display: grid; grid-template-columns: var(--label) 1fr; align-items: center; }
 .row { min-height: 2.1rem; }
 .row-name { color: var(--muted); }
-.row-name small { display: block; font-size: 0.8125rem; line-height: 1.2; }
-.row-tall .track { height: 4.75rem; margin-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
-.best-row { min-height: 1.75rem; }
-.best-hours { inset-block: 0; border-bottom: 3px solid var(--star); text-align: center; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; display: grid; justify-content: center; }
+.row-score .track { height: 8rem; margin-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
+.plot.has-best { padding-top: 2rem; }
+.best-layer { position: absolute; inset: 0 0 1.75rem var(--label); }
+.best-hours { position: absolute; inset-block: 0; display: grid; justify-content: center; background: var(--raised); border-top: 3px solid var(--star); }
+.best-hours b { padding-top: 0.15rem; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
 .column { inset-block: 1.2rem 0; padding: 0 1px; }
 .column i { position: absolute; inset: auto 1px 0; min-height: 2px; background: var(--data); }
-.column-cloud i { background: var(--checks); }
-.column-score.is-best i { background: var(--star); }
-.column.is-past { opacity: 0.45; }
+.column.is-best i { background: var(--star); }
+.is-past { opacity: 0.45; }
+.cloud-hour { inset-block: 0; display: grid; place-items: center; }
+.cloud-icon { display: block; width: min(1.5rem, 100%); fill: var(--hatch-light); }
+.cloud-star { fill: var(--star); }
 .column em { position: absolute; inset: auto 0 calc(100% + 0.05rem); font-style: normal; font-size: 0.8125rem; line-height: 1.2; text-align: center; color: var(--muted); }
 .track { position: relative; height: 100%; min-height: 0.75rem; }
 .track > span { position: absolute; }
-.sky { height: 3.5rem; margin-bottom: 0.5rem; overflow: hidden; background: var(--sky-day); }
+.sky { height: 2rem; margin-block: 0.25rem; overflow: hidden; background: var(--sky-day); }
 .sky > span { inset-block: 0; }
 .sky-civil { background: var(--sky-civil); }
 .sky-nautical { background: var(--sky-nautical); }
@@ -389,20 +377,12 @@ tr.past { color: var(--muted); }
   font-size: 0.9375rem;
   white-space: nowrap;
 }
-.bar { top: calc(50% - 6px); height: 12px; min-width: 4px; }
-.bar-moon { background: var(--moon); }
-.is-mercury { background: var(--mercury); }
-.is-venus { background: var(--venus); }
-.is-mars { background: var(--mars); }
-.is-jupiter { background: var(--jupiter); }
-.is-saturn { background: var(--saturn); }
-.is-uranus { background: var(--uranus); }
-.is-neptune { background: var(--neptune); }
+.bar-moon { top: calc(50% - 6px); height: 12px; min-width: 4px; background: var(--moon); }
 .track-empty { color: var(--muted); font-size: 0.9375rem; }
 .axis { min-height: 1.75rem; border-top: 1px solid var(--line); margin-top: 0.35rem; }
 .tick { top: 0.3rem; transform: translateX(-50%); font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .cursor-layer { position: absolute; inset: 0 0 1.75rem var(--label); pointer-events: none; }
-.cursor-layer.below-label { top: 1.75rem; }
+.has-best .cursor-layer { top: 2rem; }
 .cursor { position: absolute; inset-block: 0; width: 2px; margin-left: -1px; background: var(--text); box-shadow: 0 0 0 1px var(--night); }
 .scrub { min-height: 2.75rem; }
 .scrub input {
@@ -417,7 +397,22 @@ tr.past { color: var(--muted); }
 .scrub input::-webkit-slider-thumb { appearance: none; width: 1.5rem; height: 1.5rem; border: 4px solid var(--night); border-radius: 0; background: var(--star); box-shadow: 0 -3px var(--star), 0 3px var(--star), -3px 0 var(--star), 3px 0 var(--star); }
 .scrub input::-moz-range-thumb { width: 1rem; height: 1rem; border: 4px solid var(--night); border-radius: 0; background: var(--star); box-shadow: 0 -3px var(--star), 0 3px var(--star), -3px 0 var(--star), 3px 0 var(--star); }
 .reading { min-height: 2.75rem; margin-left: var(--label); display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; font-variant-numeric: tabular-nums; }
+.reading strong { margin-right: 0.35rem; font: 600 1.5rem/1 var(--pixel); }
 .now-note { color: var(--muted); }
+
+.key { margin: 1rem 0 1.25rem; padding: 1rem 1.15rem 1.1rem; background: var(--raised); }
+.key dl { display: grid; gap: 0.6rem; margin-top: 0.6rem; }
+.key dl > div { display: grid; grid-template-columns: 5.5rem 1fr; }
+.key dt { color: var(--muted); }
+.key ul { display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; }
+.key li { display: flex; align-items: center; gap: 0.6rem; }
+.key-sign { display: grid; flex: none; width: 1.5rem; place-items: center; }
+.key-bar { width: 0.75rem; height: 1.1rem; background: var(--data); }
+.key-bar.is-best { background: var(--star); }
+.key-block { width: 1.5rem; height: 1.1rem; box-shadow: 0 0 0 1px var(--control); }
+.sky-day { background: var(--sky-day); }
+.key-twilight { background: linear-gradient(90deg, var(--sky-civil) 33%, var(--sky-nautical) 0 67%, var(--sky-astronomical) 0); }
+.key-moon { height: 0.75rem; background: var(--moon); box-shadow: none; }
 .note { max-width: 42rem; color: var(--muted); }
 .source { color: var(--muted); font-size: 0.9375rem; }
 
@@ -562,10 +557,13 @@ footer strong { font-weight: 600; color: var(--text); }
   .night-summary { grid-template-columns: 1fr; }
   .column em { display: none; }
   .column i { inset-inline: 0.5px; }
-  .row-tall .track { height: 3.5rem; }
+  .row-score .track { height: 5.5rem; }
   .column { inset-block: 0.25rem 0; }
   .tick:nth-child(even) { display: none; }
+  .row-name { font-size: 0.9375rem; }
   .reading { margin-left: 0; }
+  .key { padding-inline: 0.9rem; }
+  .key dl > div { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -584,7 +582,7 @@ footer strong { font-weight: 600; color: var(--text); }
 
 @media (forced-colors: active) {
   .button, input, select, .results, .share, .term-note, .update, .warning, .choices span { border: 1px solid; }
-  .sky, .bar, .cursor, .moon-disc { forced-color-adjust: none; }
+  .sky, .bar-moon, .column i, .key-sign, .cursor, .moon-disc { forced-color-adjust: none; }
 }
 
 @keyframes appear { from { visibility: hidden; } }

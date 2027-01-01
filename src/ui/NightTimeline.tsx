@@ -1,11 +1,13 @@
-import type { ReactNode } from 'react'
 import {
   HOUR, apparentAltitude, compassPoint, darknessAt, moonEdgeAltitude, moonHorizontal, sunAltitude,
   type Darkness, type Interval, type Night,
 } from '../engine'
 import type { Place } from '../places/place'
-import type { HourScore, NightScore } from '../scoring/week'
+import type { NightScore } from '../scoring/week'
+import { cloudLevel } from './answer'
+import { CloudIcon } from './CloudIcon'
 import { clock, hourTicks, longest } from './format'
+import { TimelineKey } from './TimelineKey'
 import type { NightTime } from './useNightTime'
 
 export const DARKNESS_WORDS: Record<Darkness, string> = {
@@ -42,7 +44,8 @@ export function NightTimeline({ night, place, time, scored }: Props) {
   const weatherText = hour?.weather && hour.score !== null
     ? ` ${Math.round(hour.weather.cloud)}% cloud. Score ${Math.round(hour.score)} out of 100.`
     : ''
-  const reading = `${clock(ms, place.zone)}: ${DARKNESS_WORDS[darknessAt(sunAltitude(ms, place))]}. ${moonText}.${weatherText}`
+  const details = `${DARKNESS_WORDS[darknessAt(sunAltitude(ms, place))]}. ${moonText}.${weatherText}`
+  const reading = `${clock(ms, place.zone)}: ${details}`
 
   const dark = longest(night.sun.dark)
   const layers = [
@@ -52,40 +55,47 @@ export function NightTimeline({ night, place, time, scored }: Props) {
     { stage: 'dark', intervals: night.sun.dark },
   ]
 
-  /** One column per hour, 0 to 100 tall, with the number above when there's room. */
-  const columns = (kind: string, value: (h: HourScore) => number | null) =>
-    scored?.hours.filter(inRange).map((h) => {
-      const v = value(h)
-      if (v === null) return null
-      const isBest = best !== null && h.start < best.end && h.end > best.start
-      return (
-        <span key={h.start} className={`column ${kind}${isBest ? ' is-best' : ''}${h.past ? ' is-past' : ''}`} style={bar(h)}>
-          <i style={{ height: `${v}%` }} />
-          <em>{Math.round(v)}</em>
-        </span>
-      )
-    })
-
-  const row = (name: ReactNode, track: ReactNode, tall = false) => (
-    <div className={tall ? 'row row-tall' : 'row'}>
-      <span className="row-name">{name}</span>
-      <div className="track">{track}</div>
-    </div>
-  )
+  const hours = scored?.hasForecast ? scored.hours.filter(inRange) : []
+  const bestShown = best !== null && inRange(best)
 
   return (
     <div className="timeline">
-      <div className="plot">
-        {best && inRange(best) && (
-          <div className="row best-row">
-            <span className="row-name" />
-            <div className="track"><span className="best-hours" style={bar(best)}>Best hours</span></div>
-          </div>
+      <div className={bestShown ? 'plot has-best' : 'plot'}>
+        {/* One band behind every row, so it's plain which pictures belong to the best hours. */}
+        {bestShown && (
+          <div className="best-layer"><span className="best-hours" style={bar(best)}><b>Best hours</b></span></div>
         )}
-        {scored?.hasForecast && row('Score', columns('column-score', (h) => h.score), true)}
-        {scored?.hasForecast && row(<>Cloud <small>% cover</small></>, columns('column-cloud', (h) => h.weather?.cloud ?? null), true)}
+        {hours.length > 0 && (
+          <>
+            <div className="row row-score">
+              <span className="row-name">Score</span>
+              <div className="track">
+                {hours.map((h) => {
+                  if (h.score === null) return null
+                  const isBest = best !== null && h.start < best.end && h.end > best.start
+                  return (
+                    <span key={h.start} className={`column${isBest ? ' is-best' : ''}${h.past ? ' is-past' : ''}`} style={bar(h)}>
+                      <i style={{ height: `${h.score}%` }} />
+                      <em>{Math.round(h.score)}</em>
+                    </span>
+                  )
+                })}
+              </div>
+            </div>
+            <div className="row">
+              <span className="row-name">Cloud</span>
+              <div className="track">
+                {hours.map((h) => h.weather && (
+                  <span key={h.start} className={h.past ? 'cloud-hour is-past' : 'cloud-hour'} style={bar(h)}>
+                    <CloudIcon level={cloudLevel(h.weather.cloud)} />
+                  </span>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
         <div className="row">
-          <span className="row-name">Sky</span>
+          <span className="row-name">Darkness</span>
           <div className="track sky">
             {layers.flatMap(({ stage, intervals }) =>
               intervals.filter(inRange).map((interval) => (
@@ -95,17 +105,16 @@ export function NightTimeline({ night, place, time, scored }: Props) {
             {dark && inRange(dark) && <span className="sky-label" style={bar(dark)}>Fully dark</span>}
           </div>
         </div>
-        {row('Moon', night.moon.up.some(inRange)
-          ? night.moon.up.filter(inRange).map((interval) => (
-              <span key={interval.start} className="bar bar-moon" style={bar(interval)} />
-            ))
-          : <span className="track-empty">Not up</span>)}
-        {night.planets.filter((p) => p.window).map((p) => (
-          <div className="row" key={p.name}>
-            <span className="row-name">{p.name}</span>
-            <div className="track"><span className={`bar bar-planet is-${p.name.toLowerCase()}`} style={bar(p.window!)} /></div>
+        <div className="row">
+          <span className="row-name">Moon</span>
+          <div className="track">
+            {night.moon.up.some(inRange)
+              ? night.moon.up.filter(inRange).map((interval) => (
+                  <span key={interval.start} className="bar-moon" style={bar(interval)} />
+                ))
+              : <span className="track-empty">Not up</span>}
           </div>
-        ))}
+        </div>
         <div className="row axis" aria-hidden="true">
           <span className="row-name" />
           <div className="track">
@@ -114,7 +123,7 @@ export function NightTimeline({ night, place, time, scored }: Props) {
             ))}
           </div>
         </div>
-        <div className={best && inRange(best) ? 'cursor-layer below-label' : 'cursor-layer'} aria-hidden="true">
+        <div className="cursor-layer" aria-hidden="true">
           <span className="cursor" style={{ left: `${at(ms)}%` }} />
         </div>
       </div>
@@ -126,12 +135,13 @@ export function NightTimeline({ night, place, time, scored }: Props) {
         />
       </div>
       <p className="reading">
-        {reading}
+        <span><strong>{clock(ms, place.zone)}</strong> {details.charAt(0).toUpperCase() + details.slice(1)}</span>
         {time.live && <span className="now-note"> That’s now.</span>}
         {time.canGoLive && !time.live && (
           <button type="button" className="link" onClick={time.goLive}>Back to now</button>
         )}
       </p>
+      <TimelineKey forecast={hours.length > 0} best={bestShown} past={hours.some((h) => h.past)} />
     </div>
   )
 }
